@@ -3140,7 +3140,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:2.6.9"
     "@sebspark/tsconfig": "npm:3.0.31"
-    "@vitest/expect": "npm:5.1.1"
+    "@vitest/expect": "npm:5.1.2"
     typescript: "npm:7.0.2"
     vite: "npm:8.3.8"
     vitest: "npm:5.1.1"
@@ -4235,17 +4235,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/expect@npm:5.1.1":
-  version: 5.1.1
-  resolution: "@vitest/expect@npm:5.1.1"
+"@vitest/expect@npm:5.1.2":
+  version: 5.1.2
+  resolution: "@vitest/expect@npm:5.1.2"
   dependencies:
     "@standard-schema/spec": "npm:^1.1.0"
     "@types/chai": "npm:^5.2.2"
-    "@vitest/spy": "npm:5.1.1"
-    "@vitest/utils": "npm:5.1.1"
+    "@vitest/spy": "npm:5.1.2"
+    "@vitest/utils": "npm:5.1.2"
     chai: "npm:^6.3.0"
     tinyrainbow: "npm:^3.2.0"
-  checksum: 10c0/b61df554ceb100fc538d3429f090a78d2725fee9d335183180a0374044002c5b7e36fd76fb67b9759bb1d12673cde80e37306c76bb57c44f3c6cc96c1ed4dd5d
+  checksum: 10c0/7fc756eb7943e9f0eda3dbb1bd47ff991d270ef46e3bd3038511028a2f3657b5b6a280c62ccbfbece59ef1156313c3843b32a7d9dd36b67ccc665fc284efc11a
   languageName: node
   linkType: hard
 
@@ -4285,12 +4285,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/pretty-format@npm:5.1.1":
-  version: 5.1.1
-  resolution: "@vitest/pretty-format@npm:5.1.1"
+"@vitest/pretty-format@npm:5.1.2":
+  version: 5.1.2
+  resolution: "@vitest/pretty-format@npm:5.1.2"
   dependencies:
     tinyrainbow: "npm:^3.2.0"
-  checksum: 10c0/e94aca85700dbfe0bcb223c19ad5a2ad31009aa7ec7ff2980012e8eff8f124e62892908ca3a04c54de2a040bb9de5758c6b1c7ea1b9771539a548253d5034a06
+  checksum: 10c0/abb16185a51237849a576f9ab097807acd5a7941f70268280ecd8c1eb55a90ac1611be15caf0593b6781be5687de01c854eac04ef157da8eaa282d97c0b290aa
   languageName: node
   linkType: hard
 
@@ -4301,14 +4301,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/utils@npm:5.1.1":
-  version: 5.1.1
-  resolution: "@vitest/utils@npm:5.1.1"
+"@vitest/spy@npm:5.1.2":
+  version: 5.1.2
+  resolution: "@vitest/spy@npm:5.1.2"
+  checksum: 10c0/9388eb19eb81b8283be32810c2f859853eb81386d58c8afefa2e434dc520c2bf54ec9d5c3eae24ef7dbdc0ff36c3ce2a950ee766128471a03717f5cda512c7e5
+  languageName: node
+  linkType: hard
+
+"@vitest/utils@npm:5.1.2":
+  version: 5.1.2
+  resolution: "@vitest/utils@npm:5.1.2"
   dependencies:
-    "@vitest/pretty-format": "npm:5.1.1"
+    "@vitest/pretty-format": "npm:5.1.2"
     convert-source-map: "npm:^2.0.0"
     tinyrainbow: "npm:^3.2.0"
-  checksum: 10c0/2325f9cf2f74e211b6e9921b7a2fb3a161b4137a5d7bdbe0f8fb9f8f7bbd03ca4b02c7f508bd0c1632f33c308ad2b9017f4d3dfc18aca8563413796e8b5467b8
+  checksum: 10c0/b5a06fa65f0c8aa06c0c6ded030fe981ac04471a766097ba5639ca1a2b1201ff96ab6cceabb28ea1f667ae3608efa47c304345ea3790051943b2fb9f451030cd
   languageName: node
   linkType: hard
 
