@@ -46,7 +46,7 @@
     "syncpack": "15.3.4",
     "turbo": "2.11.13",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
+    "vite": "8.4.0",
     "vitest": "5.1.1"
   },
   "dependenciesMeta": {
