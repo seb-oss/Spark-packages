@@ -51,6 +51,15 @@ Each entry is stored as JSON under its own Redis key, `<namespace>:<id>`. The en
 
 Entries are JSON objects: their values can be objects, arrays, strings, numbers, booleans and `null`. A `Date` arrives as an ISO string.
 
+### Current limitations
+
+- `:` is reserved as the Redis key delimiter:
+  - `namespace` cannot contain `:`.
+  - ids used by `set` and `del` cannot contain `:`.
+- The collection key property must be a string.
+- A write command that Redis accepts in `MULTI` but rejects when `EXEC` runs is a current limitation in write/publish semantics.
+- Publish/subscribe authenticity is not verified. Any Redis user that can `PUBLISH` on the channel can publish made-up payloads, so such users must be trusted like writers.
+
 ## Use a live collection
 
 ```ts
@@ -85,7 +94,7 @@ Code written against a Redis client usually keeps working: `await prefs.get(id)`
 
 ### Writing
 
-`set` takes the id from the entry's `key` property. `set` and `del` change memory first, so `get` returns the change right away, and emit `add`, `update` or `delete` at once. Then they run the write and the publish in one `MULTI` transaction, so no process hears about a change that was not stored, and a stored change is always announced.
+`set` takes the id from the entry's `key` property. `set` and `del` change memory first, so `get` returns the change right away, and emit `add`, `update` or `delete` at once. Then they run the write and the publish in one `MULTI` transaction.
 
 Every process applies changes in the order Redis published them, including its own, which come back over the subscription. If another process wrote the same entry just before, its change can show briefly, until this process's own change arrives and is applied again. All processes end on the same value as Redis.
 

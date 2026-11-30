@@ -112,6 +112,48 @@ describe('a process starting up', () => {
     expect(prefs.has('nobody')).toBe(false)
     expect(prefs.get('nobody')).toBeNull()
   })
+
+  it('applies a change published while startup loading is still in progress', async () => {
+    // README: changes arriving during startup are held and applied after load
+    await admin.set(
+      'user_prefs:anna',
+      JSON.stringify({
+        userId: 'anna',
+        channels: ['push'],
+        quietHours: { from: '22:00', to: '07:00' },
+      })
+    )
+    await admin.mSet(
+      Object.fromEntries(
+        Array.from({ length: 5000 }, (_, i) => [
+          `user_prefs:seed-${i}`,
+          JSON.stringify({
+            userId: `seed-${i}`,
+            channels: ['push'],
+            quietHours: null,
+          }),
+        ])
+      )
+    )
+    other = await live(userPrefs, { client: otherClient })
+
+    let resolved = false
+    const starting = live(userPrefs, { client }).then((collection) => {
+      resolved = true
+      return collection
+    })
+    await other.set({
+      userId: 'anna',
+      channels: ['sms'],
+      quietHours: { from: '22:00', to: '07:00' },
+    })
+    expect(resolved).toBe(false)
+
+    prefs = await starting
+    await expect(() => prefs?.get('anna')?.channels)
+      .eventually(withinFiveSeconds)
+      .toEqual(['sms'])
+  }, 20_000)
 })
 
 describe('with anna and bob stored', () => {
@@ -132,6 +174,15 @@ describe('with anna and bob stored', () => {
   })
 
   describe('set', () => {
+    it('can be read with await get(id), as with Redis client usage', async () => {
+      prefs = await live(userPrefs, { client })
+
+      await prefs.set({ ...anna, channels: ['sms'] })
+      const entry = await prefs.get('anna')
+
+      expect(entry?.channels).toEqual(['sms'])
+    })
+
     it('is visible to get at once, before Redis has answered', async () => {
       prefs = await live(userPrefs, { client })
 
@@ -320,6 +371,33 @@ describe('with anna and bob stored', () => {
         'OOM command not allowed'
       )
       expect(prefs.get('anna')).toEqual(anna)
+    })
+  })
+
+  describe('two processes writing the same entry', () => {
+    it('end on the value Redis has, in both processes', async () => {
+      // README: all processes apply published order and end on Redis state
+      const first = await live(userPrefs, { client })
+      const second = await live(userPrefs, { client: otherClient })
+      prefs = first
+      other = second
+
+      await Promise.all(
+        Array.from({ length: 20 }, (_, i) =>
+          (i % 2 === 0 ? first : second).set({
+            ...anna,
+            channels: [`channel-${i}`],
+          })
+        )
+      )
+
+      const stored = JSON.parse((await admin.get('user_prefs:anna')) ?? '{}')
+      await expect(() => first.get('anna'))
+        .eventually(withinFiveSeconds)
+        .toEqual(stored)
+      await expect(() => second.get('anna'))
+        .eventually(withinFiveSeconds)
+        .toEqual(stored)
     })
   })
 

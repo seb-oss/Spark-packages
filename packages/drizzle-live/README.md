@@ -76,6 +76,15 @@ prefs.on('delete', (key) => {})  // key typed like the key column
 
 Rows look like the rows a Drizzle `select()` returns: property names are your schema's keys, and every value goes through its column's Drizzle mapping, so timestamps arrive as `Date`. This holds whether a row came from hydration, from a notification payload, or from a read by key. Like pg-live, drizzle-live supports simple column types and `json`/`jsonb`.
 
+### Current limitations
+
+- Schema-qualified table names currently inherit pg-live's schema-qualified table limitation.
+- Database type limitations:
+  - `numeric`: large values can lose digits.
+  - `bigint` in bigint mode: large values can lose digits.
+  - `timestamp` in string mode: string representations can differ from string-mode `db.select()` results.
+- Notification authenticity is not verified. Any database login that can `NOTIFY` a channel can publish made-up payloads, so such logins must be trusted like writers.
+
 `createListener` is re-exported from pg-live; one listener per process serves every live table.
 
 ## Write and notify

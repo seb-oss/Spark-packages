@@ -44,7 +44,7 @@ export const userPrefs = defineTable<UserPrefs>({
 
 | Option | Meaning |
 | --- | --- |
-| `table` | Table to keep live. May be schema-qualified, e.g. `app.user_preferences`. |
+| `table` | Table to keep live. |
 | `key` | Column that identifies a row, usually the primary key. |
 | `channel` | Optional. Channel the changes are sent on. Default: `<table>_changed`. |
 
@@ -52,11 +52,18 @@ export const userPrefs = defineTable<UserPrefs>({
 
 A row is the table row as JSON (`to_jsonb`), whether it arrived at startup, in a notification, or when read by key. pg-live supports simple column types and `json`/`jsonb`: text, numbers, booleans and arrays arrive as their JSON values, `json`/`jsonb` as the JSON they hold, and timestamps as ISO strings.
 
+### Current limitations
+
+- Schema-qualified table names (`app.user_preferences`) are currently a limitation.
+- Database type limitations:
+  - `numeric`: large values can lose digits.
+  - `bigint`: large values can lose digits.
+  - timestamp string representations can differ from string-mode query results.
+- Key typing is currently broad when rows are defined manually with `defineTable`, so the key type is not always enforced as strictly as the key column itself.
+
 ### Typing rows
 
 Declare the row type with a type parameter, `defineTable<UserPrefs>(...)`, and it flows to every API that uses it: `has(key)`, `get(key)`, the events, and the keys returned to `writeAndNotify`. The rows are trusted to match, the same way a typed query result is. Without a type parameter, rows are plain JSON objects.
-
-Keys are typed loosely: as the type of any column, not just the key column's. TypeScript cannot infer the key's own type once the row type is given explicitly, so `get(['push'])` compiles. Precise key types come from [@sebspark/drizzle-live](../drizzle-live), which derives them from the schema.
 
 For typed rows derived from a Drizzle schema, with Drizzle's casing, see [@sebspark/drizzle-live](../drizzle-live).
 
@@ -165,7 +172,7 @@ await writeAndNotify(pool, userPrefs, async (tx) => {
 })
 ```
 
-`tx` is a `pg` client inside the transaction. The callback returns the keys of the rows it changed or deleted. Return them as the key column's values, with their JSON type: a number for an `integer` key, not a string. A key that matches no row is sent as deleted, so returning `'42'` for row `42` makes every listener drop it. pg-live's loose key typing will not catch this.
+`tx` is a `pg` client inside the transaction. The callback returns the keys of the rows it changed or deleted. Return them as the key column's values, with their JSON type: a number for an `integer` key, not a string. A key that matches no row is sent as deleted.
 
 `writeAndNotify` runs the callback in a transaction. Before commit, in the same transaction, it reads the returned keys and sends:
 
@@ -227,6 +234,7 @@ These come from Postgres `NOTIFY` behaviour:
 - Payload must be shorter than 8000 bytes in the default configuration. `pg-live` splits payloads to stay under it. A row too big for a notification is sent as its key, but a single key cannot be split: a key of 8000 bytes or more makes `writeAndNotify` fail.
 - There is no replay. A listener that is not connected misses notifications. That is why `live()` hydrates again on reconnect.
 - If the notification queue is full, transactions that call `NOTIFY` fail at commit.
+- Notification authenticity is not verified. Any database login that can `NOTIFY` a channel can publish made-up payloads, so such logins must be trusted like writers.
 
 ## Graceful shutdown
 

@@ -3,7 +3,7 @@ import {
   PostgreSqlContainer,
   type StartedPostgreSqlContainer,
 } from '@testcontainers/postgresql'
-import { Pool } from 'pg'
+import { Pool, type PoolClient } from 'pg'
 import {
   afterAll,
   afterEach,
@@ -364,6 +364,127 @@ describe('with anna and bob in the table', () => {
         .eventually(withinFiveSeconds)
         .toEqual([['update', { ...bob, channels: ['sms'] }]])
     })
+  })
+
+  describe('live tables sharing one listener connection', () => {
+    const feedPrefs = defineTable<UserPrefs>({
+      table: 'user_preferences',
+      key: 'user_id',
+      channel: 'prefs_feed',
+    })
+
+    it('use one LISTEN session for multiple tables and channels', async () => {
+      // README: one dedicated listener connection per process serves every table
+      listener = createListener({ connectionString })
+      await live(userPrefs, { pool, listener })
+      await live(feedPrefs, { pool, listener })
+
+      const {
+        rows: [{ sessions }],
+      } = await producer.query<{ sessions: number }>(
+        `SELECT count(*)::int AS sessions
+         FROM pg_stat_activity
+         WHERE query ILIKE 'LISTEN%' AND pid <> pg_backend_pid()`
+      )
+      expect(sessions).toBe(1)
+    })
+  })
+
+  describe('changes bigger than one notification', () => {
+    it('reach workers when one transaction changes more rows than one payload can hold', async () => {
+      // README: payloads are split into several notifications when needed
+      listener = createListener({ connectionString })
+      const prefs = await live(userPrefs, { pool, listener })
+      const userIds = Array.from({ length: 100 }, (_, i) => `user-${i}`)
+
+      await writeAndNotify(producer, userPrefs, async (tx) => {
+        await tx.query(
+          `INSERT INTO user_preferences (user_id, channels)
+           SELECT unnest($1::text[]), ARRAY[repeat('x', 200)]`,
+          [userIds]
+        )
+        return userIds
+      })
+
+      await expect(() => userIds.filter((userId) => !prefs.has(userId)))
+        .eventually(withinFiveSeconds)
+        .toEqual([])
+    }, 10_000)
+
+    it('fail when a single key is too large for a notification payload', async () => {
+      // README: a key of 8000 bytes or more makes writeAndNotify fail
+      await expect(
+        writeAndNotify(producer, userPrefs, async () => ['x'.repeat(8000)])
+      ).rejects.toThrow('payload string too long')
+    })
+  })
+
+  describe('concurrent writes to one key', () => {
+    it('leave workers on the latest committed row', async () => {
+      // README: each key ends at its latest committed state
+      listener = createListener({ connectionString })
+      const prefs = await live(userPrefs, { pool, listener })
+
+      await Promise.all(
+        Array.from({ length: 20 }, (_, i) =>
+          writeAndNotify(producer, userPrefs, async (tx) => {
+            await tx.query(
+              `UPDATE user_preferences SET quiet_hours = $1 WHERE user_id = 'anna'`,
+              [{ from: String(i), to: 'x'.repeat(i % 2 === 0 ? 10_000 : 10) }]
+            )
+            return ['anna']
+          })
+        )
+      )
+
+      const {
+        rows: [latest],
+      } = await producer.query<UserPrefs>(
+        `SELECT user_id, channels, quiet_hours
+         FROM user_preferences
+         WHERE user_id = 'anna'`
+      )
+      await expect(() => prefs.get('anna'))
+        .eventually(withinFiveSeconds)
+        .toEqual(latest)
+    }, 10_000)
+  })
+
+  describe('a read right after writeAndNotify', () => {
+    it('can still return the previous row until the notification is applied', async () => {
+      // README: get straight after await writeAndNotify() can still return old rows
+      listener = createListener({ connectionString })
+      const prefs = await live(userPrefs, { pool, listener })
+      const held: PoolClient[] = []
+      const poolSize = pool.options.max ?? 10
+
+      for (let i = 0; i < poolSize; i += 1) {
+        held.push(await pool.connect())
+      }
+
+      try {
+        const nextQuietHours = { from: '23:00', to: 'x'.repeat(10_000) }
+        await writeAndNotify(producer, userPrefs, async (tx) => {
+          await tx.query(
+            `UPDATE user_preferences SET quiet_hours = $1 WHERE user_id = 'anna'`,
+            [nextQuietHours]
+          )
+          return ['anna']
+        })
+
+        expect(prefs.get('anna')?.quiet_hours).toEqual({
+          from: '22:00',
+          to: '07:00',
+        })
+
+        held.shift()?.release()
+        await expect(() => prefs.get('anna')?.quiet_hours)
+          .eventually(withinFiveSeconds)
+          .toEqual(nextQuietHours)
+      } finally {
+        for (const client of held) client.release()
+      }
+    }, 10_000)
   })
 
   describe('a worker that loses its connection', () => {
