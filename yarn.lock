@@ -3111,7 +3111,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:2.6.9"
     "@sebspark/expect-eventually": "npm:0.1.18"
-    "@sebspark/pg-live": "npm:0.1.0"
+    "@sebspark/pg-live": "npm:0.1.1"
     "@sebspark/tsconfig": "npm:3.0.31"
     "@testcontainers/postgresql": "npm:12.2.2"
     "@types/pg": "npm:8.23.1"
@@ -3467,7 +3467,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/pg-live@npm:0.1.0, @sebspark/pg-live@workspace:packages/pg-live":
+"@sebspark/pg-live@npm:0.1.1, @sebspark/pg-live@workspace:packages/pg-live":
   version: 0.0.0-use.local
   resolution: "@sebspark/pg-live@workspace:packages/pg-live"
   dependencies:
