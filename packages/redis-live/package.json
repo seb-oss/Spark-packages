@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@sebspark/expect-eventually": "0.1.17",
+    "@sebspark/expect-eventually": "0.1.18",
     "@sebspark/tsconfig": "3.0.31",
     "@testcontainers/redis": "12.2.2",
     "redis": "6.4.0",

@@ -1,5 +1,12 @@
 # @sebspark/expect-eventually
 
+## 0.1.18
+
+### Patch Changes
+
+- 53fc5e0: chore(deps): bump vitest from 5.1.1 to 5.1.2
+- bd7d12b: chore(deps): bump @vitest/expect from 5.1.1 to 5.1.2
+
 ## 0.1.17
 
 ### Patch Changes

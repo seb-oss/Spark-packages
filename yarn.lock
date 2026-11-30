@@ -3110,7 +3110,7 @@ __metadata:
   resolution: "@sebspark/drizzle-live@workspace:packages/drizzle-live"
   dependencies:
     "@biomejs/biome": "npm:2.6.9"
-    "@sebspark/expect-eventually": "npm:0.1.17"
+    "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/pg-live": "npm:0.1.0"
     "@sebspark/tsconfig": "npm:3.0.31"
     "@testcontainers/postgresql": "npm:12.2.2"
@@ -3150,7 +3150,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/expect-eventually@npm:0.1.17, @sebspark/expect-eventually@workspace:packages/expect-eventually":
+"@sebspark/expect-eventually@npm:0.1.18, @sebspark/expect-eventually@workspace:packages/expect-eventually":
   version: 0.0.0-use.local
   resolution: "@sebspark/expect-eventually@workspace:packages/expect-eventually"
   dependencies:
@@ -3472,7 +3472,7 @@ __metadata:
   resolution: "@sebspark/pg-live@workspace:packages/pg-live"
   dependencies:
     "@biomejs/biome": "npm:2.6.9"
-    "@sebspark/expect-eventually": "npm:0.1.17"
+    "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.31"
     "@testcontainers/postgresql": "npm:12.2.2"
     "@types/pg": "npm:8.23.1"
@@ -3507,7 +3507,7 @@ __metadata:
   resolution: "@sebspark/redis-live@workspace:packages/redis-live"
   dependencies:
     "@biomejs/biome": "npm:2.6.9"
-    "@sebspark/expect-eventually": "npm:0.1.17"
+    "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.31"
     "@testcontainers/redis": "npm:12.2.2"
     redis: "npm:6.4.0"
@@ -3538,7 +3538,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:2.6.9"
     "@sebspark/avsc-isometric": "npm:0.4.17"
-    "@sebspark/expect-eventually": "npm:0.1.17"
+    "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.31"
     find-free-ports: "npm:3.1.1"
     socket.io: "npm:4.8.4"
