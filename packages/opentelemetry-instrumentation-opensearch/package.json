@@ -44,7 +44,7 @@
     "@testcontainers/opensearch": "12.2.2",
     "typescript": "7.0.2",
     "vite": "8.4.0",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "repository": {
     "type": "git",
