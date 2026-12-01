@@ -330,7 +330,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/apply-release-plan@npm:^8.2.0":
+"@changesets/apply-release-plan@npm:^8.1.1":
   version: 8.2.0
   resolution: "@changesets/apply-release-plan@npm:8.2.0"
   dependencies:
@@ -346,7 +346,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/assemble-release-plan@npm:^7.1.0":
+"@changesets/assemble-release-plan@npm:^7.0.0":
   version: 7.1.0
   resolution: "@changesets/assemble-release-plan@npm:7.1.0"
   dependencies:
@@ -359,7 +359,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/changelog-git@npm:^1.0.1":
+"@changesets/changelog-git@npm:^1.0.0":
   version: 1.0.1
   resolution: "@changesets/changelog-git@npm:1.0.1"
   dependencies:
@@ -368,38 +368,38 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/cli@npm:3.1.0":
-  version: 3.1.0
-  resolution: "@changesets/cli@npm:3.1.0"
+"@changesets/cli@npm:3.0.3":
+  version: 3.0.3
+  resolution: "@changesets/cli@npm:3.0.3"
   dependencies:
-    "@changesets/apply-release-plan": "npm:^8.2.0"
-    "@changesets/assemble-release-plan": "npm:^7.1.0"
-    "@changesets/changelog-git": "npm:^1.0.1"
-    "@changesets/config": "npm:^4.1.0"
+    "@changesets/apply-release-plan": "npm:^8.1.1"
+    "@changesets/assemble-release-plan": "npm:^7.0.0"
+    "@changesets/changelog-git": "npm:^1.0.0"
+    "@changesets/config": "npm:^4.0.1"
     "@changesets/errors": "npm:^1.0.0"
-    "@changesets/get-dependents-graph": "npm:^3.0.1"
-    "@changesets/git": "npm:^4.0.2"
-    "@changesets/pre": "npm:^3.0.1"
-    "@changesets/read": "npm:^1.1.0"
-    "@changesets/should-skip-package": "npm:^1.0.1"
-    "@changesets/types": "npm:^7.1.0"
-    "@changesets/write": "npm:^1.1.0"
-    "@clack/prompts": "npm:^1.8.1"
+    "@changesets/get-dependents-graph": "npm:^3.0.0"
+    "@changesets/git": "npm:^4.0.1"
+    "@changesets/pre": "npm:^3.0.0"
+    "@changesets/read": "npm:^1.0.1"
+    "@changesets/should-skip-package": "npm:^1.0.0"
+    "@changesets/types": "npm:^7.0.0"
+    "@changesets/write": "npm:^1.0.1"
+    "@clack/prompts": "npm:^1.7.0"
     "@manypkg/get-packages": "npm:^3.1.0"
     "@pnpm/deps.graph-sequencer": "npm:^1100.0.1"
     cac: "npm:^7.0.0"
     import-meta-resolve: "npm:^4.2.0"
-    launch-editor: "npm:^2.14.2"
+    launch-editor: "npm:^2.14.1"
     package-manager-detector: "npm:^1.6.0"
     semver: "npm:^7.8.1"
     tinyexec: "npm:^1.3.1"
   bin:
     changeset: bin.js
-  checksum: 10c0/2b653e28edca4e5ffea01d532ae2f677b01eb861f7f26d5583fd60cda2dcea114500b5bb4ad58ee517edf4da5f6060969f38ce148fc3f825ccb019ff81f721b9
+  checksum: 10c0/238b98c590bfe33e794cf5ab47e0fa6eb46fc587da9498af49037877f1043b3e91dac65c990ebd1675115d82f2a3a2b3e7aa1b5d385369b0322a24e858eb1313
   languageName: node
   linkType: hard
 
-"@changesets/config@npm:^4.1.0":
+"@changesets/config@npm:^4.0.1, @changesets/config@npm:^4.1.0":
   version: 4.1.0
   resolution: "@changesets/config@npm:4.1.0"
   dependencies:
@@ -429,7 +429,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/get-dependents-graph@npm:^3.0.1":
+"@changesets/get-dependents-graph@npm:^3.0.0, @changesets/get-dependents-graph@npm:^3.0.1":
   version: 3.0.1
   resolution: "@changesets/get-dependents-graph@npm:3.0.1"
   dependencies:
@@ -439,7 +439,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/git@npm:^4.0.2":
+"@changesets/git@npm:^4.0.1, @changesets/git@npm:^4.0.2":
   version: 4.0.2
   resolution: "@changesets/git@npm:4.0.2"
   dependencies:
@@ -462,7 +462,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/pre@npm:^3.0.1":
+"@changesets/pre@npm:^3.0.0":
   version: 3.0.1
   resolution: "@changesets/pre@npm:3.0.1"
   dependencies:
@@ -473,7 +473,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/read@npm:^1.1.0":
+"@changesets/read@npm:^1.0.1":
   version: 1.1.0
   resolution: "@changesets/read@npm:1.1.0"
   dependencies:
@@ -484,7 +484,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/should-skip-package@npm:^1.0.1":
+"@changesets/should-skip-package@npm:^1.0.0, @changesets/should-skip-package@npm:^1.0.1":
   version: 1.0.1
   resolution: "@changesets/should-skip-package@npm:1.0.1"
   dependencies:
@@ -493,14 +493,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@changesets/types@npm:^7.1.0":
+"@changesets/types@npm:^7.0.0, @changesets/types@npm:^7.1.0":
   version: 7.1.0
   resolution: "@changesets/types@npm:7.1.0"
   checksum: 10c0/daff2248efbff94ded111fe86b49e9b7372eae3f5cd1773c8fe76e4d1b1a589617c448395d42070ed468c6723d52b8e9c616de5c7f79cc547f08f7714869259f
   languageName: node
   linkType: hard
 
-"@changesets/write@npm:^1.1.0":
+"@changesets/write@npm:^1.0.1":
   version: 1.1.0
   resolution: "@changesets/write@npm:1.1.0"
   dependencies:
@@ -523,7 +523,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@clack/prompts@npm:^1.8.1":
+"@clack/prompts@npm:^1.7.0":
   version: 1.9.0
   resolution: "@clack/prompts@npm:1.9.0"
   dependencies:
@@ -7300,7 +7300,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"launch-editor@npm:^2.14.2":
+"launch-editor@npm:^2.14.1":
   version: 2.14.2
   resolution: "launch-editor@npm:2.14.2"
   dependencies:
@@ -8915,7 +8915,7 @@ __metadata:
   resolution: "sebspark@workspace:."
   dependencies:
     "@biomejs/biome": "npm:2.6.9"
-    "@changesets/cli": "npm:3.1.0"
+    "@changesets/cli": "npm:3.0.3"
     "@sebspark/tsconfig": "npm:3.0.31"
     "@turbo/gen": "npm:2.11.13"
     "@types/node": "npm:26.6.11"
