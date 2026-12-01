@@ -153,6 +153,24 @@ Logs inside active spans automatically include:
 - `service.name`
 - `service.version`
 
+#### Dynamic attributes
+
+`getLogger(serviceOverride?, extraAttrs?)` sets default attributes once, at creation time. Use `logger.setAttrs()` to add or replace attributes afterwards, e.g. attaching a request-scoped `x-request-id` to a logger instance per request:
+
+```ts
+const logger = getLogger('my-service')
+
+// Merges into existing default attrs (default behaviour)
+logger.setAttrs({ 'x-request-id': req.headers['x-request-id'] })
+
+logger.info('handling request') // includes x-request-id
+
+// Replace all default attrs instead of merging
+logger.setAttrs({ 'x-request-id': req.headers['x-request-id'] }, { merge: false })
+```
+
+Note: `setAttrs` mutates the attributes on that specific logger instance. If the same logger instance is shared across concurrent requests, request-scoped attributes will leak between them — create a logger per request (or per request-scoped context) when using this pattern.
+
 ---
 
 ### Tracing

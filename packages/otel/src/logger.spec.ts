@@ -186,5 +186,73 @@ describe('getLogger', () => {
       expect(record?.attributes?.trace_id).toBeDefined()
       expect(record?.attributes?.span_id).toBeDefined()
     })
+
+    describe('setAttrs', () => {
+      it('merges new attrs into subsequent log records by default', async () => {
+        const logger = getLogger('merge-service')
+        logger.setAttrs({ 'x-request-id': 'req-1' })
+        logger.info('merged attrs')
+        await provider.forceFlush()
+
+        const record = exporter
+          .getFinishedLogRecords()
+          .find((r) => r.body === 'merged attrs')
+
+        expect(record?.attributes?.['x-request-id']).toBe('req-1')
+        expect(record?.attributes?.['component.name']).toBe('merge-service')
+      })
+      it('keeps previously set attrs across multiple calls when merging', async () => {
+        const logger = getLogger('merge-service-2')
+        logger.setAttrs({ 'x-request-id': 'req-1' })
+        logger.setAttrs({ userId: 'user-1' })
+        logger.info('merged attrs twice')
+        await provider.forceFlush()
+
+        const record = exporter
+          .getFinishedLogRecords()
+          .find((r) => r.body === 'merged attrs twice')
+
+        expect(record?.attributes?.['x-request-id']).toBe('req-1')
+        expect(record?.attributes?.userId).toBe('user-1')
+      })
+      it('replaces all default attrs when merge is false', async () => {
+        const logger = getLogger('replace-service')
+        logger.setAttrs({ 'x-request-id': 'req-2' }, { merge: false })
+        logger.info('replaced attrs')
+        await provider.forceFlush()
+
+        const record = exporter
+          .getFinishedLogRecords()
+          .find((r) => r.body === 'replaced attrs')
+
+        expect(record?.attributes?.['x-request-id']).toBe('req-2')
+        expect(record?.attributes?.['component.name']).toBeUndefined()
+      })
+      it('allows per-call attrs to override attrs set via setAttrs', async () => {
+        const logger = getLogger('override-service')
+        logger.setAttrs({ 'x-request-id': 'req-3' })
+        logger.info('override attrs', { 'x-request-id': 'req-override' })
+        await provider.forceFlush()
+
+        const record = exporter
+          .getFinishedLogRecords()
+          .find((r) => r.body === 'override attrs')
+
+        expect(record?.attributes?.['x-request-id']).toBe('req-override')
+      })
+      it('only affects the logger instance it was called on', async () => {
+        const loggerA = getLogger('instance-a')
+        const loggerB = getLogger('instance-b')
+        loggerA.setAttrs({ 'x-request-id': 'req-a' })
+        loggerB.info('instance b log')
+        await provider.forceFlush()
+
+        const record = exporter
+          .getFinishedLogRecords()
+          .find((r) => r.body === 'instance b log')
+
+        expect(record?.attributes?.['x-request-id']).toBeUndefined()
+      })
+    })
   })
 })

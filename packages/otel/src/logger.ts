@@ -11,12 +11,16 @@ export function getLogger(serviceOverride?: string, extraAttrs: Attrs = {}) {
   const { systemName, systemVersion, resourceAttributes } =
     detectTelemetryContext(serviceOverride)
 
-  const defaultAttrs = {
+  let defaultAttrs: Attrs = {
     ...resourceAttributes,
     ...extraAttrs,
   }
 
   let hasWarnedAboutInit = false
+
+  function setAttrs(attrs: Attrs, { merge = true }: { merge?: boolean } = {}) {
+    defaultAttrs = merge ? { ...defaultAttrs, ...attrs } : attrs
+  }
 
   function emit(
     severityText: LOG_SEVERITY_NAME,
@@ -89,6 +93,7 @@ export function getLogger(serviceOverride?: string, extraAttrs: Attrs = {}) {
   }
 
   return {
+    setAttrs,
     debug: createLogFn('DEBUG'),
     info: createLogFn('INFO'),
     notice: createLogFn('NOTICE'),
