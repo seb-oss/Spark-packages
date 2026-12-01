@@ -1,5 +1,12 @@
 # @sebspark/openapi-client
 
+## 4.2.35
+
+### Patch Changes
+
+- Updated dependencies [e3351f3]
+  - @sebspark/otel@5.1.0
+
 ## 4.2.34
 
 ### Patch Changes

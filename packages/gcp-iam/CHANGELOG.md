@@ -1,5 +1,12 @@
 # @sebspark/gcp-iam
 
+## 3.0.69
+
+### Patch Changes
+
+- Updated dependencies [e3351f3]
+  - @sebspark/otel@5.1.0
+
 ## 3.0.68
 
 ### Patch Changes
