@@ -1668,9 +1668,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mswjs/interceptors@npm:^0.45.11":
-  version: 0.45.11
-  resolution: "@mswjs/interceptors@npm:0.45.11"
+"@mswjs/interceptors@npm:^0.45.14":
+  version: 0.45.14
+  resolution: "@mswjs/interceptors@npm:0.45.14"
   dependencies:
     "@open-draft/until": "npm:^3.0.1"
     "@types/debug": "npm:^4.1.13"
@@ -1678,7 +1678,7 @@ __metadata:
     is-node-process: "npm:^1.2.0"
     outvariant: "npm:^1.4.3"
     rettime: "npm:^0.11.12"
-  checksum: 10c0/2b975e8518a9bf4040458322d4d7f590344f6619ba660e54710ab8d89b490e2b16bc552c138685f16aab11c24faed2a55d6565f849d194694e76d6028133ad42
+  checksum: 10c0/c01eb5271e706e2a7d3562869a647a79642726f94be74e0121d9f7b4feacdf24e0c4dc4a54dd49d37bbed8ec25bc7e9eac6b4dfb60fb8e6c121321c4fd1ff5ac
   languageName: node
   linkType: hard
 
@@ -3287,7 +3287,7 @@ __metadata:
     axios-auth-refresh: "npm:5.0.2"
     express: "npm:5.3.0"
     find-free-ports: "npm:3.1.1"
-    nock: "npm:15.0.6"
+    nock: "npm:15.0.7"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.0"
     vitest: "npm:5.1.2"
@@ -3601,7 +3601,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.31"
     "@types/ws": "npm:8.18.2"
     jose: "npm:6.2.18"
-    nock: "npm:15.0.6"
+    nock: "npm:15.0.7"
     testcontainers: "npm:12.2.2"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.0"
@@ -7847,12 +7847,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nock@npm:15.0.6":
-  version: 15.0.6
-  resolution: "nock@npm:15.0.6"
+"nock@npm:15.0.7":
+  version: 15.0.7
+  resolution: "nock@npm:15.0.7"
   dependencies:
-    "@mswjs/interceptors": "npm:^0.45.11"
-  checksum: 10c0/1fb6c86836baae41f154ce98e71325b18be680aba6828c94de1e807e403fdd0a7a4e97ccaf5d80561604559ce2f9a59b4ec8859004a04698b43a28f06172de91
+    "@mswjs/interceptors": "npm:^0.45.14"
+  checksum: 10c0/39baa28ca2514d4849108a929b9dbc7c6e5ebb41f600460d1447acbe49cddd45ec66b2ca51c198d7e3a2efbf1e8c2167f33b0d745638a12b92c9d1fb95f95b0d
   languageName: node
   linkType: hard
 
