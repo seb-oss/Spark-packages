@@ -3600,7 +3600,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.9"
     "@sebspark/tsconfig": "npm:3.0.31"
     "@types/ws": "npm:8.18.2"
-    jose: "npm:6.2.18"
+    jose: "npm:6.2.19"
     nock: "npm:15.0.7"
     testcontainers: "npm:12.2.2"
     typescript: "npm:7.0.2"
@@ -7161,10 +7161,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:6.2.18":
-  version: 6.2.18
-  resolution: "jose@npm:6.2.18"
-  checksum: 10c0/95144c43dfa0c8206f13f8133ed74ba9106785df81c864d6399af06616ad8fdbdc18937109aac099f560f6159aaf2fe2fca3984a6629c899af396a1e9986008d
+"jose@npm:6.2.19":
+  version: 6.2.19
+  resolution: "jose@npm:6.2.19"
+  checksum: 10c0/7ec2af9b20395ab6a8ab0ebfd0d0bbea3c9032f944f4a4bab75892eb9b3ba3425bd0e14a92d21f9cbfc724891b368426bda97565447f806c07baf6448ad0c99c
   languageName: node
   linkType: hard
 
