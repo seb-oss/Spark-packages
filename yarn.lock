@@ -1839,6 +1839,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@opentelemetry/core@npm:3.1.2":
+  version: 3.1.2
+  resolution: "@opentelemetry/core@npm:3.1.2"
+  dependencies:
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10c0/70f2eb3b1be2a0b8337864babf9d90ab4d9317ee2fdec1ca0c9bdeae33b76d5d3ce52ff9e966c8e1c2a2eba09b161cbe5be432b82f394fb54322b46e53e448de
+  languageName: node
+  linkType: hard
+
 "@opentelemetry/exporter-logs-otlp-grpc@npm:0.301.2":
   version: 0.301.2
   resolution: "@opentelemetry/exporter-logs-otlp-grpc@npm:0.301.2"
@@ -3389,7 +3400,7 @@ __metadata:
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@opentelemetry/api": "npm:1.10.0"
     "@opentelemetry/context-async-hooks": "npm:3.1.1"
-    "@opentelemetry/core": "npm:3.1.1"
+    "@opentelemetry/core": "npm:3.1.2"
     "@opentelemetry/instrumentation": "npm:0.301.2"
     "@opentelemetry/instrumentation-http": "npm:0.301.2"
     "@opentelemetry/instrumentation-undici": "npm:0.35.1"
@@ -3414,7 +3425,7 @@ __metadata:
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@opentelemetry/api": "npm:1.10.0"
     "@opentelemetry/context-async-hooks": "npm:3.1.1"
-    "@opentelemetry/core": "npm:3.1.1"
+    "@opentelemetry/core": "npm:3.1.2"
     "@opentelemetry/exporter-logs-otlp-http": "npm:0.301.2"
     "@opentelemetry/exporter-metrics-otlp-http": "npm:0.301.2"
     "@opentelemetry/exporter-trace-otlp-http": "npm:0.301.2"
