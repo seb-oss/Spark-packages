@@ -480,3 +480,57 @@ describe('log label uses route template, not actual path', () => {
     )
   })
 })
+
+describe('instrumentation: false', () => {
+  let plainClient: Agent
+
+  beforeEach(() => {
+    const testApp = express()
+    testApp.use('/', TypedRouter(server, { instrumentation: false }))
+    plainClient = agent(testApp)
+    // The top-level beforeEach calls startSpan to get hold of the mock span.
+    tracer.startSpan.mockClear()
+  })
+
+  test('answers like the instrumented router', async () => {
+    const users: User[] = [{ id: 'foo' }]
+    vi.mocked(server['/users'].get.handler).mockResolvedValue([
+      200,
+      { data: users },
+    ])
+
+    const response = await plainClient.get('/users')
+
+    expect(response.status).toBe(200)
+    expect(response.body).toEqual(users)
+  })
+
+  test('sends headers and empty responses', async () => {
+    const headerOnly = await plainClient.get('/headeronly')
+    expect(headerOnly.status).toBe(204)
+    expect(headerOnly.headers['x-foo']).toBe('bar')
+
+    const noContent = await plainClient.get('/nocontent')
+    expect(noContent.status).toBe(204)
+  })
+
+  test('still answers errors through the error handler', async () => {
+    vi.mocked(server['/users'].get.handler).mockRejectedValue(
+      new UnauthorizedError()
+    )
+
+    const response = await plainClient.get('/users')
+
+    expect(response.status).toBe(401)
+  })
+
+  test('starts no span and writes no log', async () => {
+    await plainClient.get('/users')
+    vi.mocked(server['/users'].get.handler).mockRejectedValue(new Error('boom'))
+    await plainClient.get('/users')
+
+    expect(tracer.startSpan).not.toHaveBeenCalled()
+    expect(logger.info).not.toHaveBeenCalled()
+    expect(logger.error).not.toHaveBeenCalled()
+  })
+})

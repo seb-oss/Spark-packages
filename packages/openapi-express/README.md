@@ -52,6 +52,16 @@ const app = express()
 app.use(router)
 ```
 
+### Instrumentation
+
+By default every request is traced (a span per route) and logged (`info` on success, `error` on failure) through `@sebspark/otel`. If your app instruments its own handlers, turn it off so requests are not traced and logged twice:
+
+```typescript
+const router = TypedRouter(api, { instrumentation: false })
+```
+
+Errors are still answered by the router's error handler.
+
 ## Example
 
 Example can be found in [@sebspark/openapi-e2e](../packages/openapi-e2e)

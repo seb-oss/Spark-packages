@@ -18,6 +18,7 @@ import {
   type APIServerOptions,
   createHttpError,
   type HttpError,
+  type RouteHandler,
   type Verb,
 } from '@sebspark/openapi-core'
 import { getLogger, getTracer, SpanStatusCode } from '@sebspark/otel'
@@ -39,10 +40,21 @@ const verbs = [
   'delete',
 ] as const satisfies readonly Verb[]
 
+export type TypedRouterOptions = APIServerOptions & {
+  /**
+   * Traces and logs every request (a span per route, an `info` log on success
+   * and an `error` log on failure). Defaults to `true`. Turn it off when the
+   * app instruments its own handlers, so requests are not traced and logged
+   * twice. Errors are still answered by the router's error handler.
+   */
+  instrumentation?: boolean
+}
+
 export const TypedRouter = (
   api: APIServerDefinition,
-  options: APIServerOptions = {}
+  options: TypedRouterOptions = {}
 ): Router => {
+  const { instrumentation = true } = options
   const logger = getLogger(pkg.name)
   const tracer = getTracer(pkg.name)
   const router = Router()
@@ -67,7 +79,20 @@ export const TypedRouter = (
       if (!route) continue
 
       // Build handler for url/method
-      const handler = async (
+      const plainHandler = async (
+        req: Request,
+        res: Response,
+        next: NextFunction
+      ) => {
+        try {
+          const [status, response] = await route.handler(req)
+          send(res, status, response)
+        } catch (error) {
+          next(error)
+        }
+      }
+
+      const instrumentedHandler = async (
         req: Request,
         res: Response,
         next: NextFunction
@@ -94,29 +119,14 @@ export const TypedRouter = (
 
         try {
           const [status, response] = await route.handler(req)
-          res.status(status)
 
           span.setAttributes({ [ATTR_HTTP_RESPONSE_STATUS_CODE]: status })
           span.setStatus({ code: SpanStatusCode.OK })
 
+          send(res, status, response)
+
           if (!response) {
-            res.end()
             return
-          }
-
-          const { data } = response
-          const headers = 'headers' in response ? response.headers : undefined
-
-          if (headers) {
-            for (const [name, value] of Object.entries(headers)) {
-              res.setHeader(name, value)
-            }
-          }
-
-          if (data) {
-            res.send(data)
-          } else {
-            res.end()
           }
 
           logger.info(`${method.toUpperCase()} ${url} ${status}`, {
@@ -161,7 +171,9 @@ export const TypedRouter = (
         : route.pre
           ? [route.pre]
           : []
-      const handlers = pre.concat(handler)
+      const handlers = pre.concat(
+        instrumentation ? instrumentedHandler : plainHandler
+      )
 
       router[method](url, ...handlers)
     }
@@ -170,6 +182,34 @@ export const TypedRouter = (
   router.use(errorHandler)
 
   return router
+}
+
+const send = (
+  res: Response,
+  status: number,
+  response: Awaited<ReturnType<RouteHandler['handler']>>[1] | undefined
+) => {
+  res.status(status)
+
+  if (!response) {
+    res.end()
+    return
+  }
+
+  const { data } = response
+  const headers = 'headers' in response ? response.headers : undefined
+
+  if (headers) {
+    for (const [name, value] of Object.entries(headers)) {
+      res.setHeader(name, value)
+    }
+  }
+
+  if (data) {
+    res.send(data)
+  } else {
+    res.end()
+  }
 }
 
 const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
