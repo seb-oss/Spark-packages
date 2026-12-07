@@ -28,7 +28,7 @@
     "@sebspark/tsconfig": "3.0.31",
     "@testcontainers/redis": "12.2.2",
     "typescript": "7.0.2",
-    "vite": "8.4.0",
+    "vite": "8.4.1",
     "vitest": "5.1.2"
   },
   "dependencies": {

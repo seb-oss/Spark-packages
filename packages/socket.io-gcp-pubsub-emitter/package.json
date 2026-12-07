@@ -32,7 +32,7 @@
     "socket.io": "4.8.4",
     "socket.io-client": "4.8.4",
     "typescript": "7.0.2",
-    "vite": "8.4.0",
+    "vite": "8.4.1",
     "vitest": "5.1.2"
   },
   "dependencies": {
