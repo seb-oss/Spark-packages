@@ -1764,6 +1764,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@opentelemetry/context-async-hooks@npm:3.1.2":
+  version: 3.1.2
+  resolution: "@opentelemetry/context-async-hooks@npm:3.1.2"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.0.0 <1.11.0"
+  checksum: 10c0/872e507ce7a1ea7290f0702d7345ff02c9e3c2352d4aef74fd39d8cbc60312394fc46205fa6043ddda930503a6dc3155de7626417ac8b9eda88d19abc24fe550
+  languageName: node
+  linkType: hard
+
 "@opentelemetry/context-async-hooks@npm:^2.0.0":
   version: 2.2.0
   resolution: "@opentelemetry/context-async-hooks@npm:2.2.0"
@@ -2101,7 +2110,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation@npm:0.302.0":
+"@opentelemetry/instrumentation@npm:0.302.0, @opentelemetry/instrumentation@npm:^0.302.0":
   version: 0.302.0
   resolution: "@opentelemetry/instrumentation@npm:0.302.0"
   dependencies:
@@ -2123,19 +2132,6 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ">=1.10.0 <1.11.0"
   checksum: 10c0/241faa584e4ee421aa209e041510b7bac99d6d85779dcbb83c7664441c9dbf92809ae693f59116c99d6208f00e4f3c556528921b3c614989b8ac43bcd588d3ad
-  languageName: node
-  linkType: hard
-
-"@opentelemetry/instrumentation@npm:^0.302.0":
-  version: 0.302.0
-  resolution: "@opentelemetry/instrumentation@npm:0.302.0"
-  dependencies:
-    "@opentelemetry/api-config": "npm:0.302.0"
-    import-in-the-middle: "npm:^3.0.0"
-    require-in-the-middle: "npm:^8.0.0"
-  peerDependencies:
-    "@opentelemetry/api": ">=1.10.0 <1.11.0"
-  checksum: 10c0/a025a2b150d4b53bf43c5bd4bd1e7c293487f823170707961f9fe7c8283bc5dafd9cbc05d0a884eb61b48319fc45919a4400861c76c058927effcadd153c35c4
   languageName: node
   linkType: hard
 
@@ -3360,7 +3356,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.9"
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@opentelemetry/api": "npm:1.10.0"
-    "@opentelemetry/context-async-hooks": "npm:3.1.1"
+    "@opentelemetry/context-async-hooks": "npm:3.1.2"
     "@opentelemetry/core": "npm:3.1.2"
     "@opentelemetry/instrumentation": "npm:0.301.2"
     "@opentelemetry/instrumentation-http": "npm:0.301.2"
@@ -3385,7 +3381,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.9"
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@opentelemetry/api": "npm:1.10.0"
-    "@opentelemetry/context-async-hooks": "npm:3.1.1"
+    "@opentelemetry/context-async-hooks": "npm:3.1.2"
     "@opentelemetry/core": "npm:3.1.2"
     "@opentelemetry/exporter-logs-otlp-http": "npm:0.301.2"
     "@opentelemetry/exporter-metrics-otlp-http": "npm:0.302.0"

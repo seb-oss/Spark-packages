@@ -36,7 +36,7 @@
     "@biomejs/biome": "2.6.9",
     "@opensearch-project/opensearch": "3.10.0",
     "@opentelemetry/api": "1.10.0",
-    "@opentelemetry/context-async-hooks": "3.1.1",
+    "@opentelemetry/context-async-hooks": "3.1.2",
     "@opentelemetry/instrumentation-http": "0.301.2",
     "@opentelemetry/instrumentation-undici": "0.35.1",
     "@opentelemetry/sdk-trace": "3.1.1",
