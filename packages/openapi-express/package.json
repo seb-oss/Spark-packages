@@ -1,6 +1,6 @@
 {
   "name": "@sebspark/openapi-express",
-  "version": "5.4.34",
+  "version": "5.4.35",
   "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.mjs",
@@ -33,7 +33,7 @@
   "dependencies": {
     "@opentelemetry/semantic-conventions": "1.45.0",
     "@sebspark/openapi-core": "4.1.29",
-    "@sebspark/otel": "5.1.1"
+    "@sebspark/otel": "5.1.2"
   },
   "peerDependencies": {
     "express": ">=5"

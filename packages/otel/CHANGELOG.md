@@ -1,5 +1,17 @@
 # @sebspark/otel
 
+## 5.1.2
+
+### Patch Changes
+
+- dfeca08: chore(deps): bump @opentelemetry/instrumentation-redis from 0.73.0 to 0.74.1
+- 565bde4: chore(deps): bump @opentelemetry/instrumentation-express from 0.73.0 to 0.74.1
+- 8671ff1: chore(deps): bump @opentelemetry/instrumentation-undici from 0.35.1 to 0.36.1
+- e4eeeb5: chore(deps): bump @opentelemetry/instrumentation from 0.301.2 to 0.302.0
+- 54bda0c: chore(deps): bump @opentelemetry/sdk-node from 0.301.2 to 0.302.0
+- Updated dependencies [e4eeeb5]
+  - @sebspark/opentelemetry-instrumentation-opensearch@0.4.7
+
 ## 5.1.1
 
 ### Patch Changes
