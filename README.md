@@ -185,6 +185,9 @@ Run TypeScript for all packages in watch mode using `yarn dev` or a specific pac
 - `yarn lint` fixes what Biome can fix; `yarn lint:ci` only checks, fails on warnings, and is what `smoketest` and CI run.
 - `yarn knip` finds unused files and dependencies. Packages are covered by default; only entry points other than `src/index.ts`, `src/cli.ts` and test files need a workspace in [knip.config.ts](./knip.config.ts).
 - `yarn test:e2e` runs the e2e tests. They use [Testcontainers](https://testcontainers.com/) and need Docker. CI runs them on every PR and push.
+- `yarn test:e2e` and `yarn test:e2e:watch` verify your local Docker daemon has `https://mirror.gcr.io` configured as a registry mirror before running tests.
+- Configure the local daemon mirror in Docker Desktop (`Settings` → `Docker Engine`) or in the daemon config (`registry-mirrors`) before running e2e locally.
+- CI configures Docker Hub with `https://mirror.gcr.io` as a daemon registry mirror in e2e jobs.
 
 ### Adding a new package
 
