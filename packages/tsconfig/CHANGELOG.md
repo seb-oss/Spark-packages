@@ -1,5 +1,11 @@
 # @sebspark/tsconfig
 
+## 3.0.32
+
+### Patch Changes
+
+- 8d0fa16: chore(deps): bump tsdown from 0.23.7 to 0.23.8
+
 ## 3.0.31
 
 ### Patch Changes

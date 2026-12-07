@@ -1,5 +1,26 @@
 # @sebspark/otel
 
+## 5.1.1
+
+### Patch Changes
+
+- e8610e4: chore(deps): bump @opentelemetry/core from 3.1.1 to 3.1.2
+- c26eb4b: chore(deps): bump @opentelemetry/instrumentation-grpc from 0.301.2 to 0.302.0
+- 5fcf115: chore(deps): bump @opentelemetry/instrumentation-net from 0.69.0 to 0.70.1
+- b35401c: chore(deps): bump @opentelemetry/resource-detector-gcp from 0.60.0 to 0.61.1
+- bdf6631: chore(deps): bump @opentelemetry/instrumentation-http from 0.301.2 to 0.302.0
+- c0c82c5: chore(deps): bump @opentelemetry/exporter-metrics-otlp-http from 0.301.2 to 0.302.0
+- 07a777a: chore(deps): bump @opentelemetry/resources from 3.1.1 to 3.1.2
+- 253e520: chore(deps): bump @opentelemetry/sdk-metrics from 3.1.1 to 3.1.2
+- 4550509: chore(deps): bump @opentelemetry/exporter-trace-otlp-http from 0.301.2 to 0.302.0
+- 129869d: chore(deps): bump @opentelemetry/exporter-logs-otlp-http from 0.301.2 to 0.302.0
+- 5170b4f: chore(deps): bump @opentelemetry/sdk-logs from 3.1.1 to 3.1.2
+- cc2cd18: chore(deps): bump @opentelemetry/instrumentation-dns from 0.68.0 to 0.69.1
+- f8489e6: chore(deps): bump @opentelemetry/instrumentation-fs from 0.44.0 to 0.45.1
+- cd5ba8f: chore(deps): bump @opentelemetry/resource-detector-container from 0.9.1 to 0.9.3
+- Updated dependencies [e8610e4]
+  - @sebspark/opentelemetry-instrumentation-opensearch@0.4.6
+
 ## 5.1.0
 
 ### Minor Changes

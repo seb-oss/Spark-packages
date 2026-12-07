@@ -1,6 +1,6 @@
 {
   "name": "@sebspark/openapi-core",
-  "version": "4.1.28",
+  "version": "4.1.29",
   "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.mjs",
@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@sebspark/tsconfig": "3.0.31",
+    "@sebspark/tsconfig": "3.0.32",
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2"

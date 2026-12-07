@@ -1,5 +1,11 @@
 # @sebspark/openapi-auth-iam
 
+## 3.0.68
+
+### Patch Changes
+
+- @sebspark/gcp-iam@3.0.70
+
 ## 3.0.67
 
 ### Patch Changes
