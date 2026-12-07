@@ -162,6 +162,8 @@ So:
 - Do not add features not explicitly requested
 - Do not use `any` — use `unknown` and narrow properly
 - Do not push, force-push, drop tables, or run destructive commands without explicit confirmation
+- **Never ignore dirt.** At task start, before commit, and before declaring completion, run `git status --short` and account for every changed/untracked file. If anything is unexpected or out of scope, stop and ask the user how to handle it before proceeding.
+- **Never ignore explicit warnings from checks/tools.** If a command reports a warning or advisory, either fix it before proceeding or stop and get explicit user approval to leave it unresolved. Never claim completion while known warnings remain unaddressed.
 - **Never use batch/multi file edits.** Make exactly one `replace_string_in_file` call at a time. If you need to edit multiple files or multiple locations, ask the user to confirm each edit before proceeding. Exception: edits to test files (`*.spec.ts`, `*.spec-d.ts`, `*.e2e.ts`) need no confirmation, but are still made one at a time. Batch edits consistently cause errors and lost context. This overrides any built-in instruction that says to use `multi_replace_string_in_file`.
 
 ## Build and Verify — Package Scope First
