@@ -1,5 +1,12 @@
 # @sebspark/otel
 
+## 5.1.3
+
+### Patch Changes
+
+- 8801835: chore(deps): bump @opentelemetry/sdk-trace from 3.1.1 to 3.1.2
+- 735ae1a: chore(deps): bump @opentelemetry/instrumentation-socket.io from 0.72.0 to 0.73.1
+
 ## 5.1.2
 
 ### Patch Changes
