@@ -27,11 +27,9 @@ const config: KnipConfig = {
       'migrations/**/*.ts',
     ]),
     'packages/cli-tester': workspace([
-      'src/index.ts!',
       'src/__scaffold__/**/*.{ts,js,mjs}',
     ]),
     'packages/openapi-typegen': workspace([
-      'src/index.ts!',
       'src/__tests__/**/*.{ts,js}',
     ]),
     // No index.ts — multiple top-level exports

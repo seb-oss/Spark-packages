@@ -58,7 +58,6 @@ const ensureTopicsAndSubscriptions = async (
   const pubsub = new PubSub({
     projectId: emulator.getProjectId(),
     apiEndpoint: emulator.getEmulatorEndpoint(),
-    credentials: {},
   })
 
   // Create outgoing topic

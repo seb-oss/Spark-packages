@@ -2,6 +2,7 @@
   "name": "@sebspark/avsc-ts",
   "version": "0.4.37",
   "license": "Apache-2.0",
+  "type": "module",
   "main": "dist/index.cjs",
   "types": "dist/index.d.cts",
   "bin": "dist/cli.cjs",
@@ -12,7 +13,7 @@
     "build": "spark-build src/index.ts src/cli.ts --format=cjs",
     "dev": "tsc --watch --noEmit",
     "lint": "biome check --write .",
-    "test": "vitest run --passWithNoTests --coverage --fsModuleCachePath node_modules/.vitest-cache",
+    "test": "NODE_NO_WARNINGS=1 vitest run --passWithNoTests --coverage --fsModuleCachePath node_modules/.vitest-cache",
     "typecheck": "tsc --noEmit -p . && vitest --typecheck.only --passWithNoTests --run --fsModuleCachePath node_modules/.vitest-cache"
   },
   "devDependencies": {
