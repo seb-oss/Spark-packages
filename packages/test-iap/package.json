@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@sebspark/tsconfig": "3.0.32",
+    "@sebspark/tsconfig": "3.0.33",
     "@types/ws": "8.18.2",
     "nock": "15.0.7",
     "typescript": "7.0.2",

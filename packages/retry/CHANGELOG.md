@@ -1,5 +1,17 @@
 # @sebspark/retry
 
+## 1.0.23
+
+### Patch Changes
+
+- 1291c1f: Maintenance updates for build/tooling consistency:
+  
+  - update `@sebspark/openapi-typegen` to `prettier@3.10.2`
+  - set `type: "module"` for `@sebspark/retry` and `@sebspark/avsc-ts`
+  - align tsdown configs to avoid legacy CJS warning noise in `@sebspark/retry` and `@sebspark/avsc-ts`
+  - fix `@sebspark/trading-hours` tsdown config export
+  - update `@sebspark/tsconfig` shared tsdown config logger handling for clean maintenance output
+
 ## 1.0.22
 
 ### Patch Changes

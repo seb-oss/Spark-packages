@@ -1,6 +1,6 @@
 {
   "name": "@sebspark/avsc-ts",
-  "version": "0.4.37",
+  "version": "0.4.38",
   "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.cjs",
@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@sebspark/tsconfig": "3.0.32",
+    "@sebspark/tsconfig": "3.0.33",
     "@types/yargs": "17.0.35",
     "typescript": "7.0.2",
     "vite": "8.4.1",

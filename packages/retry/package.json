@@ -1,6 +1,6 @@
 {
   "name": "@sebspark/retry",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.cjs",
@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@sebspark/tsconfig": "3.0.32",
+    "@sebspark/tsconfig": "3.0.33",
     "axios": "1.22.0",
     "typescript": "7.0.2",
     "vite": "8.4.1",

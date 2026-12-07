@@ -1,5 +1,12 @@
 # @sebspark/openapi-core
 
+## 4.1.30
+
+### Patch Changes
+
+- Updated dependencies [1291c1f]
+  - @sebspark/retry@1.0.23
+
 ## 4.1.29
 
 ### Patch Changes

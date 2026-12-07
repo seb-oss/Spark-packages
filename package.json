@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@sebspark/tsconfig": "3.0.32",
+    "@sebspark/tsconfig": "3.0.33",
     "@turbo/gen": "2.11.13",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",

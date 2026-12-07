@@ -1,5 +1,13 @@
 # @sebspark/openapi-client
 
+## 4.2.39
+
+### Patch Changes
+
+- Updated dependencies [1291c1f]
+  - @sebspark/retry@1.0.23
+  - @sebspark/openapi-core@4.1.30
+
 ## 4.2.38
 
 ### Patch Changes
