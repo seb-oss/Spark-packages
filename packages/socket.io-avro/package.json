@@ -50,7 +50,7 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@sebspark/expect-eventually": "0.1.18",
     "@sebspark/tsconfig": "3.0.31",
     "find-free-ports": "3.1.1",

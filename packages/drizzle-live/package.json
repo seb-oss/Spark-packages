@@ -24,7 +24,7 @@
     "typecheck": "tsc --noEmit -p . && vitest --typecheck.only --passWithNoTests --run --fsModuleCachePath node_modules/.vitest-cache"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@sebspark/expect-eventually": "0.1.18",
     "@sebspark/tsconfig": "3.0.31",
     "@testcontainers/postgresql": "12.2.2",
