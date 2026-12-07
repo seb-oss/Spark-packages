@@ -2040,14 +2040,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation-socket.io@npm:0.72.0":
-  version: 0.72.0
-  resolution: "@opentelemetry/instrumentation-socket.io@npm:0.72.0"
+"@opentelemetry/instrumentation-socket.io@npm:0.73.1":
+  version: 0.73.1
+  resolution: "@opentelemetry/instrumentation-socket.io@npm:0.73.1"
   dependencies:
-    "@opentelemetry/instrumentation": "npm:^0.301.0"
+    "@opentelemetry/instrumentation": "npm:^0.302.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/0e5d97712f4ea5ecefd6ce868cfbf57928169e87d976ce5e7b2111e3d0580adf83d6086425ae600966d409dbee6c4cc914c7d0734bc5cf842c7230084eeca2a5
+  checksum: 10c0/40232d70015a1297a10eb7632811c042f8c2c6b10fbdd27b6523262612d20632332d80d91f33c2cef57bf1c434d28365af6d43785d52a58557119df1227aff59
   languageName: node
   linkType: hard
 
@@ -2074,18 +2074,6 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ">=1.10.0 <1.11.0"
   checksum: 10c0/a025a2b150d4b53bf43c5bd4bd1e7c293487f823170707961f9fe7c8283bc5dafd9cbc05d0a884eb61b48319fc45919a4400861c76c058927effcadd153c35c4
-  languageName: node
-  linkType: hard
-
-"@opentelemetry/instrumentation@npm:^0.301.0":
-  version: 0.301.0
-  resolution: "@opentelemetry/instrumentation@npm:0.301.0"
-  dependencies:
-    import-in-the-middle: "npm:^3.0.0"
-    require-in-the-middle: "npm:^8.0.0"
-  peerDependencies:
-    "@opentelemetry/api": ">=1.10.0 <1.11.0"
-  checksum: 10c0/241faa584e4ee421aa209e041510b7bac99d6d85779dcbb83c7664441c9dbf92809ae693f59116c99d6208f00e4f3c556528921b3c614989b8ac43bcd588d3ad
   languageName: node
   linkType: hard
 
@@ -3317,7 +3305,7 @@ __metadata:
     "@opentelemetry/instrumentation-http": "npm:0.302.0"
     "@opentelemetry/instrumentation-net": "npm:0.70.1"
     "@opentelemetry/instrumentation-redis": "npm:0.74.1"
-    "@opentelemetry/instrumentation-socket.io": "npm:0.72.0"
+    "@opentelemetry/instrumentation-socket.io": "npm:0.73.1"
     "@opentelemetry/instrumentation-undici": "npm:0.36.1"
     "@opentelemetry/resource-detector-container": "npm:0.9.3"
     "@opentelemetry/resource-detector-gcp": "npm:0.61.1"
