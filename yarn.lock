@@ -2248,15 +2248,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/resource-detector-container@npm:0.9.1":
-  version: 0.9.1
-  resolution: "@opentelemetry/resource-detector-container@npm:0.9.1"
+"@opentelemetry/resource-detector-container@npm:0.9.3":
+  version: 0.9.3
+  resolution: "@opentelemetry/resource-detector-container@npm:0.9.3"
   dependencies:
     "@opentelemetry/core": "npm:^3.0.0"
     "@opentelemetry/resources": "npm:^3.0.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/8384bf0d062052015831af7ffe30e3650eee1149422f858af9b1665bf8d53f92d73afdb9d2fdde94adf02d414bc86d341d37a8a2a70b6d3b1566e99996f81ea6
+  checksum: 10c0/95fc341fa2594c6554c6a9396a2b0516749c57ea0e87f36f0737cd7e362cbd88085f802ce9d62b5fd5b2653149a4cdd5c4c20e99357a8523801dac7e21105613
   languageName: node
   linkType: hard
 
@@ -3430,7 +3430,7 @@ __metadata:
     "@opentelemetry/instrumentation-redis": "npm:0.73.0"
     "@opentelemetry/instrumentation-socket.io": "npm:0.72.0"
     "@opentelemetry/instrumentation-undici": "npm:0.35.1"
-    "@opentelemetry/resource-detector-container": "npm:0.9.1"
+    "@opentelemetry/resource-detector-container": "npm:0.9.3"
     "@opentelemetry/resource-detector-gcp": "npm:0.61.1"
     "@opentelemetry/resources": "npm:3.1.2"
     "@opentelemetry/sdk-logs": "npm:3.1.2"
