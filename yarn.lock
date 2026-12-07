@@ -3022,7 +3022,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
     "@google-cloud/pubsub": "npm:6.4.1"
-    "@sebspark/hyper-media": "npm:0.1.9"
+    "@sebspark/hyper-media": "npm:1.0.0"
     "@sebspark/promise-cache": "npm:8.1.13"
     "@sebspark/tsconfig": "npm:3.0.32"
     "@testcontainers/gcloud": "npm:12.2.2"
@@ -3036,7 +3036,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/hyper-media@npm:0.1.9, @sebspark/hyper-media@workspace:packages/hyper-media":
+"@sebspark/hyper-media@npm:1.0.0, @sebspark/hyper-media@workspace:packages/hyper-media":
   version: 0.0.0-use.local
   resolution: "@sebspark/hyper-media@workspace:packages/hyper-media"
   dependencies:

@@ -1,5 +1,12 @@
 # @sebspark/health-check
 
+## 3.1.5
+
+### Patch Changes
+
+- Updated dependencies [4dcf08e]
+  - @sebspark/hyper-media@1.0.0
+
 ## 3.1.4
 
 ### Patch Changes
