@@ -2024,15 +2024,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation-fs@npm:0.44.0":
-  version: 0.44.0
-  resolution: "@opentelemetry/instrumentation-fs@npm:0.44.0"
+"@opentelemetry/instrumentation-fs@npm:0.45.1":
+  version: 0.45.1
+  resolution: "@opentelemetry/instrumentation-fs@npm:0.45.1"
   dependencies:
     "@opentelemetry/core": "npm:^3.0.0"
-    "@opentelemetry/instrumentation": "npm:^0.301.0"
+    "@opentelemetry/instrumentation": "npm:^0.302.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/f78153ede511a6b301e72b3f30bf67b4cca160eb4c15dd440deaf3d4ce5cd6a07504d74b2e2e831db573bcef5970fcbc97177cb8c9d7beb211f028bd95aa1456
+  checksum: 10c0/37b83f588de812c2211134e14e8f09cc400594884015f349fdce0879cd8b90c70fd76e5e1b721413d15642941000eb674294a47aed683c96e1fd15eab79b04ff
   languageName: node
   linkType: hard
 
@@ -3409,7 +3409,7 @@ __metadata:
     "@opentelemetry/instrumentation": "npm:0.301.2"
     "@opentelemetry/instrumentation-dns": "npm:0.68.0"
     "@opentelemetry/instrumentation-express": "npm:0.73.0"
-    "@opentelemetry/instrumentation-fs": "npm:0.44.0"
+    "@opentelemetry/instrumentation-fs": "npm:0.45.1"
     "@opentelemetry/instrumentation-grpc": "npm:0.302.0"
     "@opentelemetry/instrumentation-http": "npm:0.301.2"
     "@opentelemetry/instrumentation-net": "npm:0.70.1"
