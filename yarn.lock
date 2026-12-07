@@ -1762,6 +1762,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@opentelemetry/api-config@npm:0.302.0":
+  version: 0.302.0
+  resolution: "@opentelemetry/api-config@npm:0.302.0"
+  checksum: 10c0/b4eb14e525f5d0e216de6b3a71d7db28e311d1b583f649e388df21a1a0f83e4a64ac5795d44b801efddf4c6ae5cfbde61c11996cb89f0043c243845bd5b72959
+  languageName: node
+  linkType: hard
+
 "@opentelemetry/api@npm:1.10.0":
   version: 1.10.0
   resolution: "@opentelemetry/api@npm:1.10.0"
@@ -2022,15 +2029,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation-grpc@npm:0.301.2":
-  version: 0.301.2
-  resolution: "@opentelemetry/instrumentation-grpc@npm:0.301.2"
+"@opentelemetry/instrumentation-grpc@npm:0.302.0":
+  version: 0.302.0
+  resolution: "@opentelemetry/instrumentation-grpc@npm:0.302.0"
   dependencies:
-    "@opentelemetry/instrumentation": "npm:0.301.2"
+    "@opentelemetry/instrumentation": "npm:0.302.0"
     "@opentelemetry/semantic-conventions": "npm:^1.29.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/5122062d15997e19b20409a0c29b6f97accf8cf6b27c8881a4297160a48a4ed91ea11a3802030f19f280851d9977f0db5ac3b634bedfc9a77c0ec74cea3afc1f
+  checksum: 10c0/b0fe2c540dc0b8df9df2bfba4e6b9047c688c0ea75739cfdeae6ce425e746b3dfccbe59b25717f5bc950976ff65e7a124f9bdbd29c16948a94ded466cfe327fc
   languageName: node
   linkType: hard
 
@@ -2106,6 +2113,19 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ">=1.10.0 <1.11.0"
   checksum: 10c0/2130010b0e816d09f5736ebafbce5ecb03cdf63af1b2badc0c8e6a873efcab5cadcd79a3da08212863bcc4d33fa7e38d4ca984ee9504b57efc794d9ac7ea8b68
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/instrumentation@npm:0.302.0":
+  version: 0.302.0
+  resolution: "@opentelemetry/instrumentation@npm:0.302.0"
+  dependencies:
+    "@opentelemetry/api-config": "npm:0.302.0"
+    import-in-the-middle: "npm:^3.0.0"
+    require-in-the-middle: "npm:^8.0.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10c0/a025a2b150d4b53bf43c5bd4bd1e7c293487f823170707961f9fe7c8283bc5dafd9cbc05d0a884eb61b48319fc45919a4400861c76c058927effcadd153c35c4
   languageName: node
   linkType: hard
 
@@ -3422,7 +3442,7 @@ __metadata:
     "@opentelemetry/instrumentation-dns": "npm:0.68.0"
     "@opentelemetry/instrumentation-express": "npm:0.73.0"
     "@opentelemetry/instrumentation-fs": "npm:0.44.0"
-    "@opentelemetry/instrumentation-grpc": "npm:0.301.2"
+    "@opentelemetry/instrumentation-grpc": "npm:0.302.0"
     "@opentelemetry/instrumentation-http": "npm:0.301.2"
     "@opentelemetry/instrumentation-net": "npm:0.69.0"
     "@opentelemetry/instrumentation-redis": "npm:0.73.0"
