@@ -8870,7 +8870,7 @@ __metadata:
     "@vitest/coverage-v8": "npm:5.1.2"
     husky: "npm:9.1.7"
     knip: "npm:6.51.0"
-    syncpack: "npm:15.3.5"
+    syncpack: "npm:15.4.0"
     turbo: "npm:2.11.13"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.1"
@@ -9415,74 +9415,74 @@ __metadata:
   languageName: node
   linkType: hard
 
-"syncpack-darwin-arm64@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-darwin-arm64@npm:15.3.5"
+"syncpack-darwin-arm64@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-darwin-arm64@npm:15.4.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"syncpack-darwin-x64@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-darwin-x64@npm:15.3.5"
+"syncpack-darwin-x64@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-darwin-x64@npm:15.4.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"syncpack-linux-arm64-musl@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-linux-arm64-musl@npm:15.3.5"
+"syncpack-linux-arm64-musl@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-linux-arm64-musl@npm:15.4.0"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"syncpack-linux-arm64@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-linux-arm64@npm:15.3.5"
+"syncpack-linux-arm64@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-linux-arm64@npm:15.4.0"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"syncpack-linux-x64-musl@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-linux-x64-musl@npm:15.3.5"
+"syncpack-linux-x64-musl@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-linux-x64-musl@npm:15.4.0"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"syncpack-linux-x64@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-linux-x64@npm:15.3.5"
+"syncpack-linux-x64@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-linux-x64@npm:15.4.0"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"syncpack-windows-arm64@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-windows-arm64@npm:15.3.5"
+"syncpack-windows-arm64@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-windows-arm64@npm:15.4.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"syncpack-windows-x64@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack-windows-x64@npm:15.3.5"
+"syncpack-windows-x64@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack-windows-x64@npm:15.4.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"syncpack@npm:15.3.5":
-  version: 15.3.5
-  resolution: "syncpack@npm:15.3.5"
+"syncpack@npm:15.4.0":
+  version: 15.4.0
+  resolution: "syncpack@npm:15.4.0"
   dependencies:
-    syncpack-darwin-arm64: "npm:15.3.5"
-    syncpack-darwin-x64: "npm:15.3.5"
-    syncpack-linux-arm64: "npm:15.3.5"
-    syncpack-linux-arm64-musl: "npm:15.3.5"
-    syncpack-linux-x64: "npm:15.3.5"
-    syncpack-linux-x64-musl: "npm:15.3.5"
-    syncpack-windows-arm64: "npm:15.3.5"
-    syncpack-windows-x64: "npm:15.3.5"
+    syncpack-darwin-arm64: "npm:15.4.0"
+    syncpack-darwin-x64: "npm:15.4.0"
+    syncpack-linux-arm64: "npm:15.4.0"
+    syncpack-linux-arm64-musl: "npm:15.4.0"
+    syncpack-linux-x64: "npm:15.4.0"
+    syncpack-linux-x64-musl: "npm:15.4.0"
+    syncpack-windows-arm64: "npm:15.4.0"
+    syncpack-windows-x64: "npm:15.4.0"
   dependenciesMeta:
     syncpack-darwin-arm64:
       optional: true
@@ -9502,7 +9502,7 @@ __metadata:
       optional: true
   bin:
     syncpack: index.cjs
-  checksum: 10c0/ec5166baa07ec65ef6aea2686fa64972c6eb25c543cce78cb47ea710733dc447110b1e82b529d3bc226cad38fe1db31f0a8a942245c6f7d30d0ccc4e83d9da69
+  checksum: 10c0/a4d7cbc6b1a1badf110d8175c78d686e966fde8d52389b3371dd2c48852c0d05b0cda4b83aa6ece08ace8474e99e1e71d61fee56cb110b11ce23dbc35c27fd78
   languageName: node
   linkType: hard
 
