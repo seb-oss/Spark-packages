@@ -2061,17 +2061,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation-http@npm:0.301.2":
-  version: 0.301.2
-  resolution: "@opentelemetry/instrumentation-http@npm:0.301.2"
+"@opentelemetry/instrumentation-http@npm:0.302.0":
+  version: 0.302.0
+  resolution: "@opentelemetry/instrumentation-http@npm:0.302.0"
   dependencies:
-    "@opentelemetry/core": "npm:3.1.1"
-    "@opentelemetry/instrumentation": "npm:0.301.2"
+    "@opentelemetry/api-config": "npm:0.302.0"
+    "@opentelemetry/core": "npm:3.1.2"
+    "@opentelemetry/instrumentation": "npm:0.302.0"
     "@opentelemetry/semantic-conventions": "npm:^1.29.0"
     forwarded-parse: "npm:2.2.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/5cf483a4be2788601bb1ac388c480a3ecce34ae4c9804849983b4c655ecd0ff71997ca917672125030df7527711a3e06927f0ee7833a26569c25a7d2b66c68d7
+  checksum: 10c0/a50a287df0b0531eb8daccda3581b2a09f4c35a377007a089e5009d8ed7c28c53d466f1dcb42657584193a5e48f8c2b16b40c14c8e3559c8bcd6e5ac7e5b1060
   languageName: node
   linkType: hard
 
@@ -3392,7 +3393,7 @@ __metadata:
     "@opentelemetry/context-async-hooks": "npm:3.1.2"
     "@opentelemetry/core": "npm:3.1.2"
     "@opentelemetry/instrumentation": "npm:0.301.2"
-    "@opentelemetry/instrumentation-http": "npm:0.301.2"
+    "@opentelemetry/instrumentation-http": "npm:0.302.0"
     "@opentelemetry/instrumentation-undici": "npm:0.35.1"
     "@opentelemetry/sdk-trace": "npm:3.1.1"
     "@opentelemetry/semantic-conventions": "npm:1.45.0"
@@ -3424,7 +3425,7 @@ __metadata:
     "@opentelemetry/instrumentation-express": "npm:0.73.0"
     "@opentelemetry/instrumentation-fs": "npm:0.45.1"
     "@opentelemetry/instrumentation-grpc": "npm:0.302.0"
-    "@opentelemetry/instrumentation-http": "npm:0.301.2"
+    "@opentelemetry/instrumentation-http": "npm:0.302.0"
     "@opentelemetry/instrumentation-net": "npm:0.70.1"
     "@opentelemetry/instrumentation-redis": "npm:0.73.0"
     "@opentelemetry/instrumentation-socket.io": "npm:0.72.0"
