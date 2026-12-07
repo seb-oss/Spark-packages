@@ -1,4 +1,26 @@
-import type { Request } from 'express'
+import { assertRequest } from './request'
+import type { RequestLike } from './types'
+
+export interface ResolveUrlOptions {
+  /** Uses X-Forwarded-Proto when true. Defaults to protocol-relative URLs. */
+  useForwardedProto?: boolean
+}
+
+/**
+ * Returns the public-facing origin from forwarded headers.
+ *
+ * @param req - The request; only `get` and `originalUrl` are read.
+ * @param options - URL formatting options.
+ * @returns The public origin (`//host/prefix` by default).
+ */
+export const publicOrigin = (
+  req: RequestLike,
+  options: ResolveUrlOptions = {}
+): string => {
+  assertRequest(req)
+  const { host, prefix } = readPublicParts(req)
+  return `${schemePrefix(req, options)}${host}${prefix}`
+}
 
 /**
  * Constructs a public-facing URL from the request context.
@@ -18,7 +40,7 @@ import type { Request } from 'express'
  * All URLs use implicit protocol (`//host/path`) so the client inherits
  * the protocol from its own context.
  *
- * @param req - The Express request.
+ * @param req - The request; only `get` and `originalUrl` are read.
  * @param url - Optional URL to resolve. Omit to get the self URL.
  * @returns A protocol-relative public-facing URL.
  *
@@ -28,25 +50,47 @@ import type { Request } from 'express'
  * resolveUrl(req, './detail')    // //api.example.com/trading/v1/orders/detail
  * resolveUrl(req, '../ping')     // //api.example.com/trading/v1/ping
  */
-export const resolveUrl = (req: Request, url?: string): string => {
-  const host =
-    req.get('x-forwarded-host')?.split(',')[0].trim() ?? req.get('host') ?? ''
-
-  const prefix = (req.get('x-forwarded-prefix') ?? '')
-    .split(',')
-    .map((s) => s.trim().replace(/\/$/, ''))
-    .join('')
+export const resolveUrl = (
+  req: RequestLike,
+  url?: string,
+  options: ResolveUrlOptions = {}
+): string => {
+  assertRequest(req)
+  const { host, prefix } = readPublicParts(req)
 
   const originalUrl = req.originalUrl
   const originalPath = originalUrl.split('?')[0].replace(/\/$/, '')
   const query = originalUrl.includes('?') ? `?${originalUrl.split('?')[1]}` : ''
 
   if (!url) {
-    return `//${host}${prefix}${originalPath}${query}`
+    return `${publicOrigin(req, options)}${originalPath}${query}`
   }
 
   const resolved = resolveSegment(prefix, originalPath, url)
-  return `//${host}${resolved}`
+  return `${schemePrefix(req, options)}${host}${resolved}`
+}
+
+const readPublicParts = (
+  req: RequestLike
+): { host: string; prefix: string } => {
+  const host =
+    req.get('x-forwarded-host')?.split(',')[0]?.trim() ?? req.get('host') ?? ''
+
+  const prefix = (req.get('x-forwarded-prefix') ?? '')
+    .split(',')
+    .map((segment) => segment.trim().replace(/\/$/, ''))
+    .join('')
+
+  return { host, prefix }
+}
+
+const schemePrefix = (req: RequestLike, options: ResolveUrlOptions): string => {
+  if (!options.useForwardedProto) {
+    return '//'
+  }
+
+  const proto = req.get('x-forwarded-proto')?.split(',')[0]?.trim()
+  return proto ? `${proto}://` : '//'
 }
 
 /**

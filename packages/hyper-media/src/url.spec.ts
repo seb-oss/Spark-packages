@@ -1,6 +1,7 @@
 import type { Request } from 'express'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { resolveUrl } from './url'
+import type { RequestLike } from './types'
+import { publicOrigin, resolveUrl } from './url'
 
 const mockRequest = (
   headers: Partial<Record<string, string | undefined>> = {},
@@ -18,12 +19,45 @@ const mockRequest = (
 }
 
 describe('resolveUrl', () => {
+  describe('request validation', () => {
+    it('throws a clear error when request is missing', () => {
+      expect(() => resolveUrl(undefined as unknown as RequestLike)).toThrow(
+        'hyper-media: request is required'
+      )
+    })
+  })
+
   describe('host resolution', () => {
     it('uses x-forwarded-host over host header', () => {
       const req = mockRequest({ host: 'internal.gcp.local' })
       expect(resolveUrl(req, '/foo')).toBe(
         '//api.example.com/trading/exchange/v1/foo'
       )
+    })
+
+    describe('scheme selection', () => {
+      it('defaults to protocol-relative urls', () => {
+        const req = mockRequest({ 'x-forwarded-proto': 'https' })
+        expect(resolveUrl(req, '/foo')).toBe(
+          '//api.example.com/trading/exchange/v1/foo'
+        )
+      })
+
+      it('uses x-forwarded-proto when requested', () => {
+        const req = mockRequest({ 'x-forwarded-proto': 'https' })
+        expect(resolveUrl(req, '/foo', { useForwardedProto: true })).toBe(
+          'https://api.example.com/trading/exchange/v1/foo'
+        )
+      })
+
+      it('uses first proto value when header has multiple values', () => {
+        const req = mockRequest({
+          'x-forwarded-proto': 'https, http',
+        })
+        expect(resolveUrl(req, '/foo', { useForwardedProto: true })).toBe(
+          'https://api.example.com/trading/exchange/v1/foo'
+        )
+      })
     })
     it('falls back to host header when x-forwarded-host is absent', () => {
       const req = mockRequest({
@@ -48,6 +82,38 @@ describe('resolveUrl', () => {
         host: undefined,
       })
       expect(resolveUrl(req, '/foo')).toBe('///trading/exchange/v1/foo')
+    })
+  })
+
+  describe('publicOrigin', () => {
+    it('returns the host and accumulated prefix', () => {
+      const req = mockRequest()
+      expect(publicOrigin(req)).toBe('//api.example.com/trading/exchange/v1')
+    })
+
+    it('supports loose request objects', () => {
+      const req: RequestLike = {
+        get: ((header) =>
+          ({
+            'x-forwarded-host': 'api.example.com',
+            'x-forwarded-prefix': '/trading/exchange,/v1',
+          })[header.toLowerCase()]) as RequestLike['get'],
+        originalUrl: '/orders',
+      }
+      expect(publicOrigin(req)).toBe('//api.example.com/trading/exchange/v1')
+    })
+
+    it('uses x-forwarded-proto when requested', () => {
+      const req = mockRequest({ 'x-forwarded-proto': 'https' })
+      expect(publicOrigin(req, { useForwardedProto: true })).toBe(
+        'https://api.example.com/trading/exchange/v1'
+      )
+    })
+
+    it('throws a clear error when request is missing', () => {
+      expect(() => publicOrigin(undefined as unknown as RequestLike)).toThrow(
+        'hyper-media: request is required'
+      )
     })
   })
 

@@ -1,30 +1,36 @@
-import type { Request } from 'express'
-import type { CursorListEntity, CursorMeta, Entity, Link } from './types'
+import { assertRequest } from './request'
+import type {
+  CursorListEntity,
+  CursorMeta,
+  Entity,
+  Link,
+  RequestLike,
+} from './types'
 import { resolveUrl } from './url'
 
 /**
  * Builds a cursor navigation URL by merging the cursor and page size into the
  * current request's query params, replacing any existing cursor params.
  *
- * @param req - The Express request.
+ * @param req - The request.
  * @param cursor - The cursor value to set.
  * @param cursorParam - Whether this is a next or prev cursor.
  * @param pageSize - Number of items per page.
- * @returns A path-relative URL with cursor and page_size query params merged in.
+ * @returns A path-relative URL with cursor and pageSize query params merged in.
  */
 const buildCursorUrl = (
-  req: Request,
+  req: RequestLike,
   cursor: string,
-  cursorParam: 'next_cursor' | 'prev_cursor',
+  cursorParam: 'nextCursor' | 'prevCursor',
   pageSize: number
 ): string => {
   const [path, queryString] = req.originalUrl.split('?')
   const params = new URLSearchParams(queryString)
   // Remove both cursor params before setting the new one to avoid duplicates
-  params.delete('next_cursor')
-  params.delete('prev_cursor')
+  params.delete('nextCursor')
+  params.delete('prevCursor')
   params.set(cursorParam, cursor)
-  params.set('page_size', String(pageSize))
+  params.set('pageSize', String(pageSize))
   return `${path}?${params.toString()}`
 }
 
@@ -32,15 +38,15 @@ const buildCursorUrl = (
  * Builds the first-page URL by stripping all cursor and page size params
  * while preserving any other query params such as filters.
  *
- * @param req - The Express request.
- * @returns A path-relative URL with cursor and page_size params removed.
+ * @param req - The request.
+ * @returns A path-relative URL with cursor and pageSize params removed.
  */
-const buildFirstUrl = (req: Request): string => {
+const buildFirstUrl = (req: RequestLike): string => {
   const [path, queryString] = req.originalUrl.split('?')
   const params = new URLSearchParams(queryString)
-  params.delete('next_cursor')
-  params.delete('prev_cursor')
-  params.delete('page_size')
+  params.delete('nextCursor')
+  params.delete('prevCursor')
+  params.delete('pageSize')
   const query = params.toString()
   return query ? `${path}?${query}` : path
 }
@@ -48,7 +54,7 @@ const buildFirstUrl = (req: Request): string => {
 /**
  * Wraps a pre-mapped list of entities in a cursor-based pagination envelope.
  *
- * @param req - The Express request, used to construct public-facing URLs.
+ * @param req - The request, used to construct public-facing URLs.
  * @param data - Pre-mapped entities, each wrapped with {@link toEntity}.
  * @param pageSize - Number of items per page.
  * @param nextCursor - Cursor for the next page. Omit or pass undefined if on the last page.
@@ -65,13 +71,14 @@ const buildFirstUrl = (req: Request): string => {
  * )
  */
 export const toCursorListEntity = <T, E extends Entity<T>>(
-  req: Request,
+  req: RequestLike,
   data: E[],
   pageSize: number,
   nextCursor?: string | undefined,
   prevCursor?: string | undefined
 ): CursorListEntity<T> => {
-  const _meta: CursorMeta = {
+  assertRequest(req)
+  const meta: CursorMeta = {
     pageSize,
     ...(nextCursor && { nextCursor }),
     ...(prevCursor && { prevCursor }),
@@ -84,21 +91,15 @@ export const toCursorListEntity = <T, E extends Entity<T>>(
     first: toLink(resolveUrl(req, buildFirstUrl(req))),
     ...(nextCursor && {
       next: toLink(
-        resolveUrl(
-          req,
-          buildCursorUrl(req, nextCursor, 'next_cursor', pageSize)
-        )
+        resolveUrl(req, buildCursorUrl(req, nextCursor, 'nextCursor', pageSize))
       ),
     }),
     ...(prevCursor && {
       prev: toLink(
-        resolveUrl(
-          req,
-          buildCursorUrl(req, prevCursor, 'prev_cursor', pageSize)
-        )
+        resolveUrl(req, buildCursorUrl(req, prevCursor, 'prevCursor', pageSize))
       ),
     }),
   }
 
-  return { data, _meta, links }
+  return { data, meta, links }
 }

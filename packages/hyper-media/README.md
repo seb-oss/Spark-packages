@@ -50,13 +50,23 @@ URLs are constructed using forwarded headers in the following order:
 | `X-Forwarded-Host` | Public-facing hostname set by Gateway |
 | `X-Forwarded-Prefix` | Path prefix accumulated across Load Balancer hops |
 
-All hrefs use implicit protocol (`//host/path`) so the client inherits the protocol from the page context.
+By default, hrefs use implicit protocol (`//host/path`); see `useForwardedProto`.
 
 ---
 
 ## API
 
-### `resolveUrl(req, url?)`
+### Request type
+
+All functions take only what they read:
+
+```typescript
+type RequestLike = Pick<Request, 'get' | 'originalUrl'>
+```
+
+An Express `Request` fits, and so does a loose `Partial<Request>` from generated handlers, so no cast is needed. An `undefined` request throws `TypeError: hyper-media: request is required`.
+
+### `resolveUrl(req, url?, options?)`
 
 Constructs a full public-facing URL from the request context.
 
@@ -82,6 +92,26 @@ resolveUrl(req, '../ping')
 // Bare string — treated as relative (same as ./)
 resolveUrl(req, 'detail')
 // => //api.example.com/trading/exchange/v1/orders/detail
+
+// Optional: use X-Forwarded-Proto
+resolveUrl(req, '/health', { useForwardedProto: true })
+// => https://api.example.com/trading/exchange/v1/health
+```
+
+By default, URLs are protocol-relative (`//host/path`) for browser compatibility. Set `{ useForwardedProto: true }` to emit `https://host/path` (or whatever `X-Forwarded-Proto` provides).
+
+### `publicOrigin(req, options?)`
+
+Returns the parsed public origin (forwarded host + joined forwarded prefix), without appending the current request path.
+
+```typescript
+import { publicOrigin } from '@sebspark/hyper-media'
+
+publicOrigin(req)
+// => //api.example.com/trading/exchange/v1
+
+publicOrigin(req, { useForwardedProto: true })
+// => https://api.example.com/trading/exchange/v1
 ```
 
 ### `toEntity(req, data, links?)`
@@ -109,7 +139,7 @@ const entity = toEntity(req, order, {
 // }
 ```
 
-`self` is derived from the request unless overridden overridden by the caller.
+`self` is derived from the request, but callers can override it: the links are spread after it, so `{ self: ... }` wins.
 
 Links accept either a full `Link` object or a string shorthand which defaults to `GET`:
 
@@ -119,15 +149,72 @@ toEntity(req, data, { parent: '/orders' })
 toEntity(req, data, { parent: { method: 'GET', href: '/orders' } })
 ```
 
+Typed link names are supported when you want strict response shapes:
+
+```typescript
+import type { Entity } from '@sebspark/hyper-media'
+
+const entity: Entity<Order, 'cancel' | 'replace'> = toEntity(req, order, {
+  cancel: '/orders/1/cancel',
+  replace: '/orders/1/replace',
+})
+```
+
+### `linkTo(req)`
+
+Builds a standalone link, e.g. for list-row `self` links, action links or a `Location` header. Supports `get`, `post`, `put`, `patch` and `delete`.
+
+```typescript
+import { linkTo } from '@sebspark/hyper-media'
+
+linkTo(req).get('/orders/1')
+// => { method: 'GET', href: '//api.example.com/trading/exchange/v1/orders/1' }
+linkTo(req).post('/orders/1/cancel')
+// => { method: 'POST', href: '//api.example.com/trading/exchange/v1/orders/1/cancel' }
+```
+
+### `resolveLinks(req, links)`
+
+Resolves every `href` with `resolveUrl` and drops `undefined` entries. Use it for links built with root-relative paths.
+
+```typescript
+resolveLinks(req, {
+  cancel: { method: 'DELETE', href: '/orders/1', title: 'Cancel' },
+  replace: undefined,
+})
+// => { cancel: { method: 'DELETE', href: '//api.example.com/.../orders/1', title: 'Cancel' } }
+```
+
+### `toPageLinks(req, { page, pageSize, total })`
+
+Returns only the pagination links (`self`, `first`, `last`, optional `prev`/`next`) for lists that wrap their own envelope. Hrefs are absolute, existing query params are kept, `page` and `pageSize` are set, and `last` is at least page 1 when `total` is 0.
+
+```typescript
+import { toPageLinks } from '@sebspark/hyper-media'
+
+const links = toPageLinks(req, { page: 2, pageSize: 10, total: 30 })
+
+// =>
+// {
+//   self:  { method: 'GET', href: '//api.example.com/.../orders?status=active' },
+//   first: { method: 'GET', href: '//api.example.com/.../orders?status=active&page=1&pageSize=10' },
+//   last:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=3&pageSize=10' },
+//   prev:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=1&pageSize=10' },
+//   next:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=3&pageSize=10' },
+// }
+```
+
 ### `toPageListEntity(req, data, page, pageSize, total)`
 
 Wraps a pre-mapped list of entities in a page-based list envelope with pagination links.
+
+The response shape is `{ data, meta, links }`; query params are `page` and `pageSize`.
 
 ```typescript
 import { toEntity, toPageListEntity } from '@sebspark/hyper-media'
 
 const mappedItems = orders.map((order) =>
-  toEntity(req, order, { self: `./orders/${order.id}` })
+  toEntity(req, order, { self: `./${order.id}` })
 )
 
 const entity = toPageListEntity(req, mappedItems, page, pageSize, total)
@@ -135,13 +222,13 @@ const entity = toPageListEntity(req, mappedItems, page, pageSize, total)
 // =>
 // {
 //   data: [...],
-//   _meta: { page: 2, pageSize: 10, total: 30 },
+//   meta: { page: 2, pageSize: 10, total: 30 },
 //   links: {
 //     self:  { method: 'GET', href: '//api.example.com/.../orders?status=active' },
-//     first: { method: 'GET', href: '//api.example.com/.../orders?status=active&page=1&page_size=10' },
-//     last:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=3&page_size=10' },
-//     prev:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=1&page_size=10' },
-//     next:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=3&page_size=10' },
+//     first: { method: 'GET', href: '//api.example.com/.../orders?status=active&page=1&pageSize=10' },
+//     last:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=3&pageSize=10' },
+//     prev:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=1&pageSize=10' },
+//     next:  { method: 'GET', href: '//api.example.com/.../orders?status=active&page=3&pageSize=10' },
 //   }
 // }
 ```
@@ -158,7 +245,7 @@ Wraps a pre-mapped list of entities in a cursor-based list envelope.
 import { toEntity, toCursorListEntity } from '@sebspark/hyper-media'
 
 const mappedItems = orders.map((order) =>
-  toEntity(req, order, { self: `./orders/${order.id}` })
+  toEntity(req, order, { self: `./${order.id}` })
 )
 
 const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc', 'prev-abc')
@@ -166,20 +253,35 @@ const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc', 'prev-abc')
 // =>
 // {
 //   data: [...],
-//   _meta: { pageSize: 10, nextCursor: 'next-abc', prevCursor: 'prev-abc' },
+//   meta: { pageSize: 10, nextCursor: 'next-abc', prevCursor: 'prev-abc' },
 //   links: {
 //     self:  { method: 'GET', href: '//api.example.com/.../orders' },
 //     first: { method: 'GET', href: '//api.example.com/.../orders' },
-//     next:  { method: 'GET', href: '//api.example.com/.../orders?next_cursor=next-abc&page_size=10' },
-//     prev:  { method: 'GET', href: '//api.example.com/.../orders?prev_cursor=prev-abc&page_size=10' },
+//     next:  { method: 'GET', href: '//api.example.com/.../orders?nextCursor=next-abc&pageSize=10' },
+//     prev:  { method: 'GET', href: '//api.example.com/.../orders?prevCursor=prev-abc&pageSize=10' },
 //   }
 // }
 ```
 
 - `next` is absent when `nextCursor` is not provided
 - `prev` is absent when `prevCursor` is not provided
-- `first` is the current URL stripped of all cursor and page_size params
+- `first` is the current URL stripped of all cursor and `pageSize` params
 - Existing query params (filters etc.) are preserved and merged
+
+### `fakeRequest({ host, prefix, proto, url })`
+
+Builds a minimal `RequestLike` for unit tests or shared helpers.
+
+```typescript
+import { fakeRequest } from '@sebspark/hyper-media'
+
+const req = fakeRequest({
+  host: 'api.example.com',
+  prefix: '/trading/exchange,/v1',
+  proto: 'https',
+  url: '/orders?status=active',
+})
+```
 
 ---
 

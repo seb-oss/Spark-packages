@@ -1,6 +1,8 @@
-import type { Request } from 'express'
-import type { Entity, Link } from './types'
+import { assertRequest } from './request'
+import type { Entity, Link, RequestLike } from './types'
 import { resolveUrl } from './url'
+
+type EntityLinkInput = Record<string, string | Link>
 
 /**
  * Normalises a mixed link record by converting string shorthands to full
@@ -9,9 +11,7 @@ import { resolveUrl } from './url'
  * @param links - A record of links, either as strings or full {@link Link} objects.
  * @returns A record of full {@link Link} objects.
  */
-const normaliseLinks = (
-  links: Record<string, string | Link>
-): Record<string, Link> => {
+const normaliseLinks = (links: EntityLinkInput): Record<string, Link> => {
   const result: Record<string, Link> = {}
   for (const [name, link] of Object.entries(links)) {
     result[name] =
@@ -24,7 +24,8 @@ const normaliseLinks = (
  * Wraps data in a hypermedia entity envelope with a self link and any
  * additional resolved links.
  *
- * The self link is always derived from the request and cannot be overridden.
+ * The self link is derived from the request, but callers can override it:
+ * the links are spread after it, so `{ self: ... }` wins.
  * All link hrefs are resolved against the public-facing URL constructed from
  * forwarded headers.
  *
@@ -35,7 +36,7 @@ const normaliseLinks = (
  * { parent: { method: 'GET', href: '/orders' } }
  * ```
  *
- * @param req - The Express request, used to construct public-facing URLs.
+ * @param req - The request, used to construct public-facing URLs.
  * @param data - The data to wrap.
  * @param links - Optional record of links, either as strings or full {@link Link} objects.
  * @returns An {@link Entity} with resolved links and a self link.
@@ -46,11 +47,18 @@ const normaliseLinks = (
  *   cancel: { method: 'DELETE', href: './cancel', title: 'Cancel order' },
  * })
  */
-export const toEntity = <T>(
-  req: Request,
+export function toEntity<T>(req: RequestLike, data: T): Entity<T, never>
+export function toEntity<T, LinkNames extends string>(
+  req: RequestLike,
   data: T,
-  links: Record<string, string | Link> = {}
-): Entity<T> => {
+  links: Record<LinkNames, string | Link>
+): Entity<T, Exclude<LinkNames, 'self'>>
+export function toEntity(
+  req: RequestLike,
+  data: unknown,
+  links: EntityLinkInput = {}
+): Entity<unknown> {
+  assertRequest(req)
   const resolvedLinks: Record<string, Link> = {}
   for (const [name, { method, href }] of Object.entries(
     normaliseLinks(links)

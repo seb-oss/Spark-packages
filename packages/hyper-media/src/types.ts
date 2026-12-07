@@ -1,3 +1,8 @@
+import type { Request } from 'express'
+
+/** The parts of an Express request that link building reads. */
+export type RequestLike = Pick<Request, 'get' | 'originalUrl'>
+
 /** HTTP methods available for hypermedia links. */
 export type Verb = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 
@@ -14,9 +19,9 @@ export interface Link {
 }
 
 /** A hypermedia entity envelope wrapping data with navigational links. */
-export interface Entity<T> {
+export interface Entity<T, LinkNames extends string = string> {
   data: T
-  links: Record<string, Link>
+  links: { self: Link } & Record<LinkNames, Link>
 }
 
 /** Pagination metadata for page-based list responses. */
@@ -29,9 +34,9 @@ export interface PageMeta {
 /** Pagination metadata for cursor-based list responses. */
 export interface CursorMeta {
   pageSize: number
-  /** Cursor to pass as next_cursor to retrieve the next page. Absent on the last page. */
+  /** Cursor to pass as nextCursor to retrieve the next page. Absent on the last page. */
   nextCursor?: string
-  /** Cursor to pass as prev_cursor to retrieve the previous page. Absent on the first page or when bidirectional paging is not supported. */
+  /** Cursor to pass as prevCursor to retrieve the previous page. Absent on the first page or when bidirectional paging is not supported. */
   prevCursor?: string
 }
 
@@ -53,13 +58,13 @@ export interface PageLinks extends CursorLinks {
 /** A cursor-based paginated list entity. */
 export interface CursorListEntity<T> {
   data: Entity<T>[]
-  _meta: CursorMeta
+  meta: CursorMeta
   links: CursorLinks
 }
 
 /** A page-based paginated list entity. */
 export interface PageListEntity<T> {
   data: Entity<T>[]
-  _meta: PageMeta
+  meta: PageMeta
   links: PageLinks
 }

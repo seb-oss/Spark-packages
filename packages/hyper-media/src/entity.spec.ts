@@ -1,7 +1,7 @@
 import type { Request } from 'express'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { toEntity } from './entity'
-import type { Link } from './types'
+import type { Link, RequestLike } from './types'
 
 const mockRequest = (
   headers: Partial<Record<string, string | undefined>> = {},
@@ -228,5 +228,18 @@ describe('toEntity', () => {
         },
       })
     })
+  })
+
+  it('lets the caller override self', () => {
+    const entity = toEntity(mockRequest(), {}, { self: '/orders/7' })
+    expect(entity.links.self.href).toBe(
+      '//api.example.com/trading/exchange/v1/orders/7'
+    )
+  })
+
+  it('throws a clear error when request is missing', () => {
+    expect(() => toEntity(undefined as unknown as RequestLike, {})).toThrow(
+      'hyper-media: request is required'
+    )
   })
 })

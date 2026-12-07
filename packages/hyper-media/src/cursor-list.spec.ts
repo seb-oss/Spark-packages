@@ -52,7 +52,7 @@ describe('toCursorListEntity', () => {
     it('includes pageSize and nextCursor', () => {
       const req = mockRequest()
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
-      expect(entity._meta).toEqual({ pageSize: 10, nextCursor: 'next-abc' })
+      expect(entity.meta).toEqual({ pageSize: 10, nextCursor: 'next-abc' })
     })
     it('includes pageSize, nextCursor and prevCursor', () => {
       const req = mockRequest()
@@ -63,7 +63,7 @@ describe('toCursorListEntity', () => {
         'next-abc',
         'prev-abc'
       )
-      expect(entity._meta).toEqual({
+      expect(entity.meta).toEqual({
         pageSize: 10,
         nextCursor: 'next-abc',
         prevCursor: 'prev-abc',
@@ -72,7 +72,7 @@ describe('toCursorListEntity', () => {
     it('includes only pageSize when no cursors', () => {
       const req = mockRequest()
       const entity = toCursorListEntity(req, mappedItems, 10)
-      expect(entity._meta).toEqual({ pageSize: 10 })
+      expect(entity.meta).toEqual({ pageSize: 10 })
     })
   })
 
@@ -97,7 +97,7 @@ describe('toCursorListEntity', () => {
 
   describe('first link', () => {
     it('strips cursor params from current url', () => {
-      const req = mockRequest({}, '/orders?next_cursor=abc&page_size=10')
+      const req = mockRequest({}, '/orders?nextCursor=abc&pageSize=10')
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
       expect(entity.links.first).toEqual({
         method: 'GET',
@@ -105,7 +105,7 @@ describe('toCursorListEntity', () => {
       })
     })
     it('preserves non-cursor query params', () => {
-      const req = mockRequest({}, '/orders?status=active&next_cursor=abc')
+      const req = mockRequest({}, '/orders?status=active&nextCursor=abc')
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
       expect(entity.links.first).toEqual({
         method: 'GET',
@@ -115,7 +115,7 @@ describe('toCursorListEntity', () => {
     it('preserves multiple non-cursor query params', () => {
       const req = mockRequest(
         {},
-        '/orders?status=active&type=fund&next_cursor=abc&prev_cursor=xyz'
+        '/orders?status=active&type=fund&nextCursor=abc&prevCursor=xyz'
       )
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
       expect(entity.links.first).toEqual({
@@ -136,12 +136,12 @@ describe('toCursorListEntity', () => {
       const entity = toCursorListEntity(req, mappedItems, 10, undefined)
       expect(entity.links.next).toBeUndefined()
     })
-    it('includes next_cursor query param', () => {
+    it('includes nextCursor query param', () => {
       const req = mockRequest()
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
       expect(entity.links.next).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?next_cursor=next-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?nextCursor=next-abc&pageSize=10',
       })
     })
     it('preserves existing query params', () => {
@@ -149,15 +149,15 @@ describe('toCursorListEntity', () => {
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
       expect(entity.links.next).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?status=active&next_cursor=next-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?status=active&nextCursor=next-abc&pageSize=10',
       })
     })
-    it('replaces existing next_cursor query param', () => {
-      const req = mockRequest({}, '/orders?next_cursor=old&status=active')
+    it('replaces existing nextCursor query param', () => {
+      const req = mockRequest({}, '/orders?nextCursor=old&status=active')
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
       expect(entity.links.next).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?status=active&next_cursor=next-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?status=active&nextCursor=next-abc&pageSize=10',
       })
     })
   })
@@ -179,7 +179,7 @@ describe('toCursorListEntity', () => {
       )
       expect(entity.links.prev).toBeUndefined()
     })
-    it('includes prev_cursor query param', () => {
+    it('includes prevCursor query param', () => {
       const req = mockRequest()
       const entity = toCursorListEntity(
         req,
@@ -190,7 +190,7 @@ describe('toCursorListEntity', () => {
       )
       expect(entity.links.prev).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?prev_cursor=prev-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?prevCursor=prev-abc&pageSize=10',
       })
     })
     it('preserves existing query params', () => {
@@ -204,11 +204,11 @@ describe('toCursorListEntity', () => {
       )
       expect(entity.links.prev).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?status=active&prev_cursor=prev-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?status=active&prevCursor=prev-abc&pageSize=10',
       })
     })
-    it('replaces existing prev_cursor query param', () => {
-      const req = mockRequest({}, '/orders?prev_cursor=old&status=active')
+    it('replaces existing prevCursor query param', () => {
+      const req = mockRequest({}, '/orders?prevCursor=old&status=active')
       const entity = toCursorListEntity(
         req,
         mappedItems,
@@ -218,7 +218,7 @@ describe('toCursorListEntity', () => {
       )
       expect(entity.links.prev).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?status=active&prev_cursor=prev-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?status=active&prevCursor=prev-abc&pageSize=10',
       })
     })
   })
@@ -232,7 +232,7 @@ describe('toCursorListEntity', () => {
       const entity = toCursorListEntity(req, mappedItems, 10, 'next-abc')
       expect(entity.links.next).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?status=active&type=fund&category=equity&next_cursor=next-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?status=active&type=fund&category=equity&nextCursor=next-abc&pageSize=10',
       })
     })
     it('preserves multiple filters on prev link', () => {
@@ -249,7 +249,15 @@ describe('toCursorListEntity', () => {
       )
       expect(entity.links.prev).toEqual({
         method: 'GET',
-        href: '//api.example.com/trading/exchange/v1/orders?status=active&type=fund&category=equity&prev_cursor=prev-abc&page_size=10',
+        href: '//api.example.com/trading/exchange/v1/orders?status=active&type=fund&category=equity&prevCursor=prev-abc&pageSize=10',
+      })
+    })
+
+    describe('request validation', () => {
+      it('fails clearly when req is undefined', () => {
+        expect(() =>
+          toCursorListEntity(undefined as never, mappedItems, 10, 'next-abc')
+        ).toThrow('hyper-media: request is required')
       })
     })
   })
