@@ -3159,7 +3159,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/openapi-client": "npm:4.2.38"
     "@sebspark/openapi-core": "npm:4.1.29"
-    "@sebspark/openapi-express": "npm:5.4.36"
+    "@sebspark/openapi-express": "npm:5.5.0"
     "@sebspark/openapi-typegen": "npm:5.3.7"
     "@types/express": "npm:5.0.6"
     express: "npm:5.3.0"
@@ -3170,7 +3170,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/openapi-express@npm:5.4.36, @sebspark/openapi-express@workspace:packages/openapi-express":
+"@sebspark/openapi-express@npm:5.5.0, @sebspark/openapi-express@workspace:packages/openapi-express":
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-express@workspace:packages/openapi-express"
   dependencies:

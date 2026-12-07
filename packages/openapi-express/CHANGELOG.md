@@ -1,5 +1,15 @@
 # @sebspark/openapi-express
 
+## 5.5.0
+
+### Minor Changes
+
+- cfa7055: Add an `instrumentation` option to `TypedRouter`. `instrumentation: false` turns off the router's own tracing and logging, for apps that instrument their handlers themselves. Defaults to `true`.
+
+### Patch Changes
+
+- cfa7055: openapi-express: add a new flag to disable/enable default instrumentation
+
 ## 5.4.36
 
 ### Patch Changes
