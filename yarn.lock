@@ -3419,7 +3419,7 @@ __metadata:
     "@opentelemetry/resource-detector-container": "npm:0.9.1"
     "@opentelemetry/resource-detector-gcp": "npm:0.61.1"
     "@opentelemetry/resources": "npm:3.1.2"
-    "@opentelemetry/sdk-logs": "npm:3.1.1"
+    "@opentelemetry/sdk-logs": "npm:3.1.2"
     "@opentelemetry/sdk-metrics": "npm:3.1.2"
     "@opentelemetry/sdk-node": "npm:0.301.2"
     "@opentelemetry/sdk-trace": "npm:3.1.1"
