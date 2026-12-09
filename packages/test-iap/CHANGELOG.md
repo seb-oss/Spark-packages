@@ -1,5 +1,11 @@
 # @sebspark/test-iap
 
+## 1.0.37
+
+### Patch Changes
+
+- 5b3a0b8: chore(deps): bump jose from 6.2.19 to 6.3.0
+
 ## 1.0.36
 
 ### Patch Changes

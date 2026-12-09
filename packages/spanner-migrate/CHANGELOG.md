@@ -1,5 +1,11 @@
 # @sebspark/spanner-migrate
 
+## 2.1.7
+
+### Patch Changes
+
+- 1931464: chore(deps): bump @inquirer/prompts from 8.8.1 to 8.8.2
+
 ## 2.1.6
 
 ### Patch Changes
