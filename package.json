@@ -42,7 +42,7 @@
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
-    "knip": "6.51.1",
+    "knip": "6.52.0",
     "syncpack": "15.4.0",
     "turbo": "2.11.13",
     "typescript": "7.0.2",

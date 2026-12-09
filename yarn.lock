@@ -7104,9 +7104,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:6.51.1":
-  version: 6.51.1
-  resolution: "knip@npm:6.51.1"
+"knip@npm:6.52.0":
+  version: 6.52.0
+  resolution: "knip@npm:6.52.0"
   dependencies:
     formatly: "npm:^0.12.3"
     get-tsconfig: "npm:4.14.3"
@@ -7122,7 +7122,7 @@ __metadata:
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10c0/879de51532c7d2efd4d5eddb5042fb2b9ec4b340402a13b3db8b924d94d5406c9da3649e12c457b0620956d53ec1387fd667367deb8a12166c7448caa95149fb
+  checksum: 10c0/b9f27c20c94bdaf4b9a82d30b6f7d3749944f72817ff4eed566f8bc872fec68748d925c0b1a92aef7a496d4e2dbeb09939c31a3acc3fdd3108548f860c58e4b0
   languageName: node
   linkType: hard
 
@@ -8670,7 +8670,7 @@ __metadata:
     "@types/node": "npm:26.6.11"
     "@vitest/coverage-v8": "npm:5.1.2"
     husky: "npm:9.1.7"
-    knip: "npm:6.51.1"
+    knip: "npm:6.52.0"
     syncpack: "npm:15.4.0"
     turbo: "npm:2.11.13"
     typescript: "npm:7.0.2"
