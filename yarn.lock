@@ -1235,10 +1235,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@inquirer/figures@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@inquirer/figures@npm:2.1.1"
-  checksum: 10c0/44a4de8f981499bdb5df3064c9ae12185ae7a0619afecbb130c195a7b3f02b9e433350b25122c990e9b9a1a8e2ce47bd9ca1dd070b7a545a88f53388a30fdcb0
+"@inquirer/figures@npm:3.0.0, @inquirer/figures@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "@inquirer/figures@npm:3.0.0"
+  checksum: 10c0/752469cc40c08cfe3a52075991adfccedac4fc45a026d0de0fa9dfbbb1d952c4d42a7e98281ecb34159351d0db54b721f64fef0716552edd45dcbab15de4c2b7
   languageName: node
   linkType: hard
 
@@ -1246,13 +1246,6 @@ __metadata:
   version: 1.0.15
   resolution: "@inquirer/figures@npm:1.0.15"
   checksum: 10c0/6e39a040d260ae234ae220180b7994ff852673e20be925f8aa95e78c7934d732b018cbb4d0ec39e600a410461bcb93dca771e7de23caa10630d255692e440f69
-  languageName: node
-  linkType: hard
-
-"@inquirer/figures@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "@inquirer/figures@npm:3.0.0"
-  checksum: 10c0/752469cc40c08cfe3a52075991adfccedac4fc45a026d0de0fa9dfbbb1d952c4d42a7e98281ecb34159351d0db54b721f64fef0716552edd45dcbab15de4c2b7
   languageName: node
   linkType: hard
 
@@ -2932,7 +2925,7 @@ __metadata:
   resolution: "@sebspark/cli-tester@workspace:packages/cli-tester"
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
-    "@inquirer/figures": "npm:2.1.1"
+    "@inquirer/figures": "npm:3.0.0"
     "@inquirer/prompts": "npm:9.0.0"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.0.2"
