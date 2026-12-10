@@ -1,5 +1,11 @@
 # @sebspark/cli-tester
 
+## 1.0.27
+
+### Patch Changes
+
+- c98c19f: chore(deps): bump @inquirer/figures from 2.1.1 to 3.0.0
+
 ## 1.0.26
 
 ### Patch Changes
