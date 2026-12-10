@@ -1,5 +1,11 @@
 # @sebspark/spanner-migrate
 
+## 2.1.8
+
+### Patch Changes
+
+- ff17f44: chore(deps): bump @inquirer/prompts from 8.8.2 to 9.0.0
+
 ## 2.1.7
 
 ### Patch Changes
