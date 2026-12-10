@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@inquirer/prompts": "8.8.2",
+    "@inquirer/prompts": "9.0.0",
     "@sebspark/tsconfig": "3.0.33",
     "typescript": "7.0.2",
     "vite": "8.4.1",
