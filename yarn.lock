@@ -769,12 +769,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@google-cloud/iam-credentials@npm:5.1.0":
-  version: 5.1.0
-  resolution: "@google-cloud/iam-credentials@npm:5.1.0"
+"@google-cloud/iam-credentials@npm:5.2.0":
+  version: 5.2.0
+  resolution: "@google-cloud/iam-credentials@npm:5.2.0"
   dependencies:
     google-gax: "npm:^6.0.0"
-  checksum: 10c0/e712580b717646ec9c97535dd9a7ef395d5c43257ebd31cc34d9ec962bcfedd93deab6631ab69a60de2c18ef9b953118177e946c6fb152f8ef76b8051ada7fd8
+  checksum: 10c0/d65bbd4d395a48510d118c0c40417371e429bc7921125335b3473fe2f5b92eb4630994b4aa4c128de0f1762565929dc6581b4719dcc66ad3093415c19b1a8bb3
   languageName: node
   linkType: hard
 
@@ -2997,7 +2997,7 @@ __metadata:
   resolution: "@sebspark/gcp-iam@workspace:packages/gcp-iam"
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
-    "@google-cloud/iam-credentials": "npm:5.1.0"
+    "@google-cloud/iam-credentials": "npm:5.2.0"
     "@sebspark/otel": "npm:5.1.3"
     "@sebspark/tsconfig": "npm:3.0.33"
     google-auth-library: "npm:11.4.0"

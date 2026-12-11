@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit -p . && vitest --typecheck.only --passWithNoTests --run --fsModuleCachePath node_modules/.vitest-cache"
   },
   "dependencies": {
-    "@google-cloud/iam-credentials": "5.1.0",
+    "@google-cloud/iam-credentials": "5.2.0",
     "@sebspark/otel": "5.1.3",
     "google-auth-library": "11.4.0"
   },
