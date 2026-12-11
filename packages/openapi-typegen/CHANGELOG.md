@@ -1,5 +1,11 @@
 # @sebspark/openapi-typegen
 
+## 5.3.9
+
+### Patch Changes
+
+- 0ea8488: chore(deps): bump yargs from 18.2.0 to 18.2.1
+
 ## 5.3.8
 
 ### Patch Changes

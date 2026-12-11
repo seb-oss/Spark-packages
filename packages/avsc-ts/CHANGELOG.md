@@ -1,5 +1,11 @@
 # @sebspark/avsc-ts
 
+## 0.4.39
+
+### Patch Changes
+
+- 0ea8488: chore(deps): bump yargs from 18.2.0 to 18.2.1
+
 ## 0.4.38
 
 ### Patch Changes

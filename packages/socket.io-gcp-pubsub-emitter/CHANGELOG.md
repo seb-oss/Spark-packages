@@ -1,5 +1,11 @@
 # @sebspark/socket.io-gcp-pubsub-emitter
 
+## 1.0.38
+
+### Patch Changes
+
+- 41827e7: chore(deps): bump @google-cloud/pubsub from 6.4.1 to 6.5.0
+
 ## 1.0.37
 
 ### Patch Changes

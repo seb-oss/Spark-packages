@@ -1,5 +1,11 @@
 # @sebspark/spanner-migrate
 
+## 2.1.9
+
+### Patch Changes
+
+- 0ea8488: chore(deps): bump yargs from 18.2.0 to 18.2.1
+
 ## 2.1.8
 
 ### Patch Changes

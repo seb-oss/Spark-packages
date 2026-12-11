@@ -1,5 +1,12 @@
 # @sebspark/gcp-iam
 
+## 3.0.73
+
+### Patch Changes
+
+- ac908a3: chore(deps): bump google-auth-library from 11.3.4 to 11.4.0
+- ca85507: chore(deps): bump @google-cloud/iam-credentials from 5.1.0 to 5.2.0
+
 ## 3.0.72
 
 ### Patch Changes
