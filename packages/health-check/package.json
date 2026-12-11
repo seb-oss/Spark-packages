@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@google-cloud/pubsub": "6.4.1",
+    "@google-cloud/pubsub": "6.5.0",
     "@sebspark/tsconfig": "3.0.33",
     "@testcontainers/gcloud": "12.2.2",
     "@testcontainers/mockserver": "12.2.2",
