@@ -30,7 +30,7 @@
     "@inquirer/prompts": "9.0.0",
     "@sebspark/tsconfig": "3.0.33",
     "typescript": "7.0.2",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "repository": {
