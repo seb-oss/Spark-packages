@@ -1,5 +1,11 @@
 # @sebspark/openapi-typegen
 
+## 5.3.10
+
+### Patch Changes
+
+- 423590e: chore(deps): bump prettier from 3.10.2 to 3.10.3
+
 ## 5.3.9
 
 ### Patch Changes
