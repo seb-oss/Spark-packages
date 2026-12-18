@@ -3322,7 +3322,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/opensearch": "npm:12.2.2"
+    "@testcontainers/opensearch": "npm:12.2.3"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
@@ -3344,7 +3344,7 @@ __metadata:
     "@opentelemetry/sdk-trace": "npm:3.1.2"
     "@opentelemetry/semantic-conventions": "npm:1.45.0"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/opensearch": "npm:12.2.2"
+    "@testcontainers/opensearch": "npm:12.2.3"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
@@ -3386,7 +3386,7 @@ __metadata:
     "@opentelemetry/semantic-conventions": "npm:1.45.0"
     "@sebspark/opentelemetry-instrumentation-opensearch": "npm:0.4.7"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/opensearch": "npm:12.2.2"
+    "@testcontainers/opensearch": "npm:12.2.3"
     "@testcontainers/redis": "npm:12.2.3"
     axios: "npm:1.22.0"
     express: "npm:5.3.0"
@@ -3627,13 +3627,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testcontainers/opensearch@npm:12.2.2":
-  version: 12.2.2
-  resolution: "@testcontainers/opensearch@npm:12.2.2"
+"@testcontainers/opensearch@npm:12.2.3":
+  version: 12.2.3
+  resolution: "@testcontainers/opensearch@npm:12.2.3"
   dependencies:
-    testcontainers: "npm:^12.2.2"
+    testcontainers: "npm:^12.2.3"
     zxcvbn: "npm:^4.4.2"
-  checksum: 10c0/6b192d44cd0efc2231a55f3ac473375ae7fbbd498f51fb03e9904f701f022b6e4ba64b5a6ba613c9498a3771450d57e76322b44a671c7431ffef6be52015be70
+  checksum: 10c0/17c69faa3835babd237ed3bfae81ddf3b4de91a750a8f98330eb6c30e8bcd265a70d5b4abe6b9f4d4b27346562aaa0fa22dbe8a80e173aacf08fe84a9970f5b5
   languageName: node
   linkType: hard
 
