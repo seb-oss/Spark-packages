@@ -29,7 +29,7 @@
     "express": "5.3.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@google-cloud/pubsub": "6.5.1",
     "@sebspark/tsconfig": "3.0.33",
     "@testcontainers/gcloud": "12.2.3",

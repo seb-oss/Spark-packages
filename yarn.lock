@@ -219,20 +219,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@biomejs/biome@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/biome@npm:2.6.10"
+"@biomejs/biome@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/biome@npm:2.6.11"
   dependencies:
-    "@biomejs/cli-android-arm64": "npm:2.6.10"
-    "@biomejs/cli-android-x64": "npm:2.6.10"
-    "@biomejs/cli-darwin-arm64": "npm:2.6.10"
-    "@biomejs/cli-darwin-x64": "npm:2.6.10"
-    "@biomejs/cli-linux-arm64": "npm:2.6.10"
-    "@biomejs/cli-linux-arm64-musl": "npm:2.6.10"
-    "@biomejs/cli-linux-x64": "npm:2.6.10"
-    "@biomejs/cli-linux-x64-musl": "npm:2.6.10"
-    "@biomejs/cli-win32-arm64": "npm:2.6.10"
-    "@biomejs/cli-win32-x64": "npm:2.6.10"
+    "@biomejs/cli-android-arm64": "npm:2.6.11"
+    "@biomejs/cli-android-x64": "npm:2.6.11"
+    "@biomejs/cli-darwin-arm64": "npm:2.6.11"
+    "@biomejs/cli-darwin-x64": "npm:2.6.11"
+    "@biomejs/cli-linux-arm64": "npm:2.6.11"
+    "@biomejs/cli-linux-arm64-musl": "npm:2.6.11"
+    "@biomejs/cli-linux-x64": "npm:2.6.11"
+    "@biomejs/cli-linux-x64-musl": "npm:2.6.11"
+    "@biomejs/cli-win32-arm64": "npm:2.6.11"
+    "@biomejs/cli-win32-x64": "npm:2.6.11"
   dependenciesMeta:
     "@biomejs/cli-android-arm64":
       optional: true
@@ -256,76 +256,76 @@ __metadata:
       optional: true
   bin:
     biome: bin/biome
-  checksum: 10c0/6094875df6d15893c6acab6d0c271e483400c85a8756a17712221f213d864a9c7e5b7024930d686e4ff2773bb011dfdde892d770aaabbbf548a937abc8798fcc
+  checksum: 10c0/46388f83afe07d91bfd4e5c83e21bc3c44bc2294d3e09b5b83d67877ed4a2f7ebb67220c8bacb17f56ec2dabdb1bd2baf5a141040b306dcc14486c6921d41168
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-android-arm64@npm:2.6.10"
+"@biomejs/cli-android-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-android-arm64@npm:2.6.11"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-android-x64@npm:2.6.10"
+"@biomejs/cli-android-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-android-x64@npm:2.6.11"
   conditions: os=android & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.10"
+"@biomejs/cli-darwin-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.11"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-darwin-x64@npm:2.6.10"
+"@biomejs/cli-darwin-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-darwin-x64@npm:2.6.11"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64-musl@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.10"
+"@biomejs/cli-linux-arm64-musl@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.11"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-arm64@npm:2.6.10"
+"@biomejs/cli-linux-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-arm64@npm:2.6.11"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64-musl@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.10"
+"@biomejs/cli-linux-x64-musl@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.11"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-x64@npm:2.6.10"
+"@biomejs/cli-linux-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-x64@npm:2.6.11"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-win32-arm64@npm:2.6.10"
+"@biomejs/cli-win32-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-win32-arm64@npm:2.6.11"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-win32-x64@npm:2.6.10"
+"@biomejs/cli-win32-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-win32-x64@npm:2.6.11"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -3018,7 +3018,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/avsc-ts@workspace:packages/avsc-ts"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@ovotech/avro-ts": "npm:6.2.0"
     "@sebspark/avsc-isometric": "npm:0.4.17"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3038,7 +3038,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/cli-tester@workspace:packages/cli-tester"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@inquirer/figures": "npm:3.0.0"
     "@inquirer/prompts": "npm:10.0.0"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3052,7 +3052,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/drizzle-live@workspace:packages/drizzle-live"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/pg-live": "npm:0.1.1"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3073,7 +3073,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/emulator@workspace:packages/emulator"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.3"
@@ -3085,7 +3085,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/environment@workspace:packages/environment"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.3"
@@ -3097,7 +3097,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/expect-eventually@workspace:packages/expect-eventually"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@vitest/expect": "npm:5.1.2"
     typescript: "npm:7.0.2"
@@ -3110,7 +3110,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/gcp-iam@workspace:packages/gcp-iam"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@google-cloud/iam-credentials": "npm:5.2.0"
     "@sebspark/otel": "npm:5.1.3"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3125,7 +3125,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/health-check@workspace:packages/health-check"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@google-cloud/pubsub": "npm:6.5.1"
     "@sebspark/hyper-media": "npm:1.0.0"
     "@sebspark/promise-cache": "npm:8.1.13"
@@ -3145,7 +3145,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/hyper-media@workspace:packages/hyper-media"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     express: "npm:5.3.0"
     typescript: "npm:7.0.2"
@@ -3158,7 +3158,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/idempotency@workspace:packages/idempotency"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/memredis": "npm:1.0.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.0.2"
@@ -3171,7 +3171,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/iso-10383@workspace:packages/iso-10383"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     change-case: "npm:5.4.4"
     csv-parse: "npm:7.0.3"
@@ -3185,7 +3185,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/iso-4217@workspace:packages/iso-4217"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     fast-xml-parser: "npm:5.12.1"
     typescript: "npm:7.0.2"
@@ -3198,7 +3198,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/memredis@workspace:packages/memredis"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/redis": "npm:12.2.3"
     redis: "npm:6.4.0"
@@ -3212,7 +3212,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-auth-iam@workspace:packages/openapi-auth-iam"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/gcp-iam": "npm:3.0.73"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.0.2"
@@ -3225,7 +3225,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-client@workspace:packages/openapi-client"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/openapi-core": "npm:4.1.30"
     "@sebspark/openapi-typegen": "npm:5.3.10"
     "@sebspark/otel": "npm:5.1.3"
@@ -3246,7 +3246,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-core@workspace:packages/openapi-core"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/retry": "npm:1.0.23"
     "@sebspark/tsconfig": "npm:3.0.33"
     axios: "npm:1.22.0"
@@ -3261,7 +3261,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-e2e@workspace:packages/openapi-e2e"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/openapi-client": "npm:4.2.39"
     "@sebspark/openapi-core": "npm:4.1.30"
     "@sebspark/openapi-express": "npm:5.5.1"
@@ -3297,7 +3297,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-typegen@workspace:packages/openapi-typegen"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/openapi-core": "npm:4.1.30"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@types/yargs": "npm:17.0.35"
@@ -3319,7 +3319,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/opensearch@workspace:packages/opensearch"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/opensearch": "npm:12.2.3"
@@ -3333,7 +3333,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/opentelemetry-instrumentation-opensearch@workspace:packages/opentelemetry-instrumentation-opensearch"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@opentelemetry/api": "npm:1.10.0"
     "@opentelemetry/context-async-hooks": "npm:3.1.2"
@@ -3358,7 +3358,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/otel@workspace:packages/otel"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@opensearch-project/opensearch": "npm:3.10.0"
     "@opentelemetry/api": "npm:1.10.0"
     "@opentelemetry/context-async-hooks": "npm:3.1.2"
@@ -3414,7 +3414,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/pg-live@workspace:packages/pg-live"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/postgresql": "npm:12.2.3"
@@ -3432,7 +3432,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/promise-cache@workspace:packages/promise-cache"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/memredis": "npm:1.0.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/redis": "npm:12.2.3"
@@ -3449,7 +3449,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/redis-live@workspace:packages/redis-live"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/redis": "npm:12.2.3"
@@ -3466,7 +3466,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/retry@workspace:packages/retry"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     axios: "npm:1.22.0"
     typescript: "npm:7.0.2"
@@ -3479,7 +3479,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/socket.io-avro@workspace:packages/socket.io-avro"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/avsc-isometric": "npm:0.4.17"
     "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3505,7 +3505,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/socket.io-gcp-pubsub-emitter@workspace:packages/socket.io-gcp-pubsub-emitter"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@google-cloud/pubsub": "npm:6.5.1"
     "@msgpack/msgpack": "npm:3.1.3"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3525,7 +3525,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/spanner-migrate@workspace:packages/spanner-migrate"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@google-cloud/spanner": "npm:9.1.1"
     "@inquirer/prompts": "npm:10.0.0"
     "@sebspark/cli-tester": "npm:1.0.27"
@@ -3545,7 +3545,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/test-iap@workspace:packages/test-iap"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@types/ws": "npm:8.18.2"
     jose: "npm:6.3.1"
@@ -3562,7 +3562,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sebspark/trading-hours@workspace:packages/trading-hours"
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     date-fns: "npm:4.4.0"
     typescript: "npm:7.0.2"
@@ -8867,7 +8867,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "sebspark@workspace:."
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@changesets/cli": "npm:3.2.0"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@turbo/gen": "npm:2.11.13"
