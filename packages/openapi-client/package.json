@@ -24,7 +24,7 @@
     "typecheck": "yarn generate && tsc --noEmit -p . && vitest --typecheck.only --passWithNoTests --run --fsModuleCachePath node_modules/.vitest-cache"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@sebspark/openapi-typegen": "5.3.10",
     "@sebspark/tsconfig": "3.0.33",
     "express": "5.3.0",
