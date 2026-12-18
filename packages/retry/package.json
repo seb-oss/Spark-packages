@@ -34,7 +34,7 @@
     "@sebspark/tsconfig": "3.0.33",
     "axios": "1.22.0",
     "typescript": "7.0.2",
-    "vite": "8.4.2",
+    "vite": "8.4.3",
     "vitest": "5.1.2"
   },
   "repository": {
