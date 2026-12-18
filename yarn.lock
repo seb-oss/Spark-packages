@@ -3130,7 +3130,7 @@ __metadata:
     "@sebspark/hyper-media": "npm:1.0.0"
     "@sebspark/promise-cache": "npm:8.1.13"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/gcloud": "npm:12.2.2"
+    "@testcontainers/gcloud": "npm:12.2.3"
     "@testcontainers/mockserver": "npm:12.2.2"
     "@testcontainers/redis": "npm:12.2.2"
     express: "npm:5.3.0"
@@ -3510,7 +3510,7 @@ __metadata:
     "@msgpack/msgpack": "npm:3.1.3"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@socket.io/gcp-pubsub-adapter": "npm:0.1.1"
-    "@testcontainers/gcloud": "npm:12.2.2"
+    "@testcontainers/gcloud": "npm:12.2.3"
     find-free-ports: "npm:3.1.1"
     socket.io: "npm:4.8.4"
     socket.io-adapter: "npm:2.5.9"
@@ -3608,13 +3608,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testcontainers/gcloud@npm:12.2.2":
-  version: 12.2.2
-  resolution: "@testcontainers/gcloud@npm:12.2.2"
+"@testcontainers/gcloud@npm:12.2.3":
+  version: 12.2.3
+  resolution: "@testcontainers/gcloud@npm:12.2.3"
   dependencies:
     "@grpc/grpc-js": "npm:^1.14.7"
-    testcontainers: "npm:^12.2.2"
-  checksum: 10c0/116b9e9796b680456440d58fc83475b989f31f3fb4a9a1a48d184dcc2bf8be93f18ef55f05c5b3ebf85b9f5d156f3629c33b52d4df204fe3026cbd9dded58bb1
+    testcontainers: "npm:^12.2.3"
+  checksum: 10c0/fce52bceb3a0448a2086777840b8745f7bf748079379d50f7358d35acf0b3cf1e6dffbd743c5dd67dd7930394003ae5c290dcb2a138707ed497bac73dd944bee
   languageName: node
   linkType: hard
 
