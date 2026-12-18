@@ -3130,7 +3130,7 @@ __metadata:
     "@sebspark/hyper-media": "npm:1.0.0"
     "@sebspark/promise-cache": "npm:8.1.13"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/gcloud": "npm:12.2.2"
+    "@testcontainers/gcloud": "npm:12.2.3"
     "@testcontainers/mockserver": "npm:12.2.2"
     "@testcontainers/redis": "npm:12.2.2"
     express: "npm:5.3.0"
@@ -3510,7 +3510,7 @@ __metadata:
     "@msgpack/msgpack": "npm:3.1.3"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@socket.io/gcp-pubsub-adapter": "npm:0.1.1"
-    "@testcontainers/gcloud": "npm:12.2.2"
+    "@testcontainers/gcloud": "npm:12.2.3"
     find-free-ports: "npm:3.1.1"
     socket.io: "npm:4.8.4"
     socket.io-adapter: "npm:2.5.9"
@@ -3608,13 +3608,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testcontainers/gcloud@npm:12.2.2":
-  version: 12.2.2
-  resolution: "@testcontainers/gcloud@npm:12.2.2"
+"@testcontainers/gcloud@npm:12.2.3":
+  version: 12.2.3
+  resolution: "@testcontainers/gcloud@npm:12.2.3"
   dependencies:
     "@grpc/grpc-js": "npm:^1.14.7"
-    testcontainers: "npm:^12.2.2"
-  checksum: 10c0/116b9e9796b680456440d58fc83475b989f31f3fb4a9a1a48d184dcc2bf8be93f18ef55f05c5b3ebf85b9f5d156f3629c33b52d4df204fe3026cbd9dded58bb1
+    testcontainers: "npm:^12.2.3"
+  checksum: 10c0/fce52bceb3a0448a2086777840b8745f7bf748079379d50f7358d35acf0b3cf1e6dffbd743c5dd67dd7930394003ae5c290dcb2a138707ed497bac73dd944bee
   languageName: node
   linkType: hard
 
@@ -4795,6 +4795,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"b4a@npm:^1.9.0":
+  version: 1.9.1
+  resolution: "b4a@npm:1.9.1"
+  peerDependencies:
+    react-native-b4a: "*"
+  peerDependenciesMeta:
+    react-native-b4a:
+      optional: true
+  checksum: 10c0/6b3f11a2d1621d932d9accbaadac39b98fbec85bdef9b9bb6aa5d2b44bc87b27d5f3e0479f28ff3dd5536af1aa098f852ffc8966a949710aaabccce78e55384a
+  languageName: node
+  linkType: hard
+
 "balanced-match@npm:^4.0.2":
   version: 4.0.4
   resolution: "balanced-match@npm:4.0.4"
@@ -4829,6 +4841,23 @@ __metadata:
     bare-buffer:
       optional: true
   checksum: 10c0/ea977c101802dd1fcde80e8847443e584a9f1a8b13f688ddc2658a989cca6762c789db66b0de035a2fcc3d7497dbcb361986383bbbdcf73bb6bb8df1342eef01
+  languageName: node
+  linkType: hard
+
+"bare-fs@npm:^4.8.2":
+  version: 4.10.0
+  resolution: "bare-fs@npm:4.10.0"
+  dependencies:
+    bare-events: "npm:^2.5.4"
+    bare-path: "npm:^3.0.0"
+    bare-stream: "npm:^2.6.4"
+    bare-url: "npm:^2.2.2"
+  peerDependencies:
+    bare-buffer: "*"
+  peerDependenciesMeta:
+    bare-buffer:
+      optional: true
+  checksum: 10c0/34d0f72d9207fc7a705677f749dbee32824b3bfe024e274391a006b959b7601fe62f613413da43b85db1b3a99ce43345a6f0c3519bedce02d833cd49e895ab3b
   languageName: node
   linkType: hard
 
@@ -9243,6 +9272,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"streamx@npm:^2.28.1":
+  version: 2.28.1
+  resolution: "streamx@npm:2.28.1"
+  dependencies:
+    events-universal: "npm:^1.0.0"
+    fast-fifo: "npm:^1.3.2"
+    text-decoder: "npm:^1.1.0"
+  checksum: 10c0/90871d76712ad9e00f555ffcb0d33bcbf6823cc2237e8868dcb30666ec76ae34157049042e3cd3251698278ebedf153291026eec7c87ad05c746178a35405f64
+  languageName: node
+  linkType: hard
+
 "string-replace-loader@npm:3.3.0":
   version: 3.3.0
   resolution: "string-replace-loader@npm:3.3.0"
@@ -9532,6 +9572,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tar-fs@npm:^3.1.4":
+  version: 3.1.4
+  resolution: "tar-fs@npm:3.1.4"
+  dependencies:
+    bare-fs: "npm:^4.0.1"
+    bare-path: "npm:^3.0.0"
+    pump: "npm:^3.0.0"
+    tar-stream: "npm:^3.3.0"
+  dependenciesMeta:
+    bare-fs:
+      optional: true
+    bare-path:
+      optional: true
+  checksum: 10c0/9e03df1f92554d00d95dfba859db2d8e6cc2e805aed70a3577bdc214282542a114f416ac4c83230379cb4f17fb5e05c579a9538c4effc334263ef6bc6ff3bfad
+  languageName: node
+  linkType: hard
+
 "tar-stream@npm:^2.1.4":
   version: 2.2.0
   resolution: "tar-stream@npm:2.2.0"
@@ -9553,6 +9610,18 @@ __metadata:
     fast-fifo: "npm:^1.2.0"
     streamx: "npm:^2.15.0"
   checksum: 10c0/a09199d21f8714bd729993ac49b6c8efcb808b544b89f23378ad6ffff6d1cb540878614ba9d4cfec11a64ef39e1a6f009a5398371491eb1fda606ffc7f70f718
+  languageName: node
+  linkType: hard
+
+"tar-stream@npm:^3.2.2, tar-stream@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "tar-stream@npm:3.3.0"
+  dependencies:
+    b4a: "npm:^1.9.0"
+    bare-fs: "npm:^4.8.2"
+    fast-fifo: "npm:^1.3.2"
+    streamx: "npm:^2.28.1"
+  checksum: 10c0/ef81816bf406127d4b1e7fcf48f4f9a78456322650085da6e128adf8a74ccb83e3247b57be6c716ad663234a2e0feb39cb5c5a2c5db68761cfa44082909809fb
   languageName: node
   linkType: hard
 
@@ -9622,6 +9691,29 @@ __metadata:
     tmp: "npm:^0.2.7"
     undici: "npm:^8.12.4"
   checksum: 10c0/0239e30f677e1b56d83948fb58e8b1a6f95698f008b3eb53695a2e9021a419b839f50c914f8400acf33002a5307645ef1cb17b92c54afeb7212584f27b7bde6a
+  languageName: node
+  linkType: hard
+
+"testcontainers@npm:^12.2.3":
+  version: 12.2.3
+  resolution: "testcontainers@npm:12.2.3"
+  dependencies:
+    "@balena/dockerignore": "npm:^1.0.2"
+    "@types/dockerode": "npm:^4.0.2"
+    async-lock: "npm:^1.5.0"
+    byline: "npm:^5.0.0"
+    debug: "npm:^4.4.3"
+    docker-compose: "npm:^1.5.0"
+    dockerode: "npm:^5.0.1"
+    get-port: "npm:^5.1.1"
+    proper-lockfile: "npm:^4.1.2"
+    properties-reader: "npm:^3.0.1"
+    ssh2: "npm:^1.17.0"
+    tar-fs: "npm:^3.1.4"
+    tar-stream: "npm:^3.2.2"
+    tmp: "npm:^0.2.7"
+    undici: "npm:^8.14.1"
+  checksum: 10c0/c9e8189a61ab49f59d32d2eece1d1fc54933a561411e558d3aebc135aadf198dd4480fddef812fd3d87eab3ee756971147972ba52c65384f22de5f2be97d47fa
   languageName: node
   linkType: hard
 
@@ -10038,7 +10130,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:8.14.1":
+"undici@npm:8.14.1, undici@npm:^8.14.1":
   version: 8.14.1
   resolution: "undici@npm:8.14.1"
   checksum: 10c0/ce604ad22d8387b49a97d4e264f7ced1ec8468129baed6da7a9787ee5c90738726d6f14cfc70b983e23c4911df9c6b2f5b4a321ee85520598c0f755e01692d76
