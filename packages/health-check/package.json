@@ -34,7 +34,7 @@
     "@sebspark/tsconfig": "3.0.33",
     "@testcontainers/gcloud": "12.2.3",
     "@testcontainers/mockserver": "12.2.2",
-    "@testcontainers/redis": "12.2.2",
+    "@testcontainers/redis": "12.2.3",
     "supertest": "7.3.2",
     "typescript": "7.0.2",
     "vite": "8.4.2",

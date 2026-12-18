@@ -3132,7 +3132,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/gcloud": "npm:12.2.3"
     "@testcontainers/mockserver": "npm:12.2.2"
-    "@testcontainers/redis": "npm:12.2.2"
+    "@testcontainers/redis": "npm:12.2.3"
     express: "npm:5.3.0"
     supertest: "npm:7.3.2"
     typescript: "npm:7.0.2"
@@ -3200,7 +3200,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/redis": "npm:12.2.2"
+    "@testcontainers/redis": "npm:12.2.3"
     redis: "npm:6.4.0"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.2"
@@ -3387,7 +3387,7 @@ __metadata:
     "@sebspark/opentelemetry-instrumentation-opensearch": "npm:0.4.7"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/opensearch": "npm:12.2.2"
-    "@testcontainers/redis": "npm:12.2.2"
+    "@testcontainers/redis": "npm:12.2.3"
     axios: "npm:1.22.0"
     express: "npm:5.3.0"
     fast-safe-stringify: "npm:2.1.1"
@@ -3435,7 +3435,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/memredis": "npm:1.0.11"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/redis": "npm:12.2.2"
+    "@testcontainers/redis": "npm:12.2.3"
     date-fns: "npm:4.4.0"
     redis: "npm:6.4.0"
     superjson: "npm:2.2.7"
@@ -3452,7 +3452,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/redis": "npm:12.2.2"
+    "@testcontainers/redis": "npm:12.2.3"
     redis: "npm:6.4.0"
     typescript: "npm:7.0.2"
     vite: "npm:8.4.2"
@@ -3646,12 +3646,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testcontainers/redis@npm:12.2.2":
-  version: 12.2.2
-  resolution: "@testcontainers/redis@npm:12.2.2"
+"@testcontainers/redis@npm:12.2.3":
+  version: 12.2.3
+  resolution: "@testcontainers/redis@npm:12.2.3"
   dependencies:
-    testcontainers: "npm:^12.2.2"
-  checksum: 10c0/71ba371ab22b4f46f192ef5cef2497f68c98a8de17301d9f4c74b8be683bc3eb1f0ffc4902a9d957f88be9d15b7e7bb7c9c6aae1600d4f57eab40712fd1119c7
+    testcontainers: "npm:^12.2.3"
+  checksum: 10c0/7919eb3fac00b366f5b18b81a74e902adf9a7d324d38f443caf55956057b76f5ef6ae8aeb0b5cfa050b9b9b4021edd55bd1ced32e799658d4268cf24015a54c3
   languageName: node
   linkType: hard
 
