@@ -1785,6 +1785,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@opentelemetry/core@npm:3.2.0":
+  version: 3.2.0
+  resolution: "@opentelemetry/core@npm:3.2.0"
+  dependencies:
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10c0/420a553a82937a1ba4b81b1d165193b397c5ab2970e028c9642dbe5bd193690adf35e7270c53bf5cce03ff30622798688b72feb5b15125f21d58b03f1c3b04fa
+  languageName: node
+  linkType: hard
+
 "@opentelemetry/exporter-logs-otlp-grpc@npm:0.302.0":
   version: 0.302.0
   resolution: "@opentelemetry/exporter-logs-otlp-grpc@npm:0.302.0"
@@ -2175,6 +2186,18 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ">=1.10.0 <1.11.0"
   checksum: 10c0/5af71461cd9ff53ae7f0d1451288a50965833ed3b305dac4583d19a8e33de3102079f3d95b57bffbe4fc4502891415eed34e8e23760e84126506d4fcdab7949d
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/resources@npm:3.2.0":
+  version: 3.2.0
+  resolution: "@opentelemetry/resources@npm:3.2.0"
+  dependencies:
+    "@opentelemetry/core": "npm:3.2.0"
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10c0/1ba42d4ef11ca49a1f6e0bfe71e87ccd88bcb76b8ee4dffedbddbfe4c44e0009845e027914e47f06670fa4a999dcb5de76d7b6e6d50d63336165c43ae0aeb48e
   languageName: node
   linkType: hard
 
@@ -3378,7 +3401,7 @@ __metadata:
     "@opentelemetry/instrumentation-undici": "npm:0.36.1"
     "@opentelemetry/resource-detector-container": "npm:0.9.3"
     "@opentelemetry/resource-detector-gcp": "npm:0.61.1"
-    "@opentelemetry/resources": "npm:3.1.2"
+    "@opentelemetry/resources": "npm:3.2.0"
     "@opentelemetry/sdk-logs": "npm:3.1.2"
     "@opentelemetry/sdk-metrics": "npm:3.1.2"
     "@opentelemetry/sdk-node": "npm:0.302.0"
@@ -9671,7 +9694,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"testcontainers@npm:12.2.2, testcontainers@npm:^12.2.2":
+"testcontainers@npm:12.2.2":
   version: 12.2.2
   resolution: "testcontainers@npm:12.2.2"
   dependencies:
