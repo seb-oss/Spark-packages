@@ -66,7 +66,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@opensearch-project/opensearch": "3.10.0",
-    "@opentelemetry/context-async-hooks": "3.1.2",
+    "@opentelemetry/context-async-hooks": "3.2.0",
     "@sebspark/opentelemetry-instrumentation-opensearch": "0.4.7",
     "@sebspark/tsconfig": "3.0.33",
     "@testcontainers/opensearch": "12.2.3",
