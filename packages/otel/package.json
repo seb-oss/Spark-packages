@@ -35,7 +35,7 @@
     "@opentelemetry/instrumentation-fs": "0.46.0",
     "@opentelemetry/instrumentation-grpc": "0.303.0",
     "@opentelemetry/instrumentation-http": "0.302.0",
-    "@opentelemetry/instrumentation-net": "0.70.1",
+    "@opentelemetry/instrumentation-net": "0.71.0",
     "@opentelemetry/instrumentation-redis": "0.74.1",
     "@opentelemetry/instrumentation-socket.io": "0.74.0",
     "@opentelemetry/instrumentation-undici": "0.37.0",
