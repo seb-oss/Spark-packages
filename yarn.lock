@@ -2035,16 +2035,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation-redis@npm:0.74.1":
-  version: 0.74.1
-  resolution: "@opentelemetry/instrumentation-redis@npm:0.74.1"
+"@opentelemetry/instrumentation-redis@npm:0.75.0":
+  version: 0.75.0
+  resolution: "@opentelemetry/instrumentation-redis@npm:0.75.0"
   dependencies:
-    "@opentelemetry/instrumentation": "npm:^0.302.0"
+    "@opentelemetry/instrumentation": "npm:^0.303.0"
     "@opentelemetry/redis-common": "npm:^0.39.0"
     "@opentelemetry/semantic-conventions": "npm:^1.27.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/c22082cfa3a67ec85abc381d2410eab8e17cd6f2d0746e7568b5449de0809a7bc1f85d0e7142c239cc9e3efee1523a8a47080e244fc5f7b84ac2b881fe0f4788
+  checksum: 10c0/d6aaa7e6f18190fef0036c0cdae0ad0f7df9bb99df5c2e8d7a58436e824dbb7dac06d091fbd0fe733945ed60a43bac4c19b0a39ebac7b66d804e04238d4d93d2
   languageName: node
   linkType: hard
 
@@ -2073,7 +2073,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation@npm:0.302.0, @opentelemetry/instrumentation@npm:^0.302.0":
+"@opentelemetry/instrumentation@npm:0.302.0":
   version: 0.302.0
   resolution: "@opentelemetry/instrumentation@npm:0.302.0"
   dependencies:
@@ -3499,7 +3499,7 @@ __metadata:
     "@opentelemetry/instrumentation-grpc": "npm:0.303.0"
     "@opentelemetry/instrumentation-http": "npm:0.302.0"
     "@opentelemetry/instrumentation-net": "npm:0.71.0"
-    "@opentelemetry/instrumentation-redis": "npm:0.74.1"
+    "@opentelemetry/instrumentation-redis": "npm:0.75.0"
     "@opentelemetry/instrumentation-socket.io": "npm:0.74.0"
     "@opentelemetry/instrumentation-undici": "npm:0.37.0"
     "@opentelemetry/resource-detector-container": "npm:0.9.4"
