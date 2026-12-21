@@ -31,7 +31,7 @@
     "@opentelemetry/exporter-trace-otlp-http": "0.303.0",
     "@opentelemetry/instrumentation": "0.302.0",
     "@opentelemetry/instrumentation-dns": "0.70.0",
-    "@opentelemetry/instrumentation-express": "0.74.1",
+    "@opentelemetry/instrumentation-express": "0.75.0",
     "@opentelemetry/instrumentation-fs": "0.46.0",
     "@opentelemetry/instrumentation-grpc": "0.303.0",
     "@opentelemetry/instrumentation-http": "0.302.0",
