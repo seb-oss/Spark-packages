@@ -3434,7 +3434,7 @@ __metadata:
     "@opentelemetry/instrumentation-undici": "npm:0.36.1"
     "@opentelemetry/resource-detector-container": "npm:0.9.4"
     "@opentelemetry/resource-detector-gcp": "npm:0.61.1"
-    "@opentelemetry/resources": "npm:3.1.2"
+    "@opentelemetry/resources": "npm:3.2.0"
     "@opentelemetry/sdk-logs": "npm:3.1.2"
     "@opentelemetry/sdk-metrics": "npm:3.1.2"
     "@opentelemetry/sdk-node": "npm:0.302.0"
