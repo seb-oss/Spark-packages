@@ -42,7 +42,7 @@
     "@opentelemetry/sdk-trace": "3.2.0",
     "@sebspark/tsconfig": "3.0.33",
     "@testcontainers/opensearch": "12.2.3",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.3",
     "vitest": "5.1.2"
   },
