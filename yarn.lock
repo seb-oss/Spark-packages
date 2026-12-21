@@ -1717,7 +1717,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/api-config@npm:0.303.0":
+"@opentelemetry/api-config@npm:0.303.0, @opentelemetry/api-config@npm:^0.303.0":
   version: 0.303.0
   resolution: "@opentelemetry/api-config@npm:0.303.0"
   checksum: 10c0/1036d47f39deba3d89d8bc6b1fa655432d0dc256895e3c49e0e75646f71796bfec2062dcb53f369ec24c3df93ad4a04bd58bab71f0805286ce818f924b911bc2
@@ -2073,16 +2073,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation-undici@npm:0.36.1":
-  version: 0.36.1
-  resolution: "@opentelemetry/instrumentation-undici@npm:0.36.1"
+"@opentelemetry/instrumentation-undici@npm:0.37.0":
+  version: 0.37.0
+  resolution: "@opentelemetry/instrumentation-undici@npm:0.37.0"
   dependencies:
+    "@opentelemetry/api-config": "npm:^0.303.0"
     "@opentelemetry/core": "npm:^3.0.0"
-    "@opentelemetry/instrumentation": "npm:^0.302.0"
+    "@opentelemetry/instrumentation": "npm:^0.303.0"
     "@opentelemetry/semantic-conventions": "npm:^1.24.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/d8e23d0ef7aed75c103c51e69a5408ef3770956ccb76ec50b580d794708181a0827751f5fb2e83f9f58b149abebe027db3b2dce897c8f6d80c21ed26d7839883
+  checksum: 10c0/4c9653fb8a0391dede464ef94b242c2e1a888bb3ea64c137dec2a53b2c8840702588bafc679df07d0d1b9147e37a3edf79ef19e5bdf1181588da3feb70f2fff2
   languageName: node
   linkType: hard
 
@@ -3479,7 +3480,7 @@ __metadata:
     "@opentelemetry/core": "npm:3.2.0"
     "@opentelemetry/instrumentation": "npm:0.302.0"
     "@opentelemetry/instrumentation-http": "npm:0.302.0"
-    "@opentelemetry/instrumentation-undici": "npm:0.36.1"
+    "@opentelemetry/instrumentation-undici": "npm:0.37.0"
     "@opentelemetry/sdk-trace": "npm:3.2.0"
     "@opentelemetry/semantic-conventions": "npm:1.45.0"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3514,7 +3515,7 @@ __metadata:
     "@opentelemetry/instrumentation-net": "npm:0.70.1"
     "@opentelemetry/instrumentation-redis": "npm:0.74.1"
     "@opentelemetry/instrumentation-socket.io": "npm:0.74.0"
-    "@opentelemetry/instrumentation-undici": "npm:0.36.1"
+    "@opentelemetry/instrumentation-undici": "npm:0.37.0"
     "@opentelemetry/resource-detector-container": "npm:0.9.4"
     "@opentelemetry/resource-detector-gcp": "npm:0.62.0"
     "@opentelemetry/resources": "npm:3.2.0"

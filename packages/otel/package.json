@@ -38,7 +38,7 @@
     "@opentelemetry/instrumentation-net": "0.70.1",
     "@opentelemetry/instrumentation-redis": "0.74.1",
     "@opentelemetry/instrumentation-socket.io": "0.74.0",
-    "@opentelemetry/instrumentation-undici": "0.36.1",
+    "@opentelemetry/instrumentation-undici": "0.37.0",
     "@opentelemetry/resource-detector-container": "0.9.4",
     "@opentelemetry/resource-detector-gcp": "0.62.0",
     "@opentelemetry/resources": "3.2.0",
