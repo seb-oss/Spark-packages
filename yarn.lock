@@ -1870,6 +1870,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@opentelemetry/exporter-metrics-otlp-http@npm:0.303.0":
+  version: 0.303.0
+  resolution: "@opentelemetry/exporter-metrics-otlp-http@npm:0.303.0"
+  dependencies:
+    "@opentelemetry/core": "npm:3.2.0"
+    "@opentelemetry/otlp-exporter-base": "npm:0.303.0"
+    "@opentelemetry/otlp-transformer": "npm:0.303.0"
+    "@opentelemetry/sdk-metrics": "npm:3.2.0"
+  peerDependencies:
+    "@opentelemetry/api": ^1.10.0
+  checksum: 10c0/6dac07da3b945c65f0a6a840124a35e8bb6e1ded84de1a57588dcec8c68f2dd9091e42c264edeca71ea9312def482bad79e1b6f9f2b14c635a553554dbc82e2f
+  languageName: node
+  linkType: hard
+
 "@opentelemetry/exporter-metrics-otlp-proto@npm:0.302.0":
   version: 0.302.0
   resolution: "@opentelemetry/exporter-metrics-otlp-proto@npm:0.302.0"
@@ -3485,7 +3499,7 @@ __metadata:
     "@opentelemetry/context-async-hooks": "npm:3.1.2"
     "@opentelemetry/core": "npm:3.2.0"
     "@opentelemetry/exporter-logs-otlp-http": "npm:0.302.0"
-    "@opentelemetry/exporter-metrics-otlp-http": "npm:0.302.0"
+    "@opentelemetry/exporter-metrics-otlp-http": "npm:0.303.0"
     "@opentelemetry/exporter-trace-otlp-http": "npm:0.303.0"
     "@opentelemetry/instrumentation": "npm:0.302.0"
     "@opentelemetry/instrumentation-dns": "npm:0.70.0"
