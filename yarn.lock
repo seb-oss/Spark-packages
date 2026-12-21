@@ -1974,16 +1974,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/instrumentation-express@npm:0.74.1":
-  version: 0.74.1
-  resolution: "@opentelemetry/instrumentation-express@npm:0.74.1"
+"@opentelemetry/instrumentation-express@npm:0.75.0":
+  version: 0.75.0
+  resolution: "@opentelemetry/instrumentation-express@npm:0.75.0"
   dependencies:
     "@opentelemetry/core": "npm:^3.0.0"
-    "@opentelemetry/instrumentation": "npm:^0.302.0"
+    "@opentelemetry/instrumentation": "npm:^0.303.0"
     "@opentelemetry/semantic-conventions": "npm:^1.27.0"
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
-  checksum: 10c0/a899593a77c45d0445871d3a3f61e09019967167322e713bb35730a18929bde5a56b8109076fc44aac01fee1790cbc3bfc92fcc28cef140c55957814bd1faf28
+  checksum: 10c0/b464f9ecb3a4a6a9be989394799a7f9aafa0beed506bbb084a00d74fd5fc3a77febc4a683f343d7396e7a3b81b96e86c54bb882b0442cc8f0d1a0346e118a155
   languageName: node
   linkType: hard
 
@@ -3489,7 +3489,7 @@ __metadata:
     "@opentelemetry/exporter-trace-otlp-http": "npm:0.303.0"
     "@opentelemetry/instrumentation": "npm:0.302.0"
     "@opentelemetry/instrumentation-dns": "npm:0.70.0"
-    "@opentelemetry/instrumentation-express": "npm:0.74.1"
+    "@opentelemetry/instrumentation-express": "npm:0.75.0"
     "@opentelemetry/instrumentation-fs": "npm:0.46.0"
     "@opentelemetry/instrumentation-grpc": "npm:0.303.0"
     "@opentelemetry/instrumentation-http": "npm:0.302.0"
