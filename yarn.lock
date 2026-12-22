@@ -2195,18 +2195,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/resources@npm:3.1.2":
-  version: 3.1.2
-  resolution: "@opentelemetry/resources@npm:3.1.2"
-  dependencies:
-    "@opentelemetry/core": "npm:3.1.2"
-    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
-  peerDependencies:
-    "@opentelemetry/api": ">=1.10.0 <1.11.0"
-  checksum: 10c0/5af71461cd9ff53ae7f0d1451288a50965833ed3b305dac4583d19a8e33de3102079f3d95b57bffbe4fc4502891415eed34e8e23760e84126506d4fcdab7949d
-  languageName: node
-  linkType: hard
-
 "@opentelemetry/resources@npm:3.2.0":
   version: 3.2.0
   resolution: "@opentelemetry/resources@npm:3.2.0"
@@ -2241,19 +2229,6 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
   checksum: 10c0/ff8b7cc77904faf3ec499f2271fe8ef1247cb28cee82b1a6aa8b30512de280b2208ac8f159315acad66d98e28c2521c6089799ed3a86a8d3392e25c8e9ff61f7
-  languageName: node
-  linkType: hard
-
-"@opentelemetry/sdk-logs@npm:3.1.2":
-  version: 3.1.2
-  resolution: "@opentelemetry/sdk-logs@npm:3.1.2"
-  dependencies:
-    "@opentelemetry/core": "npm:3.1.2"
-    "@opentelemetry/resources": "npm:3.1.2"
-    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
-  peerDependencies:
-    "@opentelemetry/api": ">=1.10.0 <1.11.0"
-  checksum: 10c0/c72243606a9e891d6cb364bd8336de1446e3e2a4447da1a094bc2e20fbf7a1d09df3679eaeb7b54d230cd9eadb82c8d73bf8b8e24614e6710d2ce8e6f70990cf
   languageName: node
   linkType: hard
 
@@ -3615,7 +3590,7 @@ __metadata:
     typescript: "npm:7.1.2"
     vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
-    ws: "npm:8.23.3"
+    ws: "npm:8.23.4"
   languageName: unknown
   linkType: soft
 
@@ -10698,9 +10673,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ws@npm:8.23.3":
-  version: 8.23.3
-  resolution: "ws@npm:8.23.3"
+"ws@npm:8.23.4":
+  version: 8.23.4
+  resolution: "ws@npm:8.23.4"
   peerDependencies:
     bufferutil: ^4.0.1
     utf-8-validate: ">=5.0.2"
@@ -10709,7 +10684,7 @@ __metadata:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 10c0/ca3dae11b6a6d2f053b094c5bf3d5ecf870b6ffb871229a0e7222a52859e0e6fc67724e45c357ada3dc8a08bddcee85b38d7551be56df28516926adb4a6e1d75
+  checksum: 10c0/81233c045521475503b5d7a36d60103bdafbdbb9640ef2c6413e1f11002cc0c88271ddfe0a0df1370e4d8d2021cffeaf25bab16c01eb4b7946f1b1ab0f31b836
   languageName: node
   linkType: hard
 
