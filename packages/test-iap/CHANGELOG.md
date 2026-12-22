@@ -1,5 +1,11 @@
 # @sebspark/test-iap
 
+## 1.0.39
+
+### Patch Changes
+
+- a5bf2df: chore(deps): bump testcontainers from 12.2.2 to 12.2.3
+
 ## 1.0.38
 
 ### Patch Changes
