@@ -3522,7 +3522,7 @@ __metadata:
     find-free-ports: "npm:3.1.1"
     socket.io: "npm:4.8.4"
     socket.io-client: "npm:4.8.4"
-    socket.io-parser: "npm:4.2.7"
+    socket.io-parser: "npm:4.2.8"
     typescript: "npm:7.1.2"
     vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
@@ -9178,7 +9178,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"socket.io-parser@npm:4.2.7, socket.io-parser@npm:~4.2.4":
+"socket.io-parser@npm:4.2.8":
+  version: 4.2.8
+  resolution: "socket.io-parser@npm:4.2.8"
+  dependencies:
+    "@socket.io/component-emitter": "npm:~3.1.0"
+    debug: "npm:~4.4.1"
+  checksum: 10c0/7b84b8de327b557c105cff80a4f80703794a990dff50b0d0e180a93d804fd778aaeab87524ffe6e367af1603c8c6013a448cc87629f1f8f89e5299a6482d0047
+  languageName: node
+  linkType: hard
+
+"socket.io-parser@npm:~4.2.4":
   version: 4.2.7
   resolution: "socket.io-parser@npm:4.2.7"
   dependencies:
