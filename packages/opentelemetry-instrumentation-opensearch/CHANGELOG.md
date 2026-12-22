@@ -1,5 +1,12 @@
 # @sebspark/opentelemetry-instrumentation-opensearch
 
+## 0.4.8
+
+### Patch Changes
+
+- 5da4ae6: chore(deps): bump @opentelemetry/core from 3.1.2 to 3.2.0
+- 2e33e09: chore(deps): bump @opentelemetry/instrumentation from 0.302.0 to 0.303.0
+
 ## 0.4.7
 
 ### Patch Changes

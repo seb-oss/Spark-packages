@@ -1,5 +1,12 @@
 # @sebspark/spanner-migrate
 
+## 2.1.11
+
+### Patch Changes
+
+- cedba7b: chore(deps): bump @inquirer/prompts from 10.0.0 to 10.0.1
+- 60934f8: chore(deps): bump typescript from 7.0.2 to 7.1.2
+
 ## 2.1.10
 
 ### Patch Changes

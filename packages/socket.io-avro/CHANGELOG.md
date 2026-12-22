@@ -1,5 +1,11 @@
 # @sebspark/socket.io-avro
 
+## 0.1.32
+
+### Patch Changes
+
+- bec1f9d: chore(deps): bump socket.io-parser from 4.2.7 to 4.2.8
+
 ## 0.1.31
 
 ### Patch Changes
