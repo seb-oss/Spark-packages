@@ -31,7 +31,7 @@
     "vitest": "5.1.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@sebspark/tsconfig": "3.0.33",
     "typescript": "7.1.2",
     "vite": "8.4.5"
