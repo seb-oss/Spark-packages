@@ -1,5 +1,11 @@
 # @sebspark/spanner-migrate
 
+## 2.1.12
+
+### Patch Changes
+
+- 17910a1: chore(deps): bump @inquirer/prompts from 10.0.1 to 10.0.2
+
 ## 2.1.11
 
 ### Patch Changes
