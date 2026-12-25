@@ -30,7 +30,7 @@
     "typecheck": "tsc --noEmit -p . && vitest --typecheck.only --passWithNoTests --run --fsModuleCachePath node_modules/.vitest-cache"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@sebspark/tsconfig": "3.0.33",
     "axios": "1.22.0",
     "typescript": "7.1.2",
