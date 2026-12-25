@@ -3062,7 +3062,7 @@ __metadata:
     boxen: "npm:9.0.0"
     chalk: "npm:6.0.1"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
     yargs: "npm:18.2.1"
   bin:
@@ -3079,7 +3079,7 @@ __metadata:
     "@inquirer/prompts": "npm:10.0.1"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3097,7 +3097,7 @@ __metadata:
     drizzle-orm: "npm:0.45.4"
     pg: "npm:8.23.1"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   peerDependencies:
     drizzle-orm: ">=0.45"
@@ -3112,7 +3112,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3124,7 +3124,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3137,7 +3137,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     "@vitest/expect": "npm:5.1.2"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3152,7 +3152,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     google-auth-library: "npm:11.4.1"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3172,7 +3172,7 @@ __metadata:
     express: "npm:5.3.0"
     supertest: "npm:7.3.2"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3185,7 +3185,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     express: "npm:5.3.0"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3198,7 +3198,7 @@ __metadata:
     "@sebspark/memredis": "npm:1.0.11"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3212,7 +3212,7 @@ __metadata:
     change-case: "npm:5.4.4"
     csv-parse: "npm:7.0.3"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3225,7 +3225,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     fast-xml-parser: "npm:5.12.1"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3239,7 +3239,7 @@ __metadata:
     "@testcontainers/redis": "npm:12.2.3"
     redis: "npm:6.4.0"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3252,7 +3252,7 @@ __metadata:
     "@sebspark/gcp-iam": "npm:3.0.74"
     "@sebspark/tsconfig": "npm:3.0.33"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3273,7 +3273,7 @@ __metadata:
     find-free-ports: "npm:3.1.1"
     nock: "npm:15.0.7"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3288,7 +3288,7 @@ __metadata:
     axios: "npm:1.22.0"
     express: "npm:5.3.0"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3306,7 +3306,7 @@ __metadata:
     express: "npm:5.3.0"
     find-free-ports: "npm:3.1.1"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3322,7 +3322,7 @@ __metadata:
     express: "npm:5.3.0"
     supertest: "npm:7.3.2"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   peerDependencies:
     express: ">=5"
@@ -3342,7 +3342,7 @@ __metadata:
     change-case: "npm:5.4.4"
     prettier: "npm:3.10.3"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
     yaml: "npm:2.9.1"
     yargs: "npm:18.2.1"
@@ -3360,7 +3360,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/opensearch": "npm:12.2.3"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3382,7 +3382,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/opensearch": "npm:12.2.3"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   peerDependencies:
     "@opensearch-project/opensearch": ">=2"
@@ -3432,7 +3432,7 @@ __metadata:
     redis: "npm:6.4.0"
     typescript: "npm:7.1.2"
     undici: "npm:8.14.1"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
     yaml: "npm:2.9.1"
   peerDependencies:
@@ -3457,7 +3457,7 @@ __metadata:
     "@types/pg": "npm:8.23.1"
     pg: "npm:8.23.1"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   peerDependencies:
     pg: ">=8"
@@ -3476,7 +3476,7 @@ __metadata:
     redis: "npm:6.4.0"
     superjson: "npm:2.2.7"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3491,7 +3491,7 @@ __metadata:
     "@testcontainers/redis": "npm:12.2.3"
     redis: "npm:6.4.0"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   peerDependencies:
     redis: ">=6"
@@ -3506,7 +3506,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     axios: "npm:1.22.0"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3524,7 +3524,7 @@ __metadata:
     socket.io-client: "npm:4.8.4"
     socket.io-parser: "npm:4.2.8"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   peerDependencies:
     socket.io: ^4.8.0
@@ -3552,7 +3552,7 @@ __metadata:
     socket.io-adapter: "npm:2.5.9"
     socket.io-client: "npm:4.8.4"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3569,7 +3569,7 @@ __metadata:
     "@types/yargs": "npm:17.0.35"
     testcontainers: "npm:12.2.3"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
     yargs: "npm:18.2.1"
   bin:
@@ -3588,7 +3588,7 @@ __metadata:
     nock: "npm:15.0.7"
     testcontainers: "npm:12.2.3"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
     ws: "npm:8.23.4"
   languageName: unknown
@@ -3602,7 +3602,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     date-fns: "npm:4.4.0"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -8623,7 +8623,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.5.0":
+"rolldown@npm:~1.5.1":
   version: 1.5.1
   resolution: "rolldown@npm:1.5.1"
   dependencies:
@@ -8775,7 +8775,7 @@ __metadata:
     syncpack: "npm:15.6.0"
     turbo: "npm:2.11.13"
     typescript: "npm:7.1.2"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
   dependenciesMeta:
     bufferutil@4.0.9:
@@ -10072,16 +10072,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:8.4.4":
-  version: 8.4.4
-  resolution: "vite@npm:8.4.4"
+"vite@npm:8.4.5":
+  version: 8.4.5
+  resolution: "vite@npm:8.4.5"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
     postcss: "npm:^8.5.35"
-    rolldown: "npm:~1.5.0"
+    rolldown: "npm:~1.5.1"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
@@ -10128,7 +10128,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10c0/530e87079b868977a06654ce9905797fff8860e0e76dc5344ae4ad8388eb3d77683df3e704d03b5861d9a3bac76220f77ddd7ceea633b6544c1036e51708d80c
+  checksum: 10c0/b6fb5992dc32e1f11d71be35e02094b2bdf539633b5d93a744714b16af6792e2e4eca4fa854ae98962d59a508d5f05d402351f35e7e1b884c50970e17e00ad1a
   languageName: node
   linkType: hard
 
