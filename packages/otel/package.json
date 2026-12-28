@@ -71,7 +71,7 @@
     "@sebspark/tsconfig": "3.0.33",
     "@testcontainers/opensearch": "12.2.3",
     "@testcontainers/redis": "12.2.3",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "express": "5.3.0",
     "find-free-ports": "3.1.1",
     "redis": "6.4.0",
