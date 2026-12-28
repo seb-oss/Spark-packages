@@ -38,7 +38,7 @@
     "@sebspark/openapi-core": "4.1.30",
     "@sebspark/otel": "5.1.4",
     "@sebspark/retry": "1.0.23",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "axios-auth-refresh": "5.0.2"
   },
   "repository": {

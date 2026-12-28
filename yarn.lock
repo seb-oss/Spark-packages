@@ -3267,7 +3267,7 @@ __metadata:
     "@sebspark/otel": "npm:5.1.4"
     "@sebspark/retry": "npm:1.0.23"
     "@sebspark/tsconfig": "npm:3.0.33"
-    axios: "npm:1.22.0"
+    axios: "npm:1.23.0"
     axios-auth-refresh: "npm:5.0.2"
     express: "npm:5.3.0"
     find-free-ports: "npm:3.1.1"
@@ -3285,7 +3285,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/retry": "npm:1.0.23"
     "@sebspark/tsconfig": "npm:3.0.33"
-    axios: "npm:1.22.0"
+    axios: "npm:1.23.0"
     express: "npm:5.3.0"
     typescript: "npm:7.1.2"
     vite: "npm:8.4.5"
@@ -3424,7 +3424,7 @@ __metadata:
     "@sebspark/tsconfig": "npm:3.0.33"
     "@testcontainers/opensearch": "npm:12.2.3"
     "@testcontainers/redis": "npm:12.2.3"
-    axios: "npm:1.22.0"
+    axios: "npm:1.23.0"
     express: "npm:5.3.0"
     fast-safe-stringify: "npm:2.1.1"
     find-free-ports: "npm:3.1.1"
@@ -3504,7 +3504,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/tsconfig": "npm:3.0.33"
-    axios: "npm:1.22.0"
+    axios: "npm:1.23.0"
     typescript: "npm:7.1.2"
     vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
@@ -4778,14 +4778,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:1.22.0":
-  version: 1.22.0
-  resolution: "axios@npm:1.22.0"
+"axios@npm:1.23.0":
+  version: 1.23.0
+  resolution: "axios@npm:1.23.0"
   dependencies:
     follow-redirects: "npm:^1.16.2"
     form-data: "npm:^4.0.6"
     https-proxy-agent: "npm:^5.0.1"
-  checksum: 10c0/6005369fc75b99c53502c773c4576a33a4419800841060cb0e7b3e29c076cad0f1863eeab0924e507723194d539b6e1ed5879e1d2c75af7877627eea15a334db
+  checksum: 10c0/2a77b3eafb1499abc60edb3b506f572f17bfccaade4100d96c3a8a1589e907e65c0b26525cff1e9ecb125508cfe8118015ba5ad895b2edcb0884d9e9cef12fda
   languageName: node
   linkType: hard
 

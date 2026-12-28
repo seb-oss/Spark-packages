@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@sebspark/retry": "1.0.23",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "express": "5.3.0"
   },
   "repository": {
