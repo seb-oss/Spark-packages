@@ -1,5 +1,12 @@
 # @sebspark/openapi-typegen
 
+## 5.3.11
+
+### Patch Changes
+
+- Updated dependencies [635bf80]
+  - @sebspark/openapi-core@4.1.31
+
 ## 5.3.10
 
 ### Patch Changes

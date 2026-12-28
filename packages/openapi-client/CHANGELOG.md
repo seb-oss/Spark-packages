@@ -1,5 +1,13 @@
 # @sebspark/openapi-client
 
+## 4.2.41
+
+### Patch Changes
+
+- 635bf80: chore(deps): bump axios from 1.22.0 to 1.23.0
+- Updated dependencies [635bf80]
+  - @sebspark/openapi-core@4.1.31
+
 ## 4.2.40
 
 ### Patch Changes

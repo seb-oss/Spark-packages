@@ -3257,13 +3257,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/openapi-client@npm:4.2.40, @sebspark/openapi-client@workspace:packages/openapi-client":
+"@sebspark/openapi-client@npm:4.2.41, @sebspark/openapi-client@workspace:packages/openapi-client":
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-client@workspace:packages/openapi-client"
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
-    "@sebspark/openapi-core": "npm:4.1.30"
-    "@sebspark/openapi-typegen": "npm:5.3.10"
+    "@sebspark/openapi-core": "npm:4.1.31"
+    "@sebspark/openapi-typegen": "npm:5.3.11"
     "@sebspark/otel": "npm:5.1.4"
     "@sebspark/retry": "npm:1.0.23"
     "@sebspark/tsconfig": "npm:3.0.33"
@@ -3278,7 +3278,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/openapi-core@npm:4.1.30, @sebspark/openapi-core@workspace:packages/openapi-core":
+"@sebspark/openapi-core@npm:4.1.31, @sebspark/openapi-core@workspace:packages/openapi-core":
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-core@workspace:packages/openapi-core"
   dependencies:
@@ -3298,10 +3298,10 @@ __metadata:
   resolution: "@sebspark/openapi-e2e@workspace:packages/openapi-e2e"
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
-    "@sebspark/openapi-client": "npm:4.2.40"
-    "@sebspark/openapi-core": "npm:4.1.30"
-    "@sebspark/openapi-express": "npm:5.5.2"
-    "@sebspark/openapi-typegen": "npm:5.3.10"
+    "@sebspark/openapi-client": "npm:4.2.41"
+    "@sebspark/openapi-core": "npm:4.1.31"
+    "@sebspark/openapi-express": "npm:5.5.3"
+    "@sebspark/openapi-typegen": "npm:5.3.11"
     "@types/express": "npm:5.0.6"
     express: "npm:5.3.0"
     find-free-ports: "npm:3.1.1"
@@ -3311,12 +3311,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/openapi-express@npm:5.5.2, @sebspark/openapi-express@workspace:packages/openapi-express":
+"@sebspark/openapi-express@npm:5.5.3, @sebspark/openapi-express@workspace:packages/openapi-express":
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-express@workspace:packages/openapi-express"
   dependencies:
     "@opentelemetry/semantic-conventions": "npm:1.45.0"
-    "@sebspark/openapi-core": "npm:4.1.30"
+    "@sebspark/openapi-core": "npm:4.1.31"
     "@sebspark/otel": "npm:5.1.4"
     "@types/supertest": "npm:7.2.1"
     express: "npm:5.3.0"
@@ -3329,12 +3329,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/openapi-typegen@npm:5.3.10, @sebspark/openapi-typegen@workspace:packages/openapi-typegen":
+"@sebspark/openapi-typegen@npm:5.3.11, @sebspark/openapi-typegen@workspace:packages/openapi-typegen":
   version: 0.0.0-use.local
   resolution: "@sebspark/openapi-typegen@workspace:packages/openapi-typegen"
   dependencies:
     "@biomejs/biome": "npm:2.6.10"
-    "@sebspark/openapi-core": "npm:4.1.30"
+    "@sebspark/openapi-core": "npm:4.1.31"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@types/yargs": "npm:17.0.35"
     boxen: "npm:9.0.0"

@@ -1,5 +1,12 @@
 # @sebspark/openapi-express
 
+## 5.5.3
+
+### Patch Changes
+
+- Updated dependencies [635bf80]
+  - @sebspark/openapi-core@4.1.31
+
 ## 5.5.2
 
 ### Patch Changes
