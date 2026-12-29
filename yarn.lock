@@ -3070,7 +3070,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sebspark/cli-tester@npm:1.0.27, @sebspark/cli-tester@workspace:packages/cli-tester":
+"@sebspark/cli-tester@npm:1.0.28, @sebspark/cli-tester@workspace:packages/cli-tester":
   version: 0.0.0-use.local
   resolution: "@sebspark/cli-tester@workspace:packages/cli-tester"
   dependencies:
@@ -3564,7 +3564,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@google-cloud/spanner": "npm:9.1.1"
     "@inquirer/prompts": "npm:10.0.3"
-    "@sebspark/cli-tester": "npm:1.0.27"
+    "@sebspark/cli-tester": "npm:1.0.28"
     "@sebspark/tsconfig": "npm:3.0.33"
     "@types/yargs": "npm:17.0.35"
     testcontainers: "npm:12.2.3"
