@@ -13,8 +13,8 @@ describe('parsePath', () => {
     expect(parsePath('/_bulk')).toEqual({ operation: 'bulk' })
   })
 
-  it('parses operation with no index for _cat paths', () => {
-    expect(parsePath('/_cat/indices')).toEqual({ operation: 'cat' })
+  it('uses the full schema operation for _cat paths', () => {
+    expect(parsePath('/_cat/indices')).toEqual({ operation: 'cat.indices' })
   })
 
   it('returns empty object for paths with no operation segment', () => {

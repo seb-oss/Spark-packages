@@ -35,7 +35,8 @@ context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
 
 beforeAll(async () => {
   container = await new OpenSearchContainer(
-    'opensearchproject/opensearch:3.9.0@sha256:3b55f6b6249cfdb92b52ee59adc8a266203ba9ef9f5d82544fad6f1af2f3609e'
+    process.env.OPENSEARCH_SERVER_IMAGE ??
+      'opensearchproject/opensearch:3.9.0@sha256:3b55f6b6249cfdb92b52ee59adc8a266203ba9ef9f5d82544fad6f1af2f3609e'
   )
     .withSecurityEnabled(false)
     .withLabels({
@@ -90,8 +91,8 @@ describe('OpenSearchInstrumentation e2e', () => {
       [ATTR_DB_SYSTEM_NAME]: 'opensearch',
       [ATTR_DB_OPERATION_NAME]: 'index',
       [ATTR_DB_COLLECTION_NAME]: index,
-      [ATTR_DB_QUERY_TEXT]: JSON.stringify(body),
     })
+    expect(span!.attributes[ATTR_DB_QUERY_TEXT]).toBeUndefined()
   })
 
   it('creates a CLIENT span for search with correct span name and attributes', async () => {
@@ -107,8 +108,8 @@ describe('OpenSearchInstrumentation e2e', () => {
       [ATTR_DB_SYSTEM_NAME]: 'opensearch',
       [ATTR_DB_OPERATION_NAME]: 'search',
       [ATTR_DB_COLLECTION_NAME]: index,
-      [ATTR_DB_QUERY_TEXT]: JSON.stringify(body),
     })
+    expect(span!.attributes[ATTR_DB_QUERY_TEXT]).toBeUndefined()
   })
 
   it('omits db.query.text for a bodyless search', async () => {
@@ -279,7 +280,9 @@ describe('OpenSearchInstrumentation e2e', () => {
     undiciInstrumentation.setTracerProvider(localProvider)
     undiciInstrumentation.enable()
 
-    const instrumentation = new OpenSearchInstrumentation()
+    const instrumentation = new OpenSearchInstrumentation({
+      dbStatementSerializer: (params) => JSON.stringify(params.body),
+    })
     instrumentation.setTracerProvider(localProvider)
     instrumentation.enable()
 

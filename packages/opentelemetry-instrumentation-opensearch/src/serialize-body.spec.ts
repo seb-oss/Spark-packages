@@ -19,13 +19,14 @@ describe('serializeBody', () => {
     ).toBeUndefined()
   })
 
-  it('JSON-stringifies an object body by default', () => {
-    const body = { query: { match_all: {} } }
-    expect(serializeBody(params(body), {})).toBe(JSON.stringify(body))
+  it('omits an object body by default', () => {
+    expect(
+      serializeBody(params({ query: { match_all: {} } }), {})
+    ).toBeUndefined()
   })
 
-  it('returns a string body as-is', () => {
-    expect(serializeBody(params('{"query":{}}'), {})).toBe('{"query":{}}')
+  it('omits a string body by default', () => {
+    expect(serializeBody(params('{"query":{}}'), {})).toBeUndefined()
   })
 
   it('calls a custom serializer function when provided', () => {

@@ -193,21 +193,20 @@ describe('OpenSearchInstrumentation', () => {
       await teardown()
     })
 
-    it('sets db.statement by serializing the body object', async () => {
+    it('omits db.query.text for an object body by default', async () => {
       const { transport, exporter, teardown } = setup()
-      const body = { query: { match_all: {} } }
       await transport.request({
         method: 'POST',
         path: '/my_index/_search',
-        body,
+        body: { query: { match_all: {} } },
       })
       expect(
         exporter.getFinishedSpans()[0].attributes[ATTR_DB_QUERY_TEXT]
-      ).toBe(JSON.stringify(body))
+      ).toBeUndefined()
       await teardown()
     })
 
-    it('sets db.statement when body is already a string', async () => {
+    it('omits db.query.text for a string body by default', async () => {
       const { transport, exporter, teardown } = setup()
       await transport.request({
         method: 'POST',
@@ -216,7 +215,7 @@ describe('OpenSearchInstrumentation', () => {
       })
       expect(
         exporter.getFinishedSpans()[0].attributes[ATTR_DB_QUERY_TEXT]
-      ).toBe('{"query":{}}')
+      ).toBeUndefined()
       await teardown()
     })
 

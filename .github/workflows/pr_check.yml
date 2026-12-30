@@ -183,6 +183,50 @@ jobs:
       - name: Run tests
         run: yarn test && yarn test:tools
 
+  compatibility:
+    name: OpenSearch compatibility
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: 2.14.0
+            image: opensearchproject/opensearch:2.19.9@sha256:a18d1ba5245830372a50c159074e35caefbd9bf8300a3183815a5b6bae181b43
+          - client: 3.10.0
+            image: opensearchproject/opensearch:3.9.0@sha256:3b55f6b6249cfdb92b52ee59adc8a266203ba9ef9f5d82544fad6f1af2f3609e
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Configure Docker Hub mirror
+        uses: docker/setup-docker-action@3f1ab1ab0e29231562e4db4ca600c1a49653bac6 # v5.7.0
+        with:
+          daemon-config: |
+            {
+              "registry-mirrors": ["https://mirror.gcr.io"]
+            }
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Select OpenSearch client
+        run: yarn up @opensearch-project/opensearch@${{ matrix.client }}
+
+      - name: Run compatibility tests
+        env:
+          OPENSEARCH_SERVER_IMAGE: ${{ matrix.image }}
+        run: yarn workspace @sebspark/opentelemetry-instrumentation-opensearch test:compatibility
+
   e2e:
     name: E2E tests
     runs-on: ubuntu-26.04
@@ -239,7 +283,7 @@ jobs:
   # Pushes and merges made with GITHUB_TOKEN don't trigger workflows, so the release is dispatched.
   automerge:
     name: Auto-merge Dependabot
-    needs: [build, lint, typecheck, test, e2e]
+    needs: [build, lint, typecheck, test, compatibility, e2e]
     if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-26.04
     permissions:

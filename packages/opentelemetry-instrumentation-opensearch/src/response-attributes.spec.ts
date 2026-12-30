@@ -59,6 +59,38 @@ describe('extractResponseAttributes', () => {
     )
   })
 
+  it('does not expose credentials in url.full', () => {
+    const res = makeResponse({
+      meta: {
+        request: { params: { path: '/my-index/_search' } },
+        connection: {
+          url: new URL('http://user:pass@opensearch.local:9200'),
+        },
+      },
+    })
+    const attrs = extractResponseAttributes(res)
+    expect(attrs[ATTR_URL_FULL]).toBe(
+      'http://opensearch.local:9200/my-index/_search'
+    )
+    expect(attrs[ATTR_URL_FULL]).not.toContain('user')
+    expect(attrs[ATTR_URL_FULL]).not.toContain('pass')
+  })
+
+  it('redacts sensitive query values from url.full', () => {
+    const res = makeResponse({
+      meta: {
+        request: {
+          params: { path: '/my-index/_search?sig=secret&size=20' },
+        },
+        connection: { url: new URL('http://opensearch.local:9200') },
+      },
+    })
+    const attrs = extractResponseAttributes(res)
+    expect(attrs[ATTR_URL_FULL]).toBe(
+      'http://opensearch.local:9200/my-index/_search?sig=REDACTED&size=20'
+    )
+  })
+
   it('sets opensearch.took', () => {
     const attrs = extractResponseAttributes(makeResponse())
     expect(attrs['opensearch.took']).toBe(5)

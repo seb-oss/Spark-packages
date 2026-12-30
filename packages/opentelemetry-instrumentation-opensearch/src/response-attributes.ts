@@ -8,6 +8,16 @@ import {
 
 type Attributes = Record<string, string | number | boolean>
 
+const SENSITIVE_QUERY_PARAMETERS = new Set([
+  'X-Amz-Signature',
+  'X-Amz-Credential',
+  'X-Amz-Security-Token',
+  'AWSAccessKeyId',
+  'Signature',
+  'sig',
+  'X-Goog-Signature',
+])
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 
@@ -28,23 +38,31 @@ const setBoolean = (attrs: Attributes, key: string, value: unknown) => {
 export const extractResponseAttributes = (res: ApiResponse): Attributes => {
   const attrs: Attributes = {}
 
-  const { hostname, port } = res.meta.connection.url
-  attrs[ATTR_SERVER_ADDRESS] = hostname
-  if (port) attrs[ATTR_SERVER_PORT] = Number(port)
   if (res.statusCode != null)
     attrs[ATTR_DB_RESPONSE_STATUS_CODE] = String(res.statusCode)
 
-  const requestPath = res.meta.request.params.path
-  if (requestPath != null) {
-    attrs[ATTR_URL_FULL] = new URL(
-      requestPath,
-      res.meta.connection.url.origin
-    ).href
+  const connectionUrl = res.meta.connection.url
+  if (connectionUrl instanceof URL) {
+    const { hostname, port } = connectionUrl
+    attrs[ATTR_SERVER_ADDRESS] = hostname
+    if (port) attrs[ATTR_SERVER_PORT] = Number(port)
+
+    const requestPath = res.meta.request.params.path
+    if (requestPath != null) {
+      const url = new URL(requestPath, connectionUrl.origin)
+      for (const key of SENSITIVE_QUERY_PARAMETERS) {
+        if (url.searchParams.has(key)) url.searchParams.set(key, 'REDACTED')
+      }
+      attrs[ATTR_URL_FULL] = url.href
+    }
   }
 
   const body: unknown = res.body
   if (!isRecord(body)) return attrs
 
+  if (typeof body.cluster_name === 'string') {
+    attrs['db.namespace'] = body.cluster_name
+  }
   setNumber(attrs, 'opensearch.took', body.took)
   setBoolean(attrs, 'opensearch.timed_out', body.timed_out)
   setBoolean(attrs, 'opensearch.terminated_early', body.terminated_early)

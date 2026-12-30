@@ -15,15 +15,25 @@ registerInstrumentations({
 })
 ```
 
-### Disabling query capture
+## Supported versions
 
-By default the request body is captured as `db.query.text`. Disable it if queries contain sensitive data:
+- Node.js 24 or later
+- `@opensearch-project/opensearch` 2.x and 3.x
+- OpenSearch server 2.x and 3.x
+
+The package is ESM-only; CommonJS is not supported.
+
+### Query capture
+
+By default, request bodies are not captured and `db.query.text` is omitted. To capture raw search queries, provide `dbStatementSerializer` explicitly. Non-search request bodies are never captured.
 
 ```ts
-new OpenSearchInstrumentation({ dbStatementSerializer: false })
+new OpenSearchInstrumentation({
+  dbStatementSerializer: (params) => JSON.stringify(params.body),
+})
 ```
 
-Or provide a custom serializer to redact specific fields:
+Raw queries can contain sensitive data. Use a custom serializer to redact fields before capture:
 
 ```ts
 new OpenSearchInstrumentation({
@@ -89,7 +99,8 @@ Set at span creation, before the request is sent.
 | `db.system.name` | string | `opensearch` | Always set |
 | `db.operation.name` | string | `search` | Parsed from path (`_search` → `search`). Omitted when path has no operation segment |
 | `db.collection.name` | string | `asset_v0.1.3` | Omitted for cluster-level operations like `_bulk` |
-| `db.operation.parameter.index` | string | `asset_v0.1.3` | Dynamic URL path parameter, when an index is present |
+| `db.operation.parameter.<key>` | string | `db.operation.parameter.id="123"` | Dynamic URL path parameters, including `index` when present |
+| `db.operation.batch.size` | number | `2` | Number of operations in a bulk request |
 | `http.request.method` | string | `POST` | HTTP method of the request |
 | `db.query.text` | string | `{"query":{"match_all":{}}}` | The serialized request body. Omitted for bodyless requests or when `dbStatementSerializer: false` |
 
@@ -103,8 +114,9 @@ Set on the span after a successful response.
 |---|---|---|---|
 | `server.address` | string | `opensearch.example.com` | Hostname of the node that handled the request |
 | `server.port` | number | `9200` | Omitted when using the default port for the protocol |
-| `url.full` | string | `https://opensearch.example.com:9200/my-index/_search` | Full request URL, without credentials |
+| `url.full` | string | `https://opensearch.example.com:9200/my-index/_search` | Full request URL without credentials; sensitive query values are replaced with `REDACTED` |
 | `db.response.status_code` | string | `200` | HTTP status code of the response |
+| `db.namespace` | string | `production-cluster` | OpenSearch cluster name, when returned by the cluster |
 | `opensearch.took` | number | `5` | Time in milliseconds OpenSearch spent executing the request |
 | `opensearch.timed_out` | boolean | `false` | Whether the request hit the `timeout` threshold |
 | `opensearch.shards.total` | number | `5` | Total number of shards the request was executed against |
@@ -168,3 +180,17 @@ The instrumentation emits the stable OpenTelemetry database client metric:
 | `db.client.operation.duration` | Histogram | `s` | Duration of database client operations, measured from the caller's perspective |
 
 The metric includes the same `db.system.name`, `db.operation.name`, and `db.collection.name` attributes as the span. On failure it also includes `error.type`; on success it includes `server.address`, `server.port`, and `db.response.status_code` when available.
+
+## Stability
+
+From 1.0, `OpenSearchInstrumentation`, `OpenSearchInstrumentationConfig`, and the documented span and metric names and attributes form the stable public contract. This includes the OpenSearch-specific `opensearch.*` attributes.
+
+Each telemetry scope identifies its OpenTelemetry semantic-convention schema URL. Changes to documented names, units, configuration semantics, or schema versions require a major release. Bug fixes and additive optional attributes do not change existing behavior.
+
+## Migrating to 1.0
+
+- Use Node.js 24 or later and import the package from ESM.
+- Replace `db.opensearch.*` span attributes with `opensearch.*`.
+- Replace `db.opensearch.duration_ms` dashboards and alerts with the `db.client.operation.duration` histogram in seconds. Keep `opensearch.took` only for server-reported OpenSearch execution time in milliseconds.
+- Provide `dbStatementSerializer` explicitly if raw search queries should be captured. Request bodies are omitted by default and non-search bodies are never captured.
+- Use `server.address` for the configured endpoint and `network.peer.address` for the node that handled a request.
