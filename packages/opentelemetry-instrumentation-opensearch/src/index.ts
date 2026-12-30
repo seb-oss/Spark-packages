@@ -1,4 +1,3 @@
-import Transport from '@opensearch-project/opensearch/lib/Transport.js'
 import opensearchPkg from '@opensearch-project/opensearch/package.json' with {
   type: 'json',
 }
@@ -12,7 +11,7 @@ import {
 } from '@opentelemetry/api'
 import { InstrumentationBase } from '@opentelemetry/instrumentation'
 import pkg from '../package.json' with { type: 'json' }
-import { createPatchedRequest, type OriginalRequest } from './patch-request'
+import { registerInstrumentation } from './patch-manager'
 import type { OpenSearchInstrumentationConfig } from './types'
 
 export type { OpenSearchInstrumentationConfig } from './types'
@@ -24,8 +23,10 @@ const SCHEMA_URL = 'https://opentelemetry.io/schemas/1.45.0'
 
 export class OpenSearchInstrumentation extends InstrumentationBase {
   private readonly osConfig: OpenSearchInstrumentationConfig
-  private _original: OriginalRequest | undefined
-  private schemaTracer: Tracer = trace.getTracer(PACKAGE_NAME, PACKAGE_VERSION)
+  private _unregister: (() => void) | undefined
+  private schemaTracer: Tracer = trace
+    .getTracerProvider()
+    .getTracer(PACKAGE_NAME, PACKAGE_VERSION, { schemaUrl: SCHEMA_URL })
   private schemaMeter: Meter = metrics.getMeter(PACKAGE_NAME, PACKAGE_VERSION, {
     schemaUrl: SCHEMA_URL,
   })
@@ -39,6 +40,7 @@ export class OpenSearchInstrumentation extends InstrumentationBase {
   }
 
   override setTracerProvider(tracerProvider: TracerProvider): void {
+    super.setTracerProvider(tracerProvider)
     this.schemaTracer = tracerProvider.getTracer(
       PACKAGE_NAME,
       PACKAGE_VERSION,
@@ -47,6 +49,7 @@ export class OpenSearchInstrumentation extends InstrumentationBase {
   }
 
   override setMeterProvider(meterProvider: MeterProvider): void {
+    super.setMeterProvider(meterProvider)
     this.schemaMeter = meterProvider.getMeter(PACKAGE_NAME, PACKAGE_VERSION, {
       schemaUrl: SCHEMA_URL,
     })
@@ -55,21 +58,17 @@ export class OpenSearchInstrumentation extends InstrumentationBase {
   protected init() {}
 
   override enable() {
-    if (this._original) return
-    this._original = Transport.prototype.request
-    Transport.prototype.request = createPatchedRequest(
-      () => this.schemaTracer,
-      () => this.schemaMeter,
-      this.osConfig,
-      this._original,
-      OPENSEARCH_CLIENT_VERSION
-    )
+    if (this._unregister) return
+    this._unregister = registerInstrumentation({
+      config: this.osConfig,
+      getTracer: () => this.schemaTracer,
+      getMeter: () => this.schemaMeter,
+      clientVersion: OPENSEARCH_CLIENT_VERSION,
+    })
   }
 
   override disable() {
-    if (this._original) {
-      Transport.prototype.request = this._original
-      this._original = undefined
-    }
+    this._unregister?.()
+    this._unregister = undefined
   }
 }

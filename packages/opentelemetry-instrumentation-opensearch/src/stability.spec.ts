@@ -95,6 +95,7 @@ const setup = (
     original,
     response,
     meterProvider,
+    teardown,
   }
 }
 
@@ -143,6 +144,34 @@ describe('1.0 query capture contract', () => {
       expect(original).toHaveBeenCalledOnce()
     }
   )
+  it('captures raw queries for search-type endpoints beyond _search', async () => {
+    const { transport, exporter } = setup({
+      dbStatementSerializer: (params) =>
+        typeof params.body === 'string'
+          ? params.body
+          : JSON.stringify(params.body),
+    })
+
+    await transport.request({
+      method: 'POST',
+      path: '/_msearch',
+      body: '{"query":{"match_all":{}}}',
+    })
+    await transport.request({
+      method: 'POST',
+      path: '/my_index/_search/template',
+      body: { query: { match_all: {} } },
+    })
+
+    const [multiSearch, template] = exporter.getFinishedSpans()
+    expect(multiSearch.attributes[ATTR_DB_QUERY_TEXT]).toBe(
+      '{"query":{"match_all":{}}}'
+    )
+    expect(template.attributes[ATTR_DB_QUERY_TEXT]).toBe(
+      '{"query":{"match_all":{}}}'
+    )
+    expect(template.attributes[ATTR_DB_OPERATION_NAME]).toBe('search_template')
+  })
 })
 
 describe('1.0 endpoint contract', () => {
@@ -226,6 +255,30 @@ describe('1.0 endpoint contract', () => {
     expect(finishedSpan(exporter).attributes['db.operation.batch.size']).toBe(2)
   })
 
+  it('counts mixed bulk actions in array and NDJSON bodies', async () => {
+    const { transport, exporter } = setup()
+    await transport.request({
+      method: 'POST',
+      path: '/_bulk',
+      body: [
+        { create: { _index: 'my_index' } },
+        { name: 'Alice' },
+        { update: { _index: 'my_index' } },
+        { doc: { name: 'Bob' } },
+        { delete: { _index: 'my_index' } },
+      ],
+    })
+    await transport.request({
+      method: 'POST',
+      path: '/_bulk',
+      body: '{"index":{"_index":"my_index"}}\n{"name":"Alice"}\n{"delete":{"_index":"my_index"}}\n',
+    })
+
+    const [arraySpan, ndjsonSpan] = exporter.getFinishedSpans()
+    expect(arraySpan.attributes['db.operation.batch.size']).toBe(3)
+    expect(ndjsonSpan.attributes['db.operation.batch.size']).toBe(2)
+  })
+
   it('captures an available OpenSearch cluster name as db.namespace', async () => {
     const { transport, exporter, original, response } = setup()
     response.body = { cluster_name: 'cluster-a' }
@@ -265,6 +318,58 @@ describe('1.0 non-invasive instrumentation contract', () => {
     ).resolves.toBe(response)
 
     expect(original).toHaveBeenCalledOnce()
+    expect(finishedSpan(exporter).ended).toBe(true)
+  })
+
+  it('rethrows a synchronous client error and ends the span', async () => {
+    const { transport, exporter, original } = setup()
+    const error = new Error('synchronous client failure')
+    original.mockImplementation(() => {
+      throw error
+    })
+
+    let received: unknown
+    try {
+      await transport.request({ method: 'POST', path: '/my_index/_search' })
+    } catch (error) {
+      received = error
+    }
+
+    expect(received).toBe(error)
+    expect(finishedSpan(exporter).ended).toBe(true)
+  })
+
+  it('rethrows a synchronous callback client error and ends the span', async () => {
+    const { transport, exporter, original } = setup()
+    const error = new Error('synchronous callback failure')
+    original.mockImplementation(() => {
+      throw error
+    })
+
+    let received: unknown
+    try {
+      transport.request(
+        { method: 'POST', path: '/my_index/_search' },
+        undefined,
+        () => {}
+      )
+    } catch (error) {
+      received = error
+    }
+
+    expect(received).toBe(error)
+    expect(finishedSpan(exporter).ended).toBe(true)
+  })
+
+  it('ends the error span when error response metadata is malformed', async () => {
+    const { transport, exporter, original } = setup()
+    const error = Object.assign(new Error('bad metadata'), { meta: {} })
+    original.mockRejectedValue(error)
+
+    await expect(
+      transport.request({ method: 'POST', path: '/my_index/_search' })
+    ).rejects.toBe(error)
+
     expect(finishedSpan(exporter).ended).toBe(true)
   })
 
@@ -344,6 +449,22 @@ describe('1.0 response and network contract', () => {
 
     expect(attributes?.[ATTR_URL_FULL]).toBe(
       'http://configured.local:9200/my_index/_search'
+    )
+  })
+
+  it('redacts sensitive URL values before a transport error', async () => {
+    const { transport, exporter, original } = setup()
+    original.mockRejectedValue(new Error('offline'))
+
+    await expect(
+      transport.request({
+        method: 'POST',
+        path: '/my_index/_search?sig=secret&size=20',
+      })
+    ).rejects.toThrow('offline')
+
+    expect(finishedSpan(exporter).attributes[ATTR_URL_FULL]).toBe(
+      'http://configured.local:9200/my_index/_search?sig=REDACTED&size=20'
     )
   })
 
@@ -433,6 +554,47 @@ describe('1.0 metric and schema contract', () => {
 })
 
 describe('1.0 lifecycle contract', () => {
+  it('emits the schema URL when using the global tracer provider', async () => {
+    const exporter = new InMemorySpanExporter()
+    const provider = new TracerProvider({
+      spanProcessors: [new SimpleSpanProcessor({ exporter })],
+    })
+    const previousProvider = trace.getTracerProvider()
+    const original = vi.fn().mockResolvedValue(makeResponse())
+    Transport.prototype.request = original
+    trace.setGlobalTracerProvider(provider)
+    const instrumentation = new OpenSearchInstrumentation()
+    const transport = new (Transport as any)({})
+
+    let schemaUrl: string | undefined
+    try {
+      instrumentation.enable()
+      await transport.request({ method: 'POST', path: '/my_index/_search' })
+      const span: any = finishedSpan(exporter)
+      const scope = span.instrumentationLibrary ?? span.instrumentationScope
+      schemaUrl = scope.schemaUrl
+    } finally {
+      instrumentation.disable()
+      trace.setGlobalTracerProvider(previousProvider)
+      await provider.shutdown()
+    }
+
+    expect(schemaUrl).toBe('https://opentelemetry.io/schemas/1.45.0')
+  })
+
+  it('keeps a later instrumentation active when an earlier one is disabled', async () => {
+    const first = setup()
+    const second = setup()
+
+    await first.teardown()
+    await second.transport.request({
+      method: 'POST',
+      path: '/my_index/_search',
+    })
+
+    expect(second.exporter.getFinishedSpans()).toHaveLength(1)
+  })
+
   it('does no work when disabled', async () => {
     const { transport, exporter, reader, original, response } = setup(
       { enabled: false },

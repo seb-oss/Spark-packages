@@ -5,18 +5,9 @@ import {
   ATTR_SERVER_PORT,
   ATTR_URL_FULL,
 } from '@opentelemetry/semantic-conventions'
+import { buildFullUrl } from './url'
 
 type Attributes = Record<string, string | number | boolean>
-
-const SENSITIVE_QUERY_PARAMETERS = new Set([
-  'X-Amz-Signature',
-  'X-Amz-Credential',
-  'X-Amz-Security-Token',
-  'AWSAccessKeyId',
-  'Signature',
-  'sig',
-  'X-Goog-Signature',
-])
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
@@ -41,20 +32,17 @@ export const extractResponseAttributes = (res: ApiResponse): Attributes => {
   if (res.statusCode != null)
     attrs[ATTR_DB_RESPONSE_STATUS_CODE] = String(res.statusCode)
 
-  const connectionUrl = res.meta.connection.url
+  const connectionUrl = res.meta?.connection?.url
   if (connectionUrl instanceof URL) {
     const { hostname, port } = connectionUrl
     attrs[ATTR_SERVER_ADDRESS] = hostname
     if (port) attrs[ATTR_SERVER_PORT] = Number(port)
 
-    const requestPath = res.meta.request.params.path
-    if (requestPath != null) {
-      const url = new URL(requestPath, connectionUrl.origin)
-      for (const key of SENSITIVE_QUERY_PARAMETERS) {
-        if (url.searchParams.has(key)) url.searchParams.set(key, 'REDACTED')
-      }
-      attrs[ATTR_URL_FULL] = url.href
-    }
+    const requestPath = res.meta?.request?.params?.path
+    const fullUrl = requestPath
+      ? buildFullUrl(requestPath, connectionUrl.origin)
+      : undefined
+    if (fullUrl) attrs[ATTR_URL_FULL] = fullUrl
   }
 
   const body: unknown = res.body

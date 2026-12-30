@@ -1,11 +1,25 @@
-const METHOD_OPERATIONS: Record<string, string> = {
-  PUT: 'indices.create',
-  DELETE: 'indices.delete',
-}
+import { ENDPOINTS } from './endpoints.generated'
 
-const OPERATION_ALIASES: Record<string, string> = {
-  doc: 'index',
-}
+const SEARCH_OPERATIONS = new Set([
+  'search',
+  'msearch',
+  'search_template',
+  'msearch_template',
+  'render_search_template',
+  'asynchronous_search.search',
+  'terms_enum',
+  'eql.search',
+])
+
+const ROUTES = ENDPOINTS.map((endpoint) => ({
+  ...endpoint,
+  segments: endpoint.route.split('/').filter(Boolean),
+}))
+
+const decode = (segment: string) => decodeURIComponent(segment)
+
+export const isSearchOperation = (operation?: string) =>
+  operation !== undefined && SEARCH_OPERATIONS.has(operation)
 
 export const parsePath = (
   path: string,
@@ -15,59 +29,64 @@ export const parsePath = (
   operation?: string
   parameters?: Record<string, string>
 } => {
-  let decoded: string
-  try {
-    decoded = decodeURIComponent(path)
-  } catch {
+  const pathname = path.split('?')[0]
+  const pathSegments = pathname.split('/').filter(Boolean)
+  const candidates: Array<{
+    operation: string
+    parameters: Record<string, string>
+    staticSegments: number
+  }> = []
+
+  for (const route of ROUTES) {
+    if (method && route.method !== method.toUpperCase()) continue
+    if (route.segments.length !== pathSegments.length) continue
+
+    const parameters: Record<string, string> = {}
+    let staticSegments = 0
+    let matched = true
+
+    for (let i = 0; i < route.segments.length; i++) {
+      const routeSegment = route.segments[i]
+      const pathSegment = pathSegments[i]
+      if (routeSegment.startsWith('{')) {
+        try {
+          parameters[routeSegment.slice(1, -1)] = decode(pathSegment)
+        } catch {
+          matched = false
+          break
+        }
+      } else if (routeSegment === pathSegment) {
+        staticSegments++
+      } else {
+        matched = false
+        break
+      }
+    }
+
+    if (matched)
+      candidates.push({
+        operation: route.operation,
+        parameters,
+        staticSegments,
+      })
+  }
+
+  if (candidates.length === 0) return {}
+  const staticSegments = Math.max(
+    ...candidates.map((candidate) => candidate.staticSegments)
+  )
+  const mostSpecific = candidates.filter(
+    (candidate) => candidate.staticSegments === staticSegments
+  )
+  const operation = mostSpecific[0].operation
+  if (mostSpecific.some((candidate) => candidate.operation !== operation)) {
     return {}
   }
 
-  const documentMatch = decoded.match(/^\/([^/]+)\/_doc\/([^/]+)$/)
-  if (documentMatch && method?.toUpperCase() === 'GET') {
-    return {
-      index: documentMatch[1],
-      operation: 'get',
-      parameters: { id: documentMatch[2] },
-    }
+  const { index, ...parameters } = mostSpecific[0].parameters
+  return {
+    index,
+    operation,
+    ...(Object.keys(parameters).length > 0 && { parameters }),
   }
-
-  const snapshotMatch = decoded.match(/^\/_snapshot\/([^/]+)\/([^/]+)$/)
-  if (snapshotMatch && method?.toUpperCase() === 'PUT') {
-    return {
-      operation: 'snapshot.create',
-      parameters: {
-        repository: snapshotMatch[1],
-        snapshot: snapshotMatch[2],
-      },
-    }
-  }
-
-  const taskMatch = decoded.match(/^\/_tasks\/([^/]+)$/)
-  if (taskMatch) {
-    return {
-      operation: 'tasks.get',
-      parameters: { task_id: taskMatch[1] },
-    }
-  }
-
-  const namespacedMatch = decoded.match(/^\/_(cat|cluster)\/([^/]+)/)
-  if (namespacedMatch) {
-    return { operation: `${namespacedMatch[1]}.${namespacedMatch[2]}` }
-  }
-
-  const match = decoded.match(/^\/(?:([^/_][^/]*)\/)?_([^/]+)/)
-  if (match) {
-    const operation = OPERATION_ALIASES[match[2]] ?? match[2]
-    return { index: match[1], operation }
-  }
-
-  if (method) {
-    const operation = METHOD_OPERATIONS[method.toUpperCase()]
-    if (operation) {
-      const index = decoded.replace(/^\//, '') || undefined
-      return { index, operation }
-    }
-  }
-
-  return {}
 }

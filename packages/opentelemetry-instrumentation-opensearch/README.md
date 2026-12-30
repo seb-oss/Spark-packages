@@ -112,8 +112,10 @@ Set on the span after a successful response.
 
 | Attribute | Type | Example | Description |
 |---|---|---|---|
-| `server.address` | string | `opensearch.example.com` | Hostname of the node that handled the request |
-| `server.port` | number | `9200` | Omitted when using the default port for the protocol |
+| `server.address` | string | `opensearch.example.com` | Configured database endpoint |
+| `server.port` | number | `9200` | Configured endpoint port, omitted for the protocol default |
+| `network.peer.address` | string | `opensearch-node-2.example.com` | Node that handled the request |
+| `network.peer.port` | number | `9200` | Port of the node that handled the request |
 | `url.full` | string | `https://opensearch.example.com:9200/my-index/_search` | Full request URL without credentials; sensitive query values are replaced with `REDACTED` |
 | `db.response.status_code` | string | `200` | HTTP status code of the response |
 | `db.namespace` | string | `production-cluster` | OpenSearch cluster name, when returned by the cluster |

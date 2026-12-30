@@ -3303,6 +3303,7 @@ __metadata:
     typescript: "npm:7.1.2"
     vite: "npm:8.4.6"
     vitest: "npm:5.1.2"
+    yaml: "npm:2.9.1"
   peerDependencies:
     "@opensearch-project/opensearch": ">=2 <4"
     "@opentelemetry/api": ">=1.10.0 <1.11.0"

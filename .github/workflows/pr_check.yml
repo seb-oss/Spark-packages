@@ -225,7 +225,7 @@ jobs:
       - name: Run compatibility tests
         env:
           OPENSEARCH_SERVER_IMAGE: ${{ matrix.image }}
-        run: yarn workspace @sebspark/opentelemetry-instrumentation-opensearch test:compatibility
+        run: yarn workspace @sebspark/opentelemetry-instrumentation-opensearch test:e2e
 
   e2e:
     name: E2E tests

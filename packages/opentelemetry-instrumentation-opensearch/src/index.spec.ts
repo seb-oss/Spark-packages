@@ -121,10 +121,10 @@ describe('OpenSearchInstrumentation', () => {
       await teardown()
     })
 
-    it('falls back to raw path when no operation can be parsed', async () => {
+    it('uses the schema operation for the root info endpoint', async () => {
       const { transport, exporter, teardown } = setup()
       await transport.request({ method: 'GET', path: '/' })
-      expect(exporter.getFinishedSpans()[0].name).toBe('/')
+      expect(exporter.getFinishedSpans()[0].name).toBe('info')
       await teardown()
     })
 

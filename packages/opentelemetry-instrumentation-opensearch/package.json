@@ -19,12 +19,12 @@
     "dist"
   ],
   "scripts": {
+    "generate:endpoints": "node scripts/generate-endpoints.mjs",
     "build": "spark-build src/index.ts",
     "dev": "tsc --watch --noEmit",
     "lint": "biome check --write .",
     "test": "vitest run --passWithNoTests --coverage --fsModuleCachePath node_modules/.vitest-cache",
     "test:e2e": "vitest --config vitest.config.e2e.ts --run --fsModuleCachePath node_modules/.vitest-cache",
-    "test:compatibility": "yarn test:e2e",
     "typecheck": "tsc --noEmit -p . && vitest --typecheck.only --passWithNoTests --run --fsModuleCachePath node_modules/.vitest-cache"
   },
   "peerDependencies": {
@@ -49,7 +49,8 @@
     "@testcontainers/opensearch": "12.2.4",
     "typescript": "7.1.2",
     "vite": "8.4.6",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
   },
   "repository": {
     "type": "git",

@@ -33,10 +33,12 @@ import {
   ATTR_URL_FULL,
   METRIC_DB_CLIENT_OPERATION_DURATION,
 } from '@opentelemetry/semantic-conventions'
+import { getBulkOperationCount } from './bulk'
 import { parsePath } from './parse-path'
 import { extractResponseAttributes } from './response-attributes'
 import { serializeBody } from './serialize-body'
 import type { OpenSearchInstrumentationConfig } from './types'
+import { buildFullUrl } from './url'
 
 export type OriginalRequest = Transport['request']
 
@@ -71,11 +73,14 @@ const runHook = (name: string, hook: () => void) => {
   }
 }
 
-const getServerAttributes = (url?: URL): Attributes => {
-  if (!url) return {}
+const getServerAttributes = (urls: URL[]): Attributes => {
+  if (urls.length === 0) return {}
+  const addresses = [...new Set(urls.map((url) => url.hostname))]
+  const ports = [...new Set(urls.map((url) => url.port))]
   return {
-    [ATTR_SERVER_ADDRESS]: url.hostname,
-    ...(url.port && { [ATTR_SERVER_PORT]: Number(url.port) }),
+    [ATTR_SERVER_ADDRESS]: addresses.join(','),
+    ...(ports.length === 1 &&
+      ports[0] && { [ATTR_SERVER_PORT]: Number(ports[0]) }),
   }
 }
 
@@ -85,6 +90,12 @@ const setSpanResponseAttributes = (
   configuredServer: Attributes
 ) => {
   for (const [key, value] of Object.entries(response)) {
+    if (
+      configuredServer[ATTR_SERVER_ADDRESS] &&
+      (key === ATTR_SERVER_ADDRESS || key === ATTR_SERVER_PORT)
+    ) {
+      continue
+    }
     span.setAttribute(key, value)
   }
   for (const [key, value] of Object.entries(configuredServer)) {
@@ -102,13 +113,16 @@ const getMetricResponseAttributes = (
   response: Attributes,
   configuredServer: Attributes
 ): Attributes => ({
-  ...(response[ATTR_SERVER_ADDRESS]
-    ? { [ATTR_SERVER_ADDRESS]: response[ATTR_SERVER_ADDRESS] }
-    : {}),
-  ...(response[ATTR_SERVER_PORT]
-    ? { [ATTR_SERVER_PORT]: response[ATTR_SERVER_PORT] }
-    : {}),
-  ...configuredServer,
+  ...(configuredServer[ATTR_SERVER_ADDRESS]
+    ? configuredServer
+    : {
+        ...(response[ATTR_SERVER_ADDRESS]
+          ? { [ATTR_SERVER_ADDRESS]: response[ATTR_SERVER_ADDRESS] }
+          : {}),
+        ...(response[ATTR_SERVER_PORT]
+          ? { [ATTR_SERVER_PORT]: response[ATTR_SERVER_PORT] }
+          : {}),
+      }),
   ...(response[ATTR_DB_RESPONSE_STATUS_CODE]
     ? {
         [ATTR_DB_RESPONSE_STATUS_CODE]: response[ATTR_DB_RESPONSE_STATUS_CODE],
@@ -161,14 +175,19 @@ export const createPatchedRequest = (
       params.method
     )
     const queryText = serializeBody(params, config)
-    const configuredUrl = this.connectionPool?.connections?.[0]?.url
-    const configuredServer = getServerAttributes(configuredUrl)
+    const configuredUrls =
+      this.connectionPool?.connections?.map((connection) => connection.url) ??
+      []
+    const configuredUrl = configuredUrls[0]
+    const configuredServer = getServerAttributes(configuredUrls)
+    const fullUrl = configuredUrl
+      ? buildFullUrl(params.path, configuredUrl.origin)
+      : undefined
+    const bulkOperationCount = getBulkOperationCount(params)
 
     const spanAttributes: Attributes = {
       ...configuredServer,
-      ...(configuredUrl && {
-        [ATTR_URL_FULL]: new URL(params.path, configuredUrl.origin).href,
-      }),
+      ...(fullUrl && { [ATTR_URL_FULL]: fullUrl }),
       [ATTR_DB_SYSTEM_NAME]: 'opensearch',
       ...(params.method && { [ATTR_HTTP_REQUEST_METHOD]: params.method }),
       ...(operation && { [ATTR_DB_OPERATION_NAME]: operation }),
@@ -178,8 +197,8 @@ export const createPatchedRequest = (
       }),
       ...(queryText && { [ATTR_DB_QUERY_TEXT]: queryText }),
       ...(params.path.endsWith('/_bulk') &&
-        Array.isArray(params.body) && {
-          'db.operation.batch.size': params.body.length / 2,
+        bulkOperationCount !== undefined && {
+          'db.operation.batch.size': bulkOperationCount,
         }),
     }
     for (const [key, value] of Object.entries(parameters ?? {})) {
@@ -192,18 +211,18 @@ export const createPatchedRequest = (
       ...(index && { [ATTR_DB_COLLECTION_NAME]: index }),
     }
 
+    const startTime = performance.now()
     const span = getTracer().startSpan(
       [operation, index].filter(Boolean).join(' ') || params.path,
       {
         kind: SpanKind.CLIENT,
         attributes: spanAttributes,
+        startTime,
       }
     )
     runHook('requestHook', () => config.requestHook?.(span, params))
 
-    const startTime = performance.now()
-
-    const recordDuration = (extraAttributes: Attributes = {}) => {
+    const recordDuration = (extraAttributes: Attributes, endTime: number) => {
       try {
         durationHistogram ??= getMeter().createHistogram(
           METRIC_DB_CLIENT_OPERATION_DURATION,
@@ -218,13 +237,19 @@ export const createPatchedRequest = (
             },
           }
         )
-        durationHistogram.record((performance.now() - startTime) / 1000, {
+        durationHistogram.record((endTime - startTime) / 1000, {
           ...metricAttributes,
           ...extraAttributes,
         })
       } catch (error) {
         diag.error('OpenSearch duration recording failed', error)
       }
+    }
+
+    const endAndRecord = (attributes: Attributes) => {
+      const endTime = performance.now()
+      span.end(endTime)
+      recordDuration(attributes, endTime)
     }
 
     const onSuccess = (res: ApiResponse) => {
@@ -234,12 +259,10 @@ export const createPatchedRequest = (
         span.setAttribute(config.moduleVersionAttributeName, clientVersion)
       }
 
-      recordDuration(
+      runHook('responseHook', () => config.responseHook?.(span, res))
+      endAndRecord(
         getMetricResponseAttributes(responseAttributes, configuredServer)
       )
-
-      runHook('responseHook', () => config.responseHook?.(span, res))
-      span.end()
     }
 
     const onError = (err: unknown) => {
@@ -253,11 +276,10 @@ export const createPatchedRequest = (
         : {}
       setSpanResponseAttributes(span, responseAttributes, configuredServer)
 
-      recordDuration({
+      endAndRecord({
         ...getMetricResponseAttributes(responseAttributes, configuredServer),
         [ATTR_ERROR_TYPE]: errorType,
       })
-      span.end()
     }
 
     const callCtx = config.suppressInternalInstrumentation
@@ -266,17 +288,28 @@ export const createPatchedRequest = (
 
     if (typeof callback === 'function') {
       const request = originalWithCallback.bind(this)
-      return context.with(callCtx, () =>
-        request(params, options, (err, res) => {
-          err ? onError(err) : onSuccess(res)
-          callback(err, res)
-        })
-      )
+      try {
+        return context.with(callCtx, () =>
+          request(params, options, (err, res) => {
+            err ? onError(err) : onSuccess(res)
+            callback(err, res)
+          })
+        )
+      } catch (error) {
+        onError(error)
+        throw error
+      }
     }
 
-    const result = context.with(callCtx, () =>
-      originalWithPromise.call(this, params, options)
-    )
+    let result: TransportRequestPromise<ApiResponse>
+    try {
+      result = context.with(callCtx, () =>
+        originalWithPromise.call(this, params, options)
+      )
+    } catch (error) {
+      onError(error)
+      throw error
+    }
     const settled = result.then(
       (res: ApiResponse) => {
         onSuccess(res)
