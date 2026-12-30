@@ -26,7 +26,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@sebspark/tsconfig": "3.0.33",
-    "@testcontainers/redis": "12.2.3",
+    "@testcontainers/redis": "12.2.4",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"
