@@ -1,5 +1,11 @@
 # @sebspark/spanner-migrate
 
+## 2.1.14
+
+### Patch Changes
+
+- e434616: Routine maintenance: update Node runtime to 26.15.1, refresh pinned Docker images, and update dependencies.
+
 ## 2.1.13
 
 ### Patch Changes

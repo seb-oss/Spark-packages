@@ -1,5 +1,12 @@
 # @sebspark/openapi-express
 
+## 5.5.4
+
+### Patch Changes
+
+- Updated dependencies [e434616]
+  - @sebspark/otel@5.1.5
+
 ## 5.5.3
 
 ### Patch Changes

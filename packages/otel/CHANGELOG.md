@@ -1,5 +1,13 @@
 # @sebspark/otel
 
+## 5.1.5
+
+### Patch Changes
+
+- e434616: Routine maintenance: update Node runtime to 26.15.1, refresh pinned Docker images, and update dependencies.
+- Updated dependencies [e434616]
+  - @sebspark/opentelemetry-instrumentation-opensearch@1.0.0
+
 ## 5.1.4
 
 ### Patch Changes

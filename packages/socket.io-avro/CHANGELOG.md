@@ -1,5 +1,11 @@
 # @sebspark/socket.io-avro
 
+## 0.1.33
+
+### Patch Changes
+
+- e434616: Routine maintenance: update Node runtime to 26.15.1, refresh pinned Docker images, and update dependencies.
+
 ## 0.1.32
 
 ### Patch Changes

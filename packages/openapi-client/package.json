@@ -1,6 +1,6 @@
 {
   "name": "@sebspark/openapi-client",
-  "version": "4.2.41",
+  "version": "4.2.42",
   "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.mjs",
@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@sebspark/openapi-core": "4.1.31",
-    "@sebspark/otel": "5.1.4",
+    "@sebspark/otel": "5.1.5",
     "@sebspark/retry": "1.0.23",
     "axios": "1.23.0",
     "axios-auth-refresh": "5.0.2"

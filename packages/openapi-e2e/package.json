@@ -11,9 +11,9 @@
     "typecheck": "yarn generate && tsc --noEmit -p . && vitest --typecheck.only --passWithNoTests --run --fsModuleCachePath node_modules/.vitest-cache"
   },
   "dependencies": {
-    "@sebspark/openapi-client": "4.2.41",
+    "@sebspark/openapi-client": "4.2.42",
     "@sebspark/openapi-core": "4.1.31",
-    "@sebspark/openapi-express": "5.5.3",
+    "@sebspark/openapi-express": "5.5.4",
     "express": "5.3.0"
   },
   "devDependencies": {
