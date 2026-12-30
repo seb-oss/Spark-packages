@@ -66,6 +66,19 @@ Your upstream will receive `Authorization: Bearer <RS256-JWT>` payload contains 
 
 ⸻
 
+## Container image
+
+`TestIapContainer` defaults to `node:26.15.1-alpine`, pinned by digest. Use `withBaseImage()` to select a different image when necessary:
+
+```ts
+const iap = await new TestIapContainer()
+  .withBaseImage('node:26.15.1-alpine')
+  .withTarget('http://core:3000')
+  .start()
+```
+
+⸻
+
 ## Downstream mode
 
 Use a remote token service that returns a JWT string (response body):

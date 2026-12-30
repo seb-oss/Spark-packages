@@ -88,7 +88,11 @@ new OpenSearchInstrumentation({ suppressInternalInstrumentation: true })
 
 ## Produced spans
 
-Span name follows the pattern `<operation> <index>` (e.g. `search asset_v0.1.3`) or just `<operation>` for index-less operations like `bulk`. Falls back to the raw path when the path does not contain an underscore-prefixed operation segment.
+Span name follows the pattern `<operation> <index>` (e.g. `search asset_v0.1.3`) or just `<operation>` for index-less operations like `bulk`. Operation names and path parameters come from the generated OpenSearch API schema. Unknown or ambiguous routes fall back to the raw path.
+
+### Endpoint metadata
+
+Operation IDs, route templates, and path parameters are generated from the pinned OpenSearch API specification. To refresh them, update the specification commit in `scripts/generate-endpoints.mjs` and run `yarn workspace @sebspark/opentelemetry-instrumentation-opensearch generate:endpoints`.
 
 ### Request attributes
 
@@ -97,23 +101,23 @@ Set at span creation, before the request is sent.
 | Attribute | Type | Example | Notes |
 |---|---|---|---|
 | `db.system.name` | string | `opensearch` | Always set |
-| `db.operation.name` | string | `search` | Parsed from path (`_search` → `search`). Omitted when path has no operation segment |
+| `db.operation.name` | string | `search` | Operation identifier from the OpenSearch API schema. Omitted for unknown or ambiguous routes |
 | `db.collection.name` | string | `asset_v0.1.3` | Omitted for cluster-level operations like `_bulk` |
 | `db.operation.parameter.<key>` | string | `db.operation.parameter.id="123"` | Dynamic URL path parameters, including `index` when present |
 | `db.operation.batch.size` | number | `2` | Number of operations in a bulk request |
 | `http.request.method` | string | `POST` | HTTP method of the request |
-| `db.query.text` | string | `{"query":{"match_all":{}}}` | The serialized request body. Omitted for bodyless requests or when `dbStatementSerializer: false` |
+| `db.query.text` | string | `{"query":{"match_all":{}}}` | Serialized search body. Omitted by default; requires an explicit `dbStatementSerializer`. Non-search bodies are never captured |
 
 ### Response attributes
 
-Set on the span after a successful response.
+Set on the span after a successful response. Response status, URL, and network attributes are also captured when an error response is received.
 
 #### Always present on search responses
 
 | Attribute | Type | Example | Description |
 |---|---|---|---|
 | `server.address` | string | `opensearch.example.com` | Configured database endpoint |
-| `server.port` | number | `9200` | Configured endpoint port, omitted for the protocol default |
+| `server.port` | number | `9200` | Shared configured endpoint port. Omitted for the protocol default or when configured ports differ |
 | `network.peer.address` | string | `opensearch-node-2.example.com` | Node that handled the request |
 | `network.peer.port` | number | `9200` | Port of the node that handled the request |
 | `url.full` | string | `https://opensearch.example.com:9200/my-index/_search` | Full request URL without credentials; sensitive query values are replaced with `REDACTED` |
@@ -126,6 +130,8 @@ Set on the span after a successful response.
 | `opensearch.shards.failed` | number | `0` | Number of shards that failed |
 | `opensearch.hits.total` | number | `42` | Total number of matching documents |
 
+With multiple configured endpoints, `server.address` is a comma-separated list of unique hosts in configured order.
+
 #### Conditionally present
 
 These attributes only appear when specific conditions are met, either because OpenSearch omits them by default or because they require the query to opt in.
@@ -136,12 +142,13 @@ These attributes only appear when specific conditions are met, either because Op
 | `opensearch.terminated_early` | boolean | Present when the query includes `terminate_after: N` in the request body | Use `terminate_after` when you want to cap result collection for performance reasons (e.g. existence checks). The attribute tells you whether the cap was actually hit |
 | `opensearch.phase_took.*` | number | Present when the request uses `search_type: 'dfs_query_then_fetch'` | Use DFS search type when accurate relevance scoring across shards matters (e.g. small indices or cross-shard ranking). The phase breakdown lets you identify which phase dominates latency |
 
-To enable `phase_took`, set `search_type` on the request:
+To enable `phase_took`, set `search_type` to `dfs_query_then_fetch` and `phase_took` to `true`:
 
 ```ts
 client.search({
   index: 'my_index',
   search_type: 'dfs_query_then_fetch',
+  phase_took: true,
   body: { query: { ... } },
 })
 ```
@@ -181,13 +188,15 @@ The instrumentation emits the stable OpenTelemetry database client metric:
 |---|---|---|---|
 | `db.client.operation.duration` | Histogram | `s` | Duration of database client operations, measured from the caller's perspective |
 
+The current semantic-convention schema URL is `https://opentelemetry.io/schemas/1.45.0`. Histogram buckets are `[0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]` seconds.
+
 The metric includes the same `db.system.name`, `db.operation.name`, and `db.collection.name` attributes as the span. On failure it also includes `error.type`; on success it includes `server.address`, `server.port`, and `db.response.status_code` when available.
 
 ## Stability
 
 From 1.0, `OpenSearchInstrumentation`, `OpenSearchInstrumentationConfig`, and the documented span and metric names and attributes form the stable public contract. This includes the OpenSearch-specific `opensearch.*` attributes.
 
-Each telemetry scope identifies its OpenTelemetry semantic-convention schema URL. Changes to documented names, units, configuration semantics, or schema versions require a major release. Bug fixes and additive optional attributes do not change existing behavior.
+Each telemetry scope identifies its OpenTelemetry semantic-convention schema URL. Changes to documented names, units, configuration semantics, or schema versions require a major release. Bug fixes preserve existing behavior wherever possible, and additive optional attributes do not break existing queries or dashboards.
 
 ## Migrating to 1.0
 

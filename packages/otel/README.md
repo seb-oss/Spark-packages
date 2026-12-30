@@ -73,8 +73,10 @@ If you call `instrumentations.opensearch()`, install both in your application:
 
 | Package | Supported versions |
 |---|---|
-| `@sebspark/opentelemetry-instrumentation-opensearch` | `^0.4.2` |
-| `@opensearch-project/opensearch` | `>=2` |
+| `@sebspark/opentelemetry-instrumentation-opensearch` | `^1.0.0` |
+| `@opensearch-project/opensearch` | `>=2 <4` |
+
+The 1.0 instrumentation requires Node.js 24 or later and ESM.
 
 ```sh
 yarn add @sebspark/opentelemetry-instrumentation-opensearch @opensearch-project/opensearch
