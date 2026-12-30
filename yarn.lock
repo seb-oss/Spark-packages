@@ -3092,7 +3092,7 @@ __metadata:
     "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/pg-live": "npm:0.1.1"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/postgresql": "npm:12.2.3"
+    "@testcontainers/postgresql": "npm:12.2.4"
     "@types/pg": "npm:8.23.1"
     drizzle-orm: "npm:0.45.4"
     pg: "npm:8.23.1"
@@ -3453,7 +3453,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@sebspark/expect-eventually": "npm:0.1.18"
     "@sebspark/tsconfig": "npm:3.0.33"
-    "@testcontainers/postgresql": "npm:12.2.3"
+    "@testcontainers/postgresql": "npm:12.2.4"
     "@types/pg": "npm:8.23.1"
     pg: "npm:8.23.1"
     typescript: "npm:7.1.2"
@@ -3673,12 +3673,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testcontainers/postgresql@npm:12.2.3":
-  version: 12.2.3
-  resolution: "@testcontainers/postgresql@npm:12.2.3"
+"@testcontainers/postgresql@npm:12.2.4":
+  version: 12.2.4
+  resolution: "@testcontainers/postgresql@npm:12.2.4"
   dependencies:
-    testcontainers: "npm:^12.2.3"
-  checksum: 10c0/ddb5b5d64c6715ddbd07a5ca0fe3d05279c4224a7fbd5c8084d92f4b90945ce0709e42160a3ad529ddcbe23e69e5911b60b6f26922776398c5bc5b2df1f57c73
+    testcontainers: "npm:^12.2.4"
+  checksum: 10c0/098365f8f91fc33fa3a0c12f916f7df0f865ac9ec73806c36c6384fc32d00f2464b4f3420a8396ee2f4c225a229c07659cadf92a148250cdb778b135d3f62a31
   languageName: node
   linkType: hard
 
