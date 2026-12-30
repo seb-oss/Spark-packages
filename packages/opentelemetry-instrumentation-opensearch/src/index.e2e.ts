@@ -12,10 +12,12 @@ import {
   ATTR_DB_COLLECTION_NAME,
   ATTR_DB_OPERATION_NAME,
   ATTR_DB_QUERY_TEXT,
+  ATTR_DB_RESPONSE_STATUS_CODE,
   ATTR_DB_SYSTEM_NAME,
-  ATTR_HTTP_RESPONSE_STATUS_CODE,
+  ATTR_HTTP_REQUEST_METHOD,
   ATTR_SERVER_ADDRESS,
   ATTR_SERVER_PORT,
+  ATTR_URL_FULL,
 } from '@opentelemetry/semantic-conventions'
 import {
   OpenSearchContainer,
@@ -127,16 +129,18 @@ describe('OpenSearchInstrumentation e2e', () => {
       .getFinishedSpans()
       .find((s) => s.name === `search ${index}`)
     expect(span!.attributes).toMatchObject({
-      [ATTR_HTTP_RESPONSE_STATUS_CODE]: 200,
-      'db.opensearch.timed_out': false,
-      'db.opensearch.shards.failed': 0,
+      [ATTR_DB_RESPONSE_STATUS_CODE]: '200',
+      [ATTR_HTTP_REQUEST_METHOD]: 'POST',
+      'opensearch.timed_out': false,
+      'opensearch.shards.failed': 0,
     })
-    expect(span!.attributes['db.opensearch.took']).toBeGreaterThanOrEqual(0)
-    expect(span!.attributes['db.opensearch.shards.total']).toBeGreaterThan(0)
-    expect(span!.attributes['db.opensearch.shards.successful']).toBeGreaterThan(
-      0
+    expect(span!.attributes[ATTR_URL_FULL]).toMatch(
+      /\/test_index\/_search(\?.*)?$/
     )
-    expect(span!.attributes['db.opensearch.hits.total']).toBeGreaterThan(0)
+    expect(span!.attributes['opensearch.took']).toBeGreaterThanOrEqual(0)
+    expect(span!.attributes['opensearch.shards.total']).toBeGreaterThan(0)
+    expect(span!.attributes['opensearch.shards.successful']).toBeGreaterThan(0)
+    expect(span!.attributes['opensearch.hits.total']).toBeGreaterThan(0)
   })
 
   it('sets server.address and server.port on the span', async () => {

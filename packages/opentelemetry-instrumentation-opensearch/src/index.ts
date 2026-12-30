@@ -32,6 +32,7 @@ export class OpenSearchInstrumentation extends InstrumentationBase {
     this._original = Transport.prototype.request
     Transport.prototype.request = createPatchedRequest(
       () => this.tracer,
+      () => this.meter,
       this.osConfig,
       this._original,
       OPENSEARCH_CLIENT_VERSION

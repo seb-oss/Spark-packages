@@ -19,12 +19,7 @@ export type Property = {
 }
 
 export type TypeDefinition =
-  | PrimitiveType
-  | ObjectType
-  | ArrayType
-  | CustomType
-  | EnumType
-  | RecordType
+  PrimitiveType | ObjectType | ArrayType | CustomType | EnumType | RecordType
 
 type BaseType = {
   name?: string

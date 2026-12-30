@@ -64,7 +64,7 @@ Set `moduleVersionAttributeName` to record which version of `@opensearch-project
 
 ```ts
 new OpenSearchInstrumentation({
-  moduleVersionAttributeName: 'db.opensearch.client.version',
+  moduleVersionAttributeName: 'opensearch.client.version',
 })
 ```
 
@@ -88,7 +88,9 @@ Set at span creation, before the request is sent.
 |---|---|---|---|
 | `db.system.name` | string | `opensearch` | Always set |
 | `db.operation.name` | string | `search` | Parsed from path (`_search` → `search`). Omitted when path has no operation segment |
-| `db.opensearch.index` | string | `asset_v0.1.3` | Omitted for cluster-level operations like `_bulk` |
+| `db.collection.name` | string | `asset_v0.1.3` | Omitted for cluster-level operations like `_bulk` |
+| `db.operation.parameter.index` | string | `asset_v0.1.3` | Dynamic URL path parameter, when an index is present |
+| `http.request.method` | string | `POST` | HTTP method of the request |
 | `db.query.text` | string | `{"query":{"match_all":{}}}` | The serialized request body. Omitted for bodyless requests or when `dbStatementSerializer: false` |
 
 ### Response attributes
@@ -101,13 +103,14 @@ Set on the span after a successful response.
 |---|---|---|---|
 | `server.address` | string | `opensearch.example.com` | Hostname of the node that handled the request |
 | `server.port` | number | `9200` | Omitted when using the default port for the protocol |
-| `http.response.status_code` | number | `200` | HTTP status code of the response |
-| `db.opensearch.took` | number | `5` | Time in milliseconds OpenSearch spent executing the request |
-| `db.opensearch.timed_out` | boolean | `false` | Whether the request hit the `timeout` threshold |
-| `db.opensearch.shards.total` | number | `5` | Total number of shards the request was executed against |
-| `db.opensearch.shards.successful` | number | `5` | Number of shards that responded successfully |
-| `db.opensearch.shards.failed` | number | `0` | Number of shards that failed |
-| `db.opensearch.hits.total` | number | `42` | Total number of matching documents |
+| `url.full` | string | `https://opensearch.example.com:9200/my-index/_search` | Full request URL, without credentials |
+| `db.response.status_code` | string | `200` | HTTP status code of the response |
+| `opensearch.took` | number | `5` | Time in milliseconds OpenSearch spent executing the request |
+| `opensearch.timed_out` | boolean | `false` | Whether the request hit the `timeout` threshold |
+| `opensearch.shards.total` | number | `5` | Total number of shards the request was executed against |
+| `opensearch.shards.successful` | number | `5` | Number of shards that responded successfully |
+| `opensearch.shards.failed` | number | `0` | Number of shards that failed |
+| `opensearch.hits.total` | number | `42` | Total number of matching documents |
 
 #### Conditionally present
 
@@ -115,9 +118,9 @@ These attributes only appear when specific conditions are met, either because Op
 
 | Attribute | Type | Condition | When to use |
 |---|---|---|---|
-| `db.opensearch.shards.skipped` | number | Present when OpenSearch skips shards, e.g. when using `_routing` or shard-level filtering | Useful for verifying that routing is working as intended — a high skipped count means fewer shards are doing work |
-| `db.opensearch.terminated_early` | boolean | Present when the query includes `terminate_after: N` in the request body | Use `terminate_after` when you want to cap result collection for performance reasons (e.g. existence checks). The attribute tells you whether the cap was actually hit |
-| `db.opensearch.phase_took.*` | number | Present when the request uses `search_type: 'dfs_query_then_fetch'` | Use DFS search type when accurate relevance scoring across shards matters (e.g. small indices or cross-shard ranking). The phase breakdown lets you identify which phase dominates latency |
+| `opensearch.shards.skipped` | number | Present when OpenSearch skips shards, e.g. when using `_routing` or shard-level filtering | Useful for verifying that routing is working as intended — a high skipped count means fewer shards are doing work |
+| `opensearch.terminated_early` | boolean | Present when the query includes `terminate_after: N` in the request body | Use `terminate_after` when you want to cap result collection for performance reasons (e.g. existence checks). The attribute tells you whether the cap was actually hit |
+| `opensearch.phase_took.*` | number | Present when the request uses `search_type: 'dfs_query_then_fetch'` | Use DFS search type when accurate relevance scoring across shards matters (e.g. small indices or cross-shard ranking). The phase breakdown lets you identify which phase dominates latency |
 
 To enable `phase_took`, set `search_type` on the request:
 
@@ -141,13 +144,27 @@ client.search({
 })
 ```
 
-#### `db.opensearch.phase_took.*` fields
+#### `opensearch.phase_took.*` fields
 
 | Attribute | Description |
 |---|---|
-| `db.opensearch.phase_took.can_match` | Time spent determining which shards can match the query |
-| `db.opensearch.phase_took.dfs_pre_query` | Time spent collecting term statistics across shards before the query phase |
-| `db.opensearch.phase_took.dfs_query` | Time spent executing the query using globally collected term statistics |
-| `db.opensearch.phase_took.expand` | Time spent expanding results (e.g. for collapse/inner hits) |
-| `db.opensearch.phase_took.fetch` | Time spent fetching document source and fields |
-| `db.opensearch.phase_took.query` | Time spent in the standard query phase |
+| `opensearch.phase_took.can_match` | Time spent determining which shards can match the query |
+| `opensearch.phase_took.dfs_pre_query` | Time spent collecting term statistics across shards before the query phase |
+| `opensearch.phase_took.dfs_query` | Time spent executing the query using globally collected term statistics |
+| `opensearch.phase_took.expand` | Time spent expanding results (e.g. for collapse/inner hits) |
+| `opensearch.phase_took.fetch` | Time spent fetching document source and fields |
+| `opensearch.phase_took.query` | Time spent in the standard query phase |
+
+### Error attributes
+
+On failure the span is given `Error` status, the exception is recorded, and the `error.type` attribute is set. If the failure is an OpenSearch `ResponseError`, `error.type` is the HTTP status code (as a string); otherwise it is the exception name.
+
+### Metrics
+
+The instrumentation emits the stable OpenTelemetry database client metric:
+
+| Metric | Type | Unit | Description |
+|---|---|---|---|
+| `db.client.operation.duration` | Histogram | `s` | Duration of database client operations, measured from the caller's perspective |
+
+The metric includes the same `db.system.name`, `db.operation.name`, and `db.collection.name` attributes as the span. On failure it also includes `error.type`; on success it includes `server.address`, `server.port`, and `db.response.status_code` when available.

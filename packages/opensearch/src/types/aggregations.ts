@@ -71,11 +71,7 @@ export type IndexAwareAggregations<T extends IndexDefinition> = {
 }
 
 type BucketAggregationName =
-  | 'terms'
-  | 'date_histogram'
-  | 'date_range'
-  | 'range'
-  | 'filter'
+  'terms' | 'date_histogram' | 'date_range' | 'range' | 'filter'
 
 type OverriddenName = keyof IndexAwareAggregations<IndexDefinition>
 

@@ -60,6 +60,17 @@ Routine maintenance for a Yarn 4 monorepo built with Turborepo, Biome, changeset
 
 Each step below filters `npm outdated --json`'s `current`/`latest` pair by comparing their `major.minor.patch` components directly: same major and minor → patch; same major, higher minor → minor; higher major → major. Apply any of them with `yarn up <package>` (see step 1); it silently enforces the age gate regardless of bump size.
 
+### 0. Docker images and Testcontainers
+
+The repo pins every Docker image by tag **and** digest, including CI scanner images and images passed to Testcontainers. Treat them like dependency updates with the same 3-day grace period:
+
+1. Find all pinned images: CI workflows (`image:`), `package.json` scripts (`docker run ...`), and any image string passed to `GenericContainer` in e2e tests.
+2. For each image, find the latest tag whose release/publish date is at least 3 days old. Use the official registry or release notes; do not guess.
+3. Pull the image, note its digest, and update the tag and digest in the repo.
+4. Update `@testcontainers/*` npm packages to their latest versions when the bundled images change.
+5. Run `yarn test:e2e --force` to verify the new images still work.
+6. Verify, add changesets if any shipped package changes, then commit and push.
+
 ### 1. Patch updates
 
 1. List the outdated dependencies with `npm outdated --json` (run from the repo root; it covers every workspace and names the workspace(s) that depend on each package). This lists what's outdated; it says nothing about the age gate.
@@ -112,6 +123,7 @@ Resolutions (or overrides) force a version that the dependency tree does not ask
    gh api 'repos/{owner}/{repo}/dependabot/alerts?state=open' --paginate -q '.[] | [.number, .security_advisory.severity, .dependency.package.name, .security_vulnerability.first_patched_version.identifier] | @tsv'
    ```
 2. Check the repository's other security tooling as well, e.g. `yarn npm audit --all --recursive`, any security scan in `yarn smoketest`, and code scanning.
+   - If a pinned security scanner image (e.g. Semgrep) reports that a newer version is available, update the pinned tag and digest to the latest release, verify the scan still passes, and commit the change.
 3. Fix each alert:
    - **Direct dependency:** upgrade it.
    - **Transitive dependency:** upgrade the parent, or refresh the lockfile (`yarn up -R <package>`) if the parent's range already allows a fixed version. If neither works, add a narrowly scoped resolution (see step 5) and note the advisory ID in the commit message.
@@ -132,9 +144,24 @@ Resolutions (or overrides) force a version that the dependency tree does not ask
    Propose them; don't apply them unasked.
 3. Commit and push the documentation changes.
 
+### 8. Issue triage
+
+1. List all open issues in the repository:
+   ```shell
+   gh issue list --repo <owner>/<repo> --state open --limit 100
+   ```
+2. Read each issue. Classify it as:
+   - a fixable bug (no design decision needed);
+   - a design decision (changes public API, behavior, naming, or architecture); or
+   - out of scope for maintenance.
+3. Propose fixes for bugs. For design decisions, ask the user before implementing.
+4. Record anything that cannot be addressed in this session under [Open TODOs](#open-todos).
+5. Commit and push any fixes with the same verify-first discipline as the other steps.
+
 ## Checklist
 
 - [ ] 0. Node from `.nvmrc` on `PATH` in every command, `node -v` checked
+- [ ] 0. Docker/Testcontainer images updated to the latest tag past the 3-day grace period, `yarn test:e2e --force` green, pushed
 - [ ] 1. Patch updates — green, pushed
 - [ ] 2. Minor updates — green, pushed
 - [ ] 3. Safe major updates — green, pushed
@@ -142,6 +169,7 @@ Resolutions (or overrides) force a version that the dependency tree does not ask
 - [ ] 5. Resolutions — removed or updated, real usage exercised, green, pushed
 - [ ] 6. Security alerts — fixed or recorded as TODO, green, pushed
 - [ ] 7. READMEs updated, improvement proposals written, pushed
+- [ ] 8. Open issues triaged — bugs fixed or design decisions escalated, pushed
 - [ ] Every failure seen during the session root-caused and fixed, or escalated to the user. Nothing rerun to green, no hook bypassed.
 
 ## Open TODOs

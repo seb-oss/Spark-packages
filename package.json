@@ -16,7 +16,7 @@
     "lint:ci": "node ./tools/check-no-dist-imports.mjs && biome ci --error-on-warnings",
     "release": "turbo build && npx changeset publish",
     "security-scan": "turbo run security-scan:raw --filter=//",
-    "security-scan:raw": "docker run --rm -v \"$PWD:/src\" semgrep/semgrep:1.182.1@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6 semgrep scan --error --config p/security-audit --config p/javascript --config p/typescript",
+    "security-scan:raw": "docker run --rm -v \"$PWD:/src\" semgrep/semgrep:1.190.0@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402 semgrep scan --error --config p/security-audit --config p/javascript --config p/typescript",
     "smoketest": "husky && yarn syncpack && yarn knip && yarn format && yarn lint:ci && yarn build && yarn typecheck && node tools/check-licenses.mjs && node tools/check-first-publish.mjs && yarn test && yarn test:tools && yarn security-scan",
     "start": "turbo watch lint test typecheck",
     "syncpack": "syncpack lint",
@@ -36,15 +36,15 @@
     "@changesets/cli": "3.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.12",
     "@sebspark/tsconfig": "3.0.33",
-    "@turbo/gen": "2.11.13",
+    "@turbo/gen": "2.11.17",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
     "knip": "6.58.0",
     "syncpack": "15.6.0",
-    "turbo": "2.11.13",
+    "turbo": "2.11.17",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"
@@ -61,11 +61,11 @@
     }
   },
   "resolutions": {
-    "@babel/core": "7.29.7",
-    "engine.io-client/ws": "8.23.0",
-    "glob": "14.0.6",
-    "minimatch": "11.0.10",
-    "tar": "8.0.2",
+    "@babel/core": "7.29.21",
+    "engine.io-client/ws": "8.23.4",
+    "glob": "14.0.9",
+    "minimatch": "11.0.28",
+    "tar": "8.2.2",
     "uuid@^9.0.0": "14.0.3",
     "uuid@^9.0.1": "14.0.3"
   },
@@ -75,5 +75,5 @@
     "!packages/pubsub",
     "!packages/typed-router"
   ],
-  "packageManager": "yarn@4.18.0"
+  "packageManager": "yarn@4.19.0"
 }

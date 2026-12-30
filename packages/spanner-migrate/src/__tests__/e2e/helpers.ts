@@ -20,7 +20,7 @@ export const stopSpanner = async (container: StartedTestContainer) => {
 
 const startContainer = async () => {
   const spannerContainer = await new GenericContainer(
-    'gcr.io/cloud-spanner-emulator/emulator:1.5.59@sha256:5f71fecd6330211789b75065ade9587d67b3a6b4678e7e5408e42c22f778c63e'
+    'gcr.io/cloud-spanner-emulator/emulator:1.5.63@sha256:914500962181ddda88e9a9e4ab58dc2115abbe82920c82989a7e1def05f998a2'
   )
     .withLabels({ package: '@sebspark/spanner-migrate' })
     .withExposedPorts(9010, 9020)

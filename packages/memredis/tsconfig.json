@@ -1,7 +1,9 @@
 {
   "extends": "@sebspark/tsconfig/tsconfig.lib.json",
   "compilerOptions": {
-    "customConditions": ["@sebspark/source"]
+    "composite": true,
+    "customConditions": ["@sebspark/source"],
+    "outDir": "dist"
   },
   "include": ["."]
 }

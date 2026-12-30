@@ -48,14 +48,18 @@ const addPackage = (dir, packageJson) => {
   )
 }
 
-const checkFirstPublish = () =>
-  promisify(execFile)(process.execPath, [script], {
+const checkFirstPublish = () => {
+  const env = { ...process.env, NPM_REGISTRY: `http://127.0.0.1:${registry.address().port}` }
+  delete env.NO_COLOR
+  delete env.FORCE_COLOR
+  return promisify(execFile)(process.execPath, [script], {
     cwd: root,
-    env: { ...process.env, NPM_REGISTRY: `http://127.0.0.1:${registry.address().port}` },
+    env,
   }).then(
     ({ stdout, stderr }) => ({ code: 0, stdout, stderr }),
     ({ code, stdout, stderr }) => ({ code, stdout, stderr })
   )
+}
 
 test('passes when every public package is on npm', async () => {
   addPackage('retry', { name: '@sebspark/retry' })

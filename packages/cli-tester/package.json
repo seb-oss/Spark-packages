@@ -26,7 +26,7 @@
     "@inquirer/figures": "3.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.12",
     "@inquirer/prompts": "10.0.3",
     "@sebspark/tsconfig": "3.0.33",
     "typescript": "7.1.2",

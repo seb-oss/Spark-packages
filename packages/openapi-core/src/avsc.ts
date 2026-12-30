@@ -1,10 +1,5 @@
 export type AvroSchema =
-  | AvroRecord
-  | AvroEnum
-  | AvroArray
-  | AvroMap
-  | AvroPrimitive
-  | AvroUnion
+  AvroRecord | AvroEnum | AvroArray | AvroMap | AvroPrimitive | AvroUnion
 
 export type AvroRecord = {
   type: 'record'
@@ -45,11 +40,4 @@ export type AvroMap = {
 export type AvroUnion = AvroSchema[]
 
 export type AvroPrimitive =
-  | 'null'
-  | 'boolean'
-  | 'int'
-  | 'long'
-  | 'float'
-  | 'double'
-  | 'bytes'
-  | 'string'
+  'null' | 'boolean' | 'int' | 'long' | 'float' | 'double' | 'bytes' | 'string'

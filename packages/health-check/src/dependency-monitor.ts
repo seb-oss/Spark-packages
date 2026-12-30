@@ -106,9 +106,7 @@ export type AsyncConfig = BaseConfig & {
  * - {@link AsyncConfig} → asynchronous checks that report back via callback
  */
 export type DependencyMonitorConfig =
-  | SyncInlineConfig
-  | SyncPolledConfig
-  | AsyncConfig
+  SyncInlineConfig | SyncPolledConfig | AsyncConfig
 
 /**
  * Tracks the health of a single dependency in one of three modes:

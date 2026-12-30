@@ -42,9 +42,7 @@ export type StreamResponder<A, R> = (
  * @template R Response type
  */
 export type ReplyInput<A, R> =
-  | R
-  | ((args: A) => R | Promise<R>)
-  | StreamResponder<A, R>
+  R | ((args: A) => R | Promise<R>) | StreamResponder<A, R>
 
 /**
  * A registered responder as stored in the emulator's internal set.

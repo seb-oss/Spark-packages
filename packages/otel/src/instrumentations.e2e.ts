@@ -6,8 +6,8 @@ import {
   ATTR_DB_COLLECTION_NAME,
   ATTR_DB_OPERATION_NAME,
   ATTR_DB_QUERY_TEXT,
+  ATTR_DB_RESPONSE_STATUS_CODE,
   ATTR_DB_SYSTEM_NAME,
-  ATTR_HTTP_RESPONSE_STATUS_CODE,
 } from '@opentelemetry/semantic-conventions'
 import {
   OpenSearchContainer,
@@ -359,7 +359,7 @@ describe('instrumentations', () => {
         [ATTR_DB_SYSTEM_NAME]: 'opensearch',
         [ATTR_DB_OPERATION_NAME]: 'indices.delete',
         [ATTR_DB_COLLECTION_NAME]: '*,-.*',
-        [ATTR_HTTP_RESPONSE_STATUS_CODE]: 200,
+        [ATTR_DB_RESPONSE_STATUS_CODE]: '200',
       })
 
       expect(opensearchSpans[1].name).toEqual('indices.create test-index')
@@ -369,7 +369,7 @@ describe('instrumentations', () => {
         [ATTR_DB_COLLECTION_NAME]: 'test-index',
         [ATTR_DB_QUERY_TEXT]:
           '{"mappings":{"properties":{"name":{"type":"keyword"}}}}',
-        [ATTR_HTTP_RESPONSE_STATUS_CODE]: 200,
+        [ATTR_DB_RESPONSE_STATUS_CODE]: '200',
       })
 
       expect(opensearchSpans[2].name).toEqual('index test-index')
@@ -378,7 +378,7 @@ describe('instrumentations', () => {
         [ATTR_DB_OPERATION_NAME]: 'index',
         [ATTR_DB_COLLECTION_NAME]: 'test-index',
         [ATTR_DB_QUERY_TEXT]: '{"name":"Name"}',
-        [ATTR_HTTP_RESPONSE_STATUS_CODE]: 201,
+        [ATTR_DB_RESPONSE_STATUS_CODE]: '201',
       })
 
       expect(opensearchSpans[3].name).toEqual('search test-index')
@@ -387,7 +387,7 @@ describe('instrumentations', () => {
         [ATTR_DB_OPERATION_NAME]: 'search',
         [ATTR_DB_COLLECTION_NAME]: 'test-index',
         [ATTR_DB_QUERY_TEXT]: '{"query":{"match_all":{}}}',
-        [ATTR_HTTP_RESPONSE_STATUS_CODE]: 200,
+        [ATTR_DB_RESPONSE_STATUS_CODE]: '200',
       })
 
       expect(opensearchSpans[4].name).toEqual('indices.delete test-index')
@@ -395,7 +395,7 @@ describe('instrumentations', () => {
         [ATTR_DB_SYSTEM_NAME]: 'opensearch',
         [ATTR_DB_OPERATION_NAME]: 'indices.delete',
         [ATTR_DB_COLLECTION_NAME]: 'test-index',
-        [ATTR_HTTP_RESPONSE_STATUS_CODE]: 200,
+        [ATTR_DB_RESPONSE_STATUS_CODE]: '200',
       })
     })
   })

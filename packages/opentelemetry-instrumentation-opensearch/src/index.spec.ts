@@ -1,4 +1,3 @@
-import { setTimeout } from 'node:timers/promises'
 import Transport, {
   type ApiError,
 } from '@opensearch-project/opensearch/lib/Transport.js'
@@ -12,6 +11,13 @@ import {
 import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks'
 import { isTracingSuppressed } from '@opentelemetry/core'
 import {
+  AggregationTemporality,
+  DataPointType,
+  MeterProvider,
+  MetricReader,
+  type MetricReaderOptions,
+} from '@opentelemetry/sdk-metrics'
+import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
   TracerProvider,
@@ -20,9 +26,14 @@ import {
   ATTR_DB_COLLECTION_NAME,
   ATTR_DB_OPERATION_NAME,
   ATTR_DB_QUERY_TEXT,
+  ATTR_DB_RESPONSE_STATUS_CODE,
   ATTR_DB_SYSTEM_NAME,
+  ATTR_ERROR_TYPE,
+  ATTR_HTTP_REQUEST_METHOD,
   ATTR_SERVER_ADDRESS,
   ATTR_SERVER_PORT,
+  ATTR_URL_FULL,
+  METRIC_DB_CLIENT_OPERATION_DURATION,
 } from '@opentelemetry/semantic-conventions'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { OpenSearchInstrumentationConfig } from './index'
@@ -32,12 +43,22 @@ import { OpenSearchInstrumentation } from './index'
 
 context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
 
+class TestMetricReader extends MetricReader {
+  constructor(options: MetricReaderOptions = {}) {
+    super(options)
+  }
+
+  protected override async onForceFlush(): Promise<void> {}
+  protected override async onShutdown(): Promise<void> {}
+}
+
 const mockResponse = {
   body: { hits: { hits: [] } },
   statusCode: 200,
   headers: {},
   warnings: null,
   meta: {
+    request: { params: { path: '/my_index/_search' } },
     connection: { url: new URL('http://localhost:9200') },
   } as any,
 }
@@ -48,6 +69,11 @@ function setup(config?: OpenSearchInstrumentationConfig) {
     spanProcessors: [new SimpleSpanProcessor({ exporter })],
   })
 
+  const reader = new TestMetricReader({
+    aggregationTemporalitySelector: () => AggregationTemporality.CUMULATIVE,
+  })
+  const meterProvider = new MeterProvider({ readers: [reader] })
+
   // Install mock as the "original" BEFORE instrumentation wraps it,
   // so the wrapper calls our mock as the real implementation.
   const original = vi.fn().mockResolvedValue(mockResponse)
@@ -55,6 +81,7 @@ function setup(config?: OpenSearchInstrumentationConfig) {
 
   const instrumentation = new OpenSearchInstrumentation(config)
   instrumentation.setTracerProvider(provider)
+  instrumentation.setMeterProvider(meterProvider)
   instrumentation.enable()
 
   const transport = new (Transport as any)({})
@@ -62,10 +89,12 @@ function setup(config?: OpenSearchInstrumentationConfig) {
   return {
     transport,
     exporter,
+    reader,
     original,
     async teardown() {
       instrumentation.disable()
       await provider.shutdown()
+      await meterProvider.shutdown()
     },
   }
 }
@@ -141,6 +170,26 @@ describe('OpenSearchInstrumentation', () => {
       expect(
         exporter.getFinishedSpans()[0].attributes[ATTR_DB_COLLECTION_NAME]
       ).toBe('my_index')
+      await teardown()
+    })
+
+    it('sets db.operation.parameter.index from the path', async () => {
+      const { transport, exporter, teardown } = setup()
+      await transport.request({ method: 'POST', path: '/my_index/_search' })
+      expect(
+        exporter.getFinishedSpans()[0].attributes[
+          'db.operation.parameter.index'
+        ]
+      ).toBe('my_index')
+      await teardown()
+    })
+
+    it('sets http.request.method from the request', async () => {
+      const { transport, exporter, teardown } = setup()
+      await transport.request({ method: 'POST', path: '/my_index/_search' })
+      expect(
+        exporter.getFinishedSpans()[0].attributes[ATTR_HTTP_REQUEST_METHOD]
+      ).toBe('POST')
       await teardown()
     })
 
@@ -254,6 +303,7 @@ describe('OpenSearchInstrumentation', () => {
 
       const span = exporter.getFinishedSpans()[0]
       expect(span.status.code).toBe(SpanStatusCode.ERROR)
+      expect(span.attributes[ATTR_ERROR_TYPE]).toBe('Error')
       expect(span.events[0].name).toBe('exception')
       await teardown()
     })
@@ -383,15 +433,13 @@ describe('OpenSearchInstrumentation', () => {
   describe('configuration: moduleVersionAttributeName', () => {
     it('sets the named attribute with the opensearch client version', async () => {
       const { transport, exporter, teardown } = setup({
-        moduleVersionAttributeName: 'db.opensearch.client.version',
+        moduleVersionAttributeName: 'opensearch.client.version',
       })
 
       await transport.request({ method: 'POST', path: '/my_index/_search' })
 
       const value =
-        exporter.getFinishedSpans()[0].attributes[
-          'db.opensearch.client.version'
-        ]
+        exporter.getFinishedSpans()[0].attributes['opensearch.client.version']
       expect(typeof value).toBe('string')
       expect(value).toMatch(/^\d+\.\d+\.\d+/)
       await teardown()
@@ -408,6 +456,24 @@ describe('OpenSearchInstrumentation', () => {
       await teardown()
     })
 
+    it('sets db.response.status_code as a string', async () => {
+      const { transport, exporter, teardown } = setup()
+      await transport.request({ method: 'POST', path: '/my_index/_search' })
+      expect(
+        exporter.getFinishedSpans()[0].attributes[ATTR_DB_RESPONSE_STATUS_CODE]
+      ).toBe('200')
+      await teardown()
+    })
+
+    it('sets url.full from the connection origin and request path', async () => {
+      const { transport, exporter, teardown } = setup()
+      await transport.request({ method: 'POST', path: '/my_index/_search' })
+      expect(exporter.getFinishedSpans()[0].attributes[ATTR_URL_FULL]).toBe(
+        'http://localhost:9200/my_index/_search'
+      )
+      await teardown()
+    })
+
     it('sets server.port from the connection url', async () => {
       const { transport, exporter, teardown } = setup()
       await transport.request({ method: 'POST', path: '/my_index/_search' })
@@ -421,7 +487,10 @@ describe('OpenSearchInstrumentation', () => {
       const { transport, exporter, original, teardown } = setup()
       original.mockResolvedValue({
         ...mockResponse,
-        meta: { connection: { url: new URL('http://localhost') } } as any,
+        meta: {
+          request: { params: { path: '/my_index/_search' } },
+          connection: { url: new URL('http://localhost') },
+        } as any,
       })
       await transport.request({ method: 'POST', path: '/my_index/_search' })
       expect(
@@ -485,36 +554,45 @@ describe('OpenSearchInstrumentation', () => {
     })
   })
 
-  describe('duration', () => {
-    it('sets db.opensearch.duration_ms on a successful request', async () => {
-      const { transport, exporter, original, teardown } = setup()
-      original.mockImplementation(() => setTimeout(20, mockResponse))
-
+  describe('metrics', () => {
+    it('records db.client.operation.duration on success', async () => {
+      const { transport, reader, teardown } = setup()
       await transport.request({ method: 'POST', path: '/my_index/_search' })
 
-      const duration =
-        exporter.getFinishedSpans()[0].attributes['db.opensearch.duration_ms']
-      expect(typeof duration).toBe('number')
-      expect(duration as number).toBeGreaterThanOrEqual(2)
+      const { resourceMetrics } = await reader.collect()
+      const metrics = resourceMetrics.scopeMetrics[0].metrics
+      const duration = metrics.find(
+        (m) => m.descriptor.name === METRIC_DB_CLIENT_OPERATION_DURATION
+      )
+      expect(duration).toBeDefined()
+      expect(duration!.descriptor.unit).toBe('s')
+      expect(duration!.dataPointType).toBe(DataPointType.HISTOGRAM)
+      const dataPoint = (duration as any).dataPoints[0]
+      expect(dataPoint.value.count).toBe(1)
+      expect(dataPoint.value.sum).toBeGreaterThanOrEqual(0)
+      expect(dataPoint.attributes[ATTR_DB_SYSTEM_NAME]).toBe('opensearch')
+      expect(dataPoint.attributes[ATTR_DB_OPERATION_NAME]).toBe('search')
+      expect(dataPoint.attributes[ATTR_DB_COLLECTION_NAME]).toBe('my_index')
       await teardown()
     })
 
-    it('sets db.opensearch.duration_ms on a failed request', async () => {
-      const { transport, exporter, original, teardown } = setup()
-      original.mockImplementation(() =>
-        setTimeout(20).then(() => {
-          throw new Error('timeout')
-        })
-      )
+    it('records db.client.operation.duration with error.type on failure', async () => {
+      const { transport, original, reader, teardown } = setup()
+      original.mockRejectedValue(new Error('connection refused'))
 
       await expect(
         transport.request({ method: 'POST', path: '/my_index/_search' })
-      ).rejects.toThrow()
+      ).rejects.toThrow('connection refused')
 
-      const duration =
-        exporter.getFinishedSpans()[0].attributes['db.opensearch.duration_ms']
-      expect(typeof duration).toBe('number')
-      expect(duration as number).toBeGreaterThanOrEqual(2)
+      const { resourceMetrics } = await reader.collect()
+      const metrics = resourceMetrics.scopeMetrics[0].metrics
+      const duration = metrics.find(
+        (m) => m.descriptor.name === METRIC_DB_CLIENT_OPERATION_DURATION
+      )
+      expect(duration).toBeDefined()
+      const dataPoint = (duration as any).dataPoints[0]
+      expect(dataPoint.value.count).toBe(1)
+      expect(dataPoint.attributes[ATTR_ERROR_TYPE]).toBe('Error')
       await teardown()
     })
   })

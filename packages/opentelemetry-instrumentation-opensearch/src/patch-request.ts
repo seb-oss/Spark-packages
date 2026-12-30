@@ -8,7 +8,10 @@ import type {
   TransportRequestPromise,
 } from '@opensearch-project/opensearch/lib/Transport.js'
 import {
+  type Attributes,
   context,
+  type Histogram,
+  type Meter,
   SpanKind,
   SpanStatusCode,
   type Tracer,
@@ -19,17 +22,37 @@ import {
   ATTR_DB_COLLECTION_NAME,
   ATTR_DB_OPERATION_NAME,
   ATTR_DB_QUERY_TEXT,
+  ATTR_DB_RESPONSE_STATUS_CODE,
   ATTR_DB_SYSTEM_NAME,
+  ATTR_ERROR_TYPE,
+  ATTR_HTTP_REQUEST_METHOD,
+  ATTR_SERVER_ADDRESS,
+  ATTR_SERVER_PORT,
+  METRIC_DB_CLIENT_OPERATION_DURATION,
 } from '@opentelemetry/semantic-conventions'
 import { parsePath } from './parse-path'
-import {
-  ATTR_DB_OPENSEARCH_DURATION_MS,
-  extractResponseAttributes,
-} from './response-attributes'
+import { extractResponseAttributes } from './response-attributes'
 import { serializeBody } from './serialize-body'
 import type { OpenSearchInstrumentationConfig } from './types'
 
 export type OriginalRequest = Transport['request']
+
+const DB_OPERATION_PARAMETER_INDEX = 'db.operation.parameter.index'
+
+interface ErrorWithStatusCode {
+  statusCode: number
+}
+
+const hasStatusCode = (err: unknown): err is ErrorWithStatusCode => {
+  if (typeof err !== 'object' || err === null) return false
+  return typeof Reflect.get(err, 'statusCode') === 'number'
+}
+
+const getErrorType = (err: unknown): string => {
+  if (hasStatusCode(err)) return String(err.statusCode)
+  if (err instanceof Error) return err.name
+  return 'Error'
+}
 
 type OriginalRequestWithPromise = (
   this: Transport,
@@ -46,12 +69,15 @@ type OriginalRequestWithCallback = (
 
 export const createPatchedRequest = (
   getTracer: () => Tracer,
+  getMeter: () => Meter,
   config: OpenSearchInstrumentationConfig = {},
   original: OriginalRequest,
   clientVersion: string
 ) => {
   const originalWithPromise: OriginalRequestWithPromise = original
   const originalWithCallback: OriginalRequestWithCallback = original
+
+  let durationHistogram: Histogram | undefined
 
   function patchedRequest(
     params: TransportRequestParams,
@@ -71,40 +97,81 @@ export const createPatchedRequest = (
     const { index, operation } = parsePath(params.path, params.method)
     const queryText = serializeBody(params, config)
 
+    const spanAttributes: Attributes = {
+      [ATTR_DB_SYSTEM_NAME]: 'opensearch',
+      ...(params.method && { [ATTR_HTTP_REQUEST_METHOD]: params.method }),
+      ...(operation && { [ATTR_DB_OPERATION_NAME]: operation }),
+      ...(index && {
+        [ATTR_DB_COLLECTION_NAME]: index,
+        [DB_OPERATION_PARAMETER_INDEX]: index,
+      }),
+      ...(queryText && { [ATTR_DB_QUERY_TEXT]: queryText }),
+    }
+
+    const metricAttributes: Attributes = {
+      [ATTR_DB_SYSTEM_NAME]: 'opensearch',
+      ...(operation && { [ATTR_DB_OPERATION_NAME]: operation }),
+      ...(index && { [ATTR_DB_COLLECTION_NAME]: index }),
+    }
+
     const span = getTracer().startSpan(
       [operation, index].filter(Boolean).join(' ') || params.path,
       {
         kind: SpanKind.CLIENT,
-        attributes: {
-          [ATTR_DB_SYSTEM_NAME]: 'opensearch',
-          ...(operation && { [ATTR_DB_OPERATION_NAME]: operation }),
-          ...(index && { [ATTR_DB_COLLECTION_NAME]: index }),
-          ...(queryText && { [ATTR_DB_QUERY_TEXT]: queryText }),
-        },
+        attributes: spanAttributes,
       }
     )
     config.requestHook?.(span, params)
 
     const startTime = Date.now()
 
+    const recordDuration = (extraAttributes: Attributes = {}) => {
+      durationHistogram ??= getMeter().createHistogram(
+        METRIC_DB_CLIENT_OPERATION_DURATION,
+        {
+          unit: 's',
+          description: 'Duration of database client operations.',
+        }
+      )
+      durationHistogram.record((Date.now() - startTime) / 1000, {
+        ...metricAttributes,
+        ...extraAttributes,
+      })
+    }
+
     const onSuccess = (res: ApiResponse) => {
-      span.setAttribute(ATTR_DB_OPENSEARCH_DURATION_MS, Date.now() - startTime)
-      for (const [key, value] of Object.entries(
-        extractResponseAttributes(res)
-      )) {
+      const responseAttributes = extractResponseAttributes(res)
+      for (const [key, value] of Object.entries(responseAttributes)) {
         span.setAttribute(key, value)
       }
       if (config.moduleVersionAttributeName) {
         span.setAttribute(config.moduleVersionAttributeName, clientVersion)
       }
+
+      recordDuration({
+        ...(responseAttributes[ATTR_SERVER_ADDRESS] && {
+          [ATTR_SERVER_ADDRESS]: responseAttributes[ATTR_SERVER_ADDRESS],
+        }),
+        ...(responseAttributes[ATTR_SERVER_PORT] && {
+          [ATTR_SERVER_PORT]: responseAttributes[ATTR_SERVER_PORT],
+        }),
+        ...(responseAttributes[ATTR_DB_RESPONSE_STATUS_CODE] && {
+          [ATTR_DB_RESPONSE_STATUS_CODE]:
+            responseAttributes[ATTR_DB_RESPONSE_STATUS_CODE],
+        }),
+      })
+
       config.responseHook?.(span, res)
       span.end()
     }
 
     const onError = (err: unknown) => {
-      span.setAttribute(ATTR_DB_OPENSEARCH_DURATION_MS, Date.now() - startTime)
+      const errorType = getErrorType(err)
+      span.setAttribute(ATTR_ERROR_TYPE, errorType)
       if (err instanceof Error) span.recordException(err)
       span.setStatus({ code: SpanStatusCode.ERROR })
+
+      recordDuration({ [ATTR_ERROR_TYPE]: errorType })
       span.end()
     }
 

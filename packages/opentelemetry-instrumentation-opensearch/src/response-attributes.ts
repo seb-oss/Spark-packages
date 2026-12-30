@@ -1,11 +1,10 @@
 import type { ApiResponse } from '@opensearch-project/opensearch/lib/Transport.js'
 import {
-  ATTR_HTTP_RESPONSE_STATUS_CODE,
+  ATTR_DB_RESPONSE_STATUS_CODE,
   ATTR_SERVER_ADDRESS,
   ATTR_SERVER_PORT,
+  ATTR_URL_FULL,
 } from '@opentelemetry/semantic-conventions'
-
-export const ATTR_DB_OPENSEARCH_DURATION_MS = 'db.opensearch.duration_ms'
 
 type Attributes = Record<string, string | number | boolean>
 
@@ -33,21 +32,29 @@ export const extractResponseAttributes = (res: ApiResponse): Attributes => {
   attrs[ATTR_SERVER_ADDRESS] = hostname
   if (port) attrs[ATTR_SERVER_PORT] = Number(port)
   if (res.statusCode != null)
-    attrs[ATTR_HTTP_RESPONSE_STATUS_CODE] = res.statusCode
+    attrs[ATTR_DB_RESPONSE_STATUS_CODE] = String(res.statusCode)
+
+  const requestPath = res.meta.request.params.path
+  if (requestPath != null) {
+    attrs[ATTR_URL_FULL] = new URL(
+      requestPath,
+      res.meta.connection.url.origin
+    ).href
+  }
 
   const body: unknown = res.body
   if (!isRecord(body)) return attrs
 
-  setNumber(attrs, 'db.opensearch.took', body.took)
-  setBoolean(attrs, 'db.opensearch.timed_out', body.timed_out)
-  setBoolean(attrs, 'db.opensearch.terminated_early', body.terminated_early)
+  setNumber(attrs, 'opensearch.took', body.took)
+  setBoolean(attrs, 'opensearch.timed_out', body.timed_out)
+  setBoolean(attrs, 'opensearch.terminated_early', body.terminated_early)
 
   const shards = body._shards
   if (isRecord(shards)) {
-    setNumber(attrs, 'db.opensearch.shards.total', shards.total)
-    setNumber(attrs, 'db.opensearch.shards.successful', shards.successful)
-    setNumber(attrs, 'db.opensearch.shards.failed', shards.failed)
-    setNumber(attrs, 'db.opensearch.shards.skipped', shards.skipped)
+    setNumber(attrs, 'opensearch.shards.total', shards.total)
+    setNumber(attrs, 'opensearch.shards.successful', shards.successful)
+    setNumber(attrs, 'opensearch.shards.failed', shards.failed)
+    setNumber(attrs, 'opensearch.shards.skipped', shards.skipped)
   }
 
   const phaseTook = body.phase_took
@@ -60,13 +67,13 @@ export const extractResponseAttributes = (res: ApiResponse): Attributes => {
       'fetch',
       'query',
     ]) {
-      setNumber(attrs, `db.opensearch.phase_took.${phase}`, phaseTook[phase])
+      setNumber(attrs, `opensearch.phase_took.${phase}`, phaseTook[phase])
     }
   }
 
   const hits = body.hits
   if (isRecord(hits) && isRecord(hits.total)) {
-    setNumber(attrs, 'db.opensearch.hits.total', hits.total.value)
+    setNumber(attrs, 'opensearch.hits.total', hits.total.value)
   }
 
   return attrs
