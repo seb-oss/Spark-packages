@@ -35,26 +35,20 @@ const { spanExporter, logExporter, dispose } = await vi.hoisted(async () => {
   const { InMemorySpanExporter, SimpleSpanProcessor } = await import(
     '@opentelemetry/sdk-trace'
   )
-  const {
-    InMemoryLogRecordExporter,
-    SimpleLogRecordProcessor,
-    LoggerProvider,
-  } = await import('@opentelemetry/sdk-logs')
+  const { InMemoryLogRecordExporter, SimpleLogRecordProcessor } = await import(
+    '@opentelemetry/sdk-logs'
+  )
   const { NodeSDK } = await import('@opentelemetry/sdk-node')
   const { InMemoryMetricExporter, PeriodicExportingMetricReader } =
     await import('@opentelemetry/sdk-metrics')
-  const { logs } = await import('@opentelemetry/api')
-
   const spanExporter = new InMemorySpanExporter()
   const logExporter = new InMemoryLogRecordExporter()
 
-  const logProvider = new LoggerProvider({
-    processors: [new SimpleLogRecordProcessor({ exporter: logExporter })],
-  })
-  logs.setGlobalLoggerProvider(logProvider)
-
   const sdk = new NodeSDK({
     spanProcessors: [new SimpleSpanProcessor({ exporter: spanExporter })],
+    logRecordProcessors: [
+      new SimpleLogRecordProcessor({ exporter: logExporter }),
+    ],
     metricReaders: [
       new PeriodicExportingMetricReader({
         exporter: new InMemoryMetricExporter(0),
@@ -75,7 +69,6 @@ const { spanExporter, logExporter, dispose } = await vi.hoisted(async () => {
     logExporter,
     dispose: async () => {
       await sdk.shutdown()
-      await logProvider.shutdown()
     },
   }
 })
@@ -367,28 +360,27 @@ describe('instrumentations', () => {
         [ATTR_DB_SYSTEM_NAME]: 'opensearch',
         [ATTR_DB_OPERATION_NAME]: 'indices.create',
         [ATTR_DB_COLLECTION_NAME]: 'test-index',
-        [ATTR_DB_QUERY_TEXT]:
-          '{"mappings":{"properties":{"name":{"type":"keyword"}}}}',
         [ATTR_DB_RESPONSE_STATUS_CODE]: '200',
       })
+      expect(opensearchSpans[1].attributes[ATTR_DB_QUERY_TEXT]).toBeUndefined()
 
       expect(opensearchSpans[2].name).toEqual('index test-index')
       expect(opensearchSpans[2].attributes).toMatchObject({
         [ATTR_DB_SYSTEM_NAME]: 'opensearch',
         [ATTR_DB_OPERATION_NAME]: 'index',
         [ATTR_DB_COLLECTION_NAME]: 'test-index',
-        [ATTR_DB_QUERY_TEXT]: '{"name":"Name"}',
         [ATTR_DB_RESPONSE_STATUS_CODE]: '201',
       })
+      expect(opensearchSpans[2].attributes[ATTR_DB_QUERY_TEXT]).toBeUndefined()
 
       expect(opensearchSpans[3].name).toEqual('search test-index')
       expect(opensearchSpans[3].attributes).toMatchObject({
         [ATTR_DB_SYSTEM_NAME]: 'opensearch',
         [ATTR_DB_OPERATION_NAME]: 'search',
         [ATTR_DB_COLLECTION_NAME]: 'test-index',
-        [ATTR_DB_QUERY_TEXT]: '{"query":{"match_all":{}}}',
         [ATTR_DB_RESPONSE_STATUS_CODE]: '200',
       })
+      expect(opensearchSpans[3].attributes[ATTR_DB_QUERY_TEXT]).toBeUndefined()
 
       expect(opensearchSpans[4].name).toEqual('indices.delete test-index')
       expect(opensearchSpans[4].attributes).toMatchObject({
